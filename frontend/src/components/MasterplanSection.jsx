@@ -21,11 +21,19 @@ function MasterplanSection() {
       <div>
         {/* Main 2-Column Layout: Left Controls + CTA | Right Interactive 3D Map with Hover Tooltips */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left Side: Description + Filter Pills + "ดูเลย" CTA */}
+          {/* Left Side: Heading + Description + Filter Pills + "ดูเลย" CTA */}
           <div className="lg:col-span-4 space-y-5 text-center lg:text-left">
-            <p className="text-xs sm:text-sm text-[#8B7C6A] font-normal leading-relaxed max-w-md mx-auto lg:mx-0">
-              ชี้เมาส์หรือแตะที่หมุดตัวเลขบนแผนที่เพื่อดูข้อมูลพื้นที่ของทั้ง 6 ตำบลริมคลองร้อยสาย
-            </p>
+            <div>
+              <span className="text-[11px] font-bold tracking-[0.2em] text-[#6E8E77] uppercase block mb-1">
+                INTERACTIVE COMMUNITY MAP
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#3A5F44]">
+                แผนที่ชุมชนในบาง
+              </h2>
+              <p className="text-xs sm:text-sm text-[#8B7C6A] mt-1 leading-relaxed">
+                36 จุดเช็กอิน 6 ตำบลริมคลองร้อยสาย ชี้เมาส์ที่หมุดตัวเลขเพื่อดูข้อมูลแต่ละพื้นที่
+              </p>
+            </div>
 
             {/* Filter Pills by Tambon */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-1.5 pt-1">
@@ -86,6 +94,8 @@ function MasterplanSection() {
                 <div className="absolute inset-0">
                   {SPOTS_DATA.map((spot) => {
                     const isHovered = hoveredId === spot.id;
+                    const isFilteredMatch =
+                      currentFilter !== 'ทั้งหมด' && spot.tambon === currentFilter;
                     const isDimmed =
                       currentFilter !== 'ทั้งหมด' && spot.tambon !== currentFilter;
                     const tambonInfo = TAMBON_CONFIG[spot.tambon];
@@ -121,6 +131,8 @@ function MasterplanSection() {
                           className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full text-white font-bold text-[10px] sm:text-[11px] flex items-center justify-center shadow-md border-2 border-white transition-all duration-200 cursor-pointer ${
                             isHovered
                               ? 'scale-125 ring-4 ring-amber-300/80'
+                              : isFilteredMatch
+                              ? 'scale-110 ring-2 ring-white/90 animate-pulse'
                               : 'hover:scale-125'
                           } ${isDimmed ? 'opacity-20 scale-90' : 'opacity-100'}`}
                         >
