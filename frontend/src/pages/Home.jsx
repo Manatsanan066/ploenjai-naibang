@@ -314,8 +314,29 @@ function Home() {
       <div className="relative bg-white">
         <BoatTrail />
 
-        <div id="destinations" className="relative z-20 pt-4 pb-16 px-6" data-purpose="destinations-cards-wrapper">
-          <div className="relative z-10 max-w-[1400px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-[18px] group/cards">
+        <div id="destinations" className="relative z-20 pt-8 pb-16 px-6" data-purpose="destinations-cards-wrapper">
+          <div className="relative z-10 max-w-[1400px] mx-auto">
+            {/* Header Row matching "FEATURED DOCUMENTARY & STORIES" */}
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+              <div>
+                <span className="text-[11px] font-bold tracking-[0.2em] text-[#6E8E77] uppercase block mb-1">
+                  TOP DESTINATIONS • NAI BANG
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#3A5F44]">
+                  สถานที่ท่องเที่ยวชุมชนในบาง
+                </h2>
+              </div>
+
+              <Link
+                to="/map"
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#3A5F44] text-[#3A5F44] hover:text-white text-xs font-semibold transition-colors shadow-xs"
+              >
+                <span>ดูแผนที่ทั้งหมด</span>
+                <i className="fa-solid fa-arrow-right text-[11px]" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-[18px] group/cards">
 
             {/* Card 1 — ตำบลบางไทร */}
             <Link to="/tambon/bangsai" className="relative z-10 bg-white rounded-3xl p-3.5 shadow-sm transition-all duration-300 flex flex-col justify-between group border border-[#DCE3DA] group-hover/cards:opacity-75 group-hover/cards:scale-[0.98] hover:!opacity-100 hover:!scale-[1.12] hover:z-50 hover:shadow-2xl" data-purpose="destination-card">
@@ -432,6 +453,7 @@ function Home() {
               <p className="text-[12px] text-[#7F6E5D] px-1 pt-2.5 border-t border-[#ECEAE4] mt-3.5 truncate">พักผ่อนสัมผัสวิถีชีวิตริมคลอง</p>
             </Link>
 
+            </div>
           </div>
         </div>
 

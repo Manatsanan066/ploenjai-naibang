@@ -14,15 +14,15 @@ function MasterplanSection() {
 
   return (
     <section
-      className="py-12 px-4 sm:px-6 max-w-7xl mx-auto"
+      className="py-12 px-6 max-w-[1400px] mx-auto"
       data-purpose="masterplan-section"
       id="masterplan"
     >
       <div>
-        {/* Main 2-Column Layout: Left Controls + CTA | Right Interactive 3D Map with Hover Tooltips */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        {/* Main 2-Column Layout: Left Controls + CTA (top-aligned with map) | Right Interactive 3D Map */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Side: Heading + Description + Filter Pills + "ดูเลย" CTA */}
-          <div className="lg:col-span-4 space-y-5 text-center lg:text-left">
+          <div className="lg:col-span-4 space-y-5 text-center lg:text-left lg:pt-4">
             <div>
               <span className="text-[11px] font-bold tracking-[0.2em] text-[#6E8E77] uppercase block mb-1">
                 INTERACTIVE COMMUNITY MAP
