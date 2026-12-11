@@ -1,0 +1,153 @@
+import React, { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import bgAqua from '../assets/bg-aqua.jpg';
+import bangsaiImg from '../assets/bangsai.jpg';
+import tunnel1 from '../assets/tunnel1.jpg';
+import market1 from '../assets/market1.jpg';
+
+const SIDE_STORIES = [
+  {
+    id: 'bangbaimai',
+    category: 'ล่องเรือ & ธรรมชาติ • บางใบไม้',
+    title: 'อุโมงค์จากและตลาดน้ำประชารัฐบางใบไม้',
+    desc: 'ล่องเรือแจวลอดอุโมงค์ต้นจากธรรมชาติและชิมอาหารพื้นบ้านริมคลองร้อยสาย',
+    image: tunnel1,
+    to: '/tambon/bangbaimai',
+  },
+  {
+    id: 'bangsai',
+    category: 'ภูมิปัญญาท้องถิ่น • บางไทร',
+    title: 'แหล่งเรียนรู้การทำน้ำส้มจากและน้ำหวานจาก',
+    desc: 'ชมกรรมวิธีปาดงวงจากแบบดั้งเดิมและแปรรูปเป็นน้ำส้มจากออร์แกนิก',
+    image: bangsaiImg,
+    to: '/tambon/bangsai',
+  },
+  {
+    id: 'bangpho',
+    category: 'วิถีชุมชนริมน้ำ • บางโพธิ์',
+    title: 'กลุ่มแปรรูปใบจากครบวงจรและชุมชนริมน้ำ',
+    desc: 'ต่อยอดภูมิปัญญาจักสานใบจากสู่งานหัตถกรรมและผลิตภัณฑ์รักษ์โลก',
+    image: market1,
+    to: '/tambon/bangpho',
+  },
+];
+
+function TourPackageCarousel() {
+  const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef(null);
+
+  return (
+    <section
+      className="py-16 px-6 max-w-6xl mx-auto"
+      data-purpose="featured-packages"
+      id="tours"
+    >
+      {/* Top Header Row matching Wireframe "Latest Stories" */}
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <span className="text-[11px] font-bold tracking-[0.2em] text-[#6E8E77] uppercase block mb-1">
+            FEATURED DOCUMENTARY & STORIES
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#3A5F44]">
+            สารคดีและเรื่องราวชุมชน
+          </h2>
+        </div>
+
+        <Link
+          to="/tambon/bangbaimai"
+          className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#3A5F44] text-[#3A5F44] hover:text-white text-xs font-semibold transition-colors shadow-xs"
+        >
+          <span>ชมเส้นทางทั้งหมด</span>
+          <i className="fa-solid fa-arrow-right text-[11px]" />
+        </Link>
+      </div>
+
+      {/* Wireframe 2-Column Layout: Left Large Video Story (7 cols) | Right 3 Stacked Mini Stories (5 cols) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Left: Main 2-Minute Highlight Documentary Video */}
+        <div className="lg:col-span-7 group">
+          <div className="relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-[#1f3b2c] shadow-md border border-[#DCE3DA]">
+            <video
+              ref={videoRef}
+              src="/videos/highlight-2min.mp4"
+              poster={bgAqua}
+              autoPlay
+              muted={isMuted}
+              loop
+              playsInline
+              className="w-full h-full object-cover"
+            />
+
+            {/* Top Badges */}
+            <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 z-10">
+              <span className="inline-flex items-center gap-1.5 bg-black/45 backdrop-blur-sm text-white text-[11px] font-medium px-3 py-1 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                ไฮไลท์สารคดี 2 นาที
+              </span>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMuted((prev) => {
+                    const next = !prev;
+                    if (videoRef.current) videoRef.current.muted = next;
+                    return next;
+                  });
+                }}
+                aria-label={isMuted ? 'เปิดเสียงวิดีโอ' : 'ปิดเสียงวิดีโอ'}
+                className="inline-flex items-center gap-1.5 bg-black/50 hover:bg-black/75 backdrop-blur-sm text-white text-[11px] font-medium px-3 py-1 rounded-full transition-colors cursor-pointer"
+              >
+                <i className={`fa-solid ${isMuted ? 'fa-volume-xmark' : 'fa-volume-high'} text-[11px]`} />
+                <span>{isMuted ? 'เปิดเสียง' : 'ปิดเสียง'}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-4 px-1">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E8E77]">
+              สารคดีชุมชน • สุราษฎร์ธานี
+            </span>
+            <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#3A5F44] mt-1 leading-snug">
+              ไฮไลท์สารคดี 36 จุดเช็กอิน เพลินใจ ในบาง
+            </h3>
+            <p className="text-xs sm:text-sm text-[#8B7C6A] mt-2 leading-relaxed">
+              สัมผัสธรรมชาติ วิถีชีวิต และภูมิปัญญาท้องถิ่นริมคลองร้อยสาย ครบทั้ง 6 ตำบล จังหวัดสุราษฎร์ธานี ในมุมมองที่อบอุ่นและยั่งยืน
+            </p>
+          </div>
+        </div>
+
+        {/* Right: 3 Stacked Story Cards */}
+        <div className="lg:col-span-5 flex flex-col gap-5">
+          {SIDE_STORIES.map((story) => (
+            <Link
+              key={story.id}
+              to={story.to}
+              className="flex items-start gap-4 p-3 rounded-2xl bg-[#FAF7F2]/70 hover:bg-white border border-[#DCE3DA]/80 hover:shadow-md transition-all duration-300 group"
+            >
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden shrink-0 bg-[#EAECE8] border border-[#DCE3DA]">
+                <img
+                  src={story.image}
+                  alt={story.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="min-w-0 py-0.5">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#6E8E77] block">
+                  {story.category}
+                </span>
+                <h4 className="text-sm sm:text-base font-bold text-[#3A5F44] leading-snug mt-1 group-hover:text-[#2D4732]">
+                  {story.title}
+                </h4>
+                <p className="text-xs text-[#8B7C6A] leading-relaxed mt-1 line-clamp-2">
+                  {story.desc}
+                </p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default TourPackageCarousel;

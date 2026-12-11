@@ -1,0 +1,12 @@
+# Dependencies & build output
+node_modules/
+dist/
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large video (>100MB GitHub limit)
+frontend/public/videos/highlight-2min.mp4

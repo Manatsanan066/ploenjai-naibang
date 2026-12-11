@@ -1,0 +1,11 @@
+# Deny direct access to config files
+<FilesMatch "^(config|uploads)/">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Enable clean URLs
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
