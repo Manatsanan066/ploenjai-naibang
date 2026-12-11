@@ -34,7 +34,19 @@ const SIDE_STORIES = [
 
 function TourPackageCarousel() {
   const [isMuted, setIsMuted] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef(null);
+
+  const handleTogglePlay = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play().then(() => setIsPlaying(true)).catch(() => {});
+    } else {
+      vid.pause();
+      setIsPlaying(false);
+    }
+  };
 
   return (
     <section
@@ -71,15 +83,34 @@ function TourPackageCarousel() {
               ref={videoRef}
               src="/videos/highlight-2min.mp4"
               poster={bgAqua}
-              autoPlay
+              preload="none"
               muted={isMuted}
               loop
               playsInline
-              className="w-full h-full object-cover"
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
+              onClick={handleTogglePlay}
+              className="w-full h-full object-cover cursor-pointer"
             />
 
+            {!isPlaying && (
+              <button
+                type="button"
+                onClick={handleTogglePlay}
+                aria-label="เล่นวิดีโอไฮไลท์สารคดี 2 นาที"
+                className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-black/25 hover:bg-black/35 transition-colors cursor-pointer"
+              >
+                <span className="w-16 h-16 rounded-full bg-white/95 text-[#3A5F44] shadow-xl flex items-center justify-center text-xl pl-1 hover:scale-105 transition-transform">
+                  <i className="fa-solid fa-play" />
+                </span>
+                <span className="px-3 py-1 rounded-full bg-black/55 text-white text-xs font-medium">
+                  คลิกเพื่อเล่นสารคดี 2 นาที
+                </span>
+              </button>
+            )}
+
             {/* Top Badges */}
-            <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 z-10">
+            <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 z-20 pointer-events-none">
               <span className="inline-flex items-center gap-1.5 bg-black/45 backdrop-blur-sm text-white text-[11px] font-medium px-3 py-1 rounded-full">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 ไฮไลท์สารคดี 2 นาที
@@ -87,7 +118,8 @@ function TourPackageCarousel() {
 
               <button
                 type="button"
-                onClick={() => {
+                onClick={(e) => {
+                  e.stopPropagation();
                   setIsMuted((prev) => {
                     const next = !prev;
                     if (videoRef.current) videoRef.current.muted = next;
@@ -95,7 +127,7 @@ function TourPackageCarousel() {
                   });
                 }}
                 aria-label={isMuted ? 'เปิดเสียงวิดีโอ' : 'ปิดเสียงวิดีโอ'}
-                className="inline-flex items-center gap-1.5 bg-black/50 hover:bg-black/75 backdrop-blur-sm text-white text-[11px] font-medium px-3 py-1 rounded-full transition-colors cursor-pointer"
+                className="pointer-events-auto inline-flex items-center gap-1.5 bg-black/50 hover:bg-black/75 backdrop-blur-sm text-white text-[11px] font-medium px-3 py-1 rounded-full transition-colors cursor-pointer"
               >
                 <i className={`fa-solid ${isMuted ? 'fa-volume-xmark' : 'fa-volume-high'} text-[11px]`} />
                 <span>{isMuted ? 'เปิดเสียง' : 'ปิดเสียง'}</span>
