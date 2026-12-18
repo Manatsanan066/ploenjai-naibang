@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 const ONLINE_CHANNELS = [
   {
@@ -6,46 +6,52 @@ const ONLINE_CHANNELS = [
     name: 'Facebook',
     title: 'Facebook เพลินใจ ในบาง',
     desc: 'ติดตามข่าวสาร ภาพบรรยากาศ และกิจกรรมชุมชนในบาง',
+    url: 'https://www.facebook.com/NaiBangSRU',
     qr: '/images/qr/qr-facebook.png',
     icon: 'fa-brands fa-facebook-f',
     badgeBg: 'bg-[#1877F2]/10 text-[#1877F2] border-[#1877F2]/20',
     iconBg: 'bg-[#1877F2] text-white',
+    cta: 'เปิดหน้า Facebook',
   },
   {
     id: 'youtube',
     name: 'YouTube',
     title: 'YouTube เพลินใจ ในบาง',
     desc: 'รับชมสารคดีชุมชน 6 ตำบล 36 จุดเช็คอินฉบับเต็ม',
+    url: 'https://youtube.com/channel/UC4K53RYACwpfTqJfp07SHAw?si=jnwuhor4Z-NBHJ6_',
     qr: '/images/qr/qr-youtube.png',
     icon: 'fa-brands fa-youtube',
     badgeBg: 'bg-[#FF0000]/10 text-[#DC2626] border-[#FF0000]/20',
     iconBg: 'bg-[#FF0000] text-white',
+    cta: 'เปิดช่อง YouTube',
   },
   {
     id: 'tiktok',
     name: 'TikTok',
     title: 'TikTok เพลินใจ ในบาง',
     desc: 'คลิปสั้นเล่าเรื่องเสน่ห์วิถีคลองร้อยสายและของดีท้องถิ่น',
+    url: 'https://www.tiktok.com/@ploenjai.naibang',
     qr: '/images/qr/qr-tiktok.png',
     icon: 'fa-brands fa-tiktok',
     badgeBg: 'bg-neutral-900/10 text-neutral-900 border-neutral-900/20',
     iconBg: 'bg-neutral-900 text-white',
+    cta: 'เปิดช่อง TikTok',
   },
   {
     id: 'shopee',
     name: 'Shopee',
     title: 'Shopee เพลินใจ ในบาง',
     desc: 'อุดหนุนสินค้าชุมชนและผลิตภัณฑ์ภูมิปัญญาท้องถิ่น',
+    url: 'https://th.shp.ee/efyRf2rf',
     qr: '/images/qr/qr-shopee.png',
     icon: 'fa-solid fa-bag-shopping',
     badgeBg: 'bg-[#EE4D2D]/10 text-[#EE4D2D] border-[#EE4D2D]/20',
     iconBg: 'bg-[#EE4D2D] text-white',
+    cta: 'เปิดร้านค้า Shopee',
   },
 ];
 
 function OnlineChannelsSection() {
-  const [zoomedChannel, setZoomedChannel] = useState(null);
-
   return (
     <section
       id="online-channels"
@@ -76,21 +82,22 @@ function OnlineChannelsSection() {
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-bold text-[#3A5F44] leading-tight">
             ช่องทางออนไลน์
           </h2>
-          <div className="font-handwriting text-3xl sm:text-4xl text-[#6E8E77] italic font-semibold mt-1">
+          <div className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase mt-2">
             เพลินใจ ในบาง
           </div>
           <p className="text-xs sm:text-sm text-[#8B7C6A] mt-3 leading-relaxed">
-            สแกน QR Code เพื่อติดตามสารคดีชุมชน กิจกรรมท่องเที่ยว และสั่งซื้อสินค้าจากชุมชนในบางโดยตรง (คลิกที่ QR Code เพื่อขยายใหญ่)
+            สแกน QR Code หรือคลิกที่การ์ดเพื่อไปยังช่องทางออนไลน์และร้านค้าของชุมชนในบางโดยตรง
           </p>
         </div>
 
-        {/* 4 QR Cards */}
+        {/* 4 QR Cards linking directly to real channels */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {ONLINE_CHANNELS.map((ch) => (
-            <button
+            <a
               key={ch.id}
-              type="button"
-              onClick={() => setZoomedChannel(ch)}
+              href={ch.url}
+              target="_blank"
+              rel="noopener noreferrer"
               className="bg-white rounded-3xl p-5 border border-[#DCE3DA] shadow-sm hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center group cursor-pointer"
             >
               {/* Platform badge */}
@@ -120,60 +127,14 @@ function OnlineChannelsSection() {
                 {ch.desc}
               </p>
 
-              <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#6E8E77] group-hover:text-[#3A5F44] transition-colors">
-                <i className="fa-solid fa-qrcode text-xs" />
-                <span>แตะเพื่อขยาย QR Code</span>
+              <span className="mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#F4F6F3] group-hover:bg-[#3A5F44] text-[11px] font-semibold text-[#3A5F44] group-hover:text-white transition-colors">
+                <span>{ch.cta}</span>
+                <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" />
               </span>
-            </button>
+            </a>
           ))}
         </div>
       </div>
-
-      {/* Lightbox Modal when clicking a QR card */}
-      {zoomedChannel && (
-        <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
-          onClick={() => setZoomedChannel(null)}
-        >
-          <div
-            className="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center shadow-2xl border border-[#DCE3DA] relative"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setZoomedChannel(null)}
-              aria-label="ปิดหน้าต่าง"
-              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#F4F6F3] hover:bg-[#3A5F44] text-[#3A5F44] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <i className="fa-solid fa-xmark text-sm" />
-            </button>
-
-            <div
-              className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold border mb-4 ${zoomedChannel.badgeBg}`}
-            >
-              <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${zoomedChannel.iconBg}`}>
-                <i className={zoomedChannel.icon} />
-              </span>
-              <span>{zoomedChannel.name}</span>
-            </div>
-
-            <div className="w-64 h-64 mx-auto rounded-2xl bg-[#FAF7F2] p-3 border border-[#EAECE8] flex items-center justify-center">
-              <img
-                src={zoomedChannel.qr}
-                alt={zoomedChannel.title}
-                className="w-full h-full object-contain rounded-lg"
-              />
-            </div>
-
-            <h3 className="mt-4 text-base font-bold text-[#3A5F44]">
-              {zoomedChannel.title}
-            </h3>
-            <p className="mt-1 text-xs text-[#8B7C6A]">
-              {zoomedChannel.desc}
-            </p>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

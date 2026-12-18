@@ -54,24 +54,26 @@ function TourPackageCarousel() {
       data-purpose="featured-packages"
       id="tours"
     >
-      {/* Top Header Row matching Wireframe "Latest Stories" */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-        <div>
-          <span className="text-[11px] font-bold tracking-[0.2em] text-[#6E8E77] uppercase block mb-1">
+      {/* Centered Header matching FEATURED PACKAGES */}
+      <div className="text-center max-w-2xl mx-auto mb-12 relative z-10">
+        <div className="flex items-center justify-center gap-3 mb-3">
+          <span className="w-8 h-[1px] bg-[#6E8E77]"></span>
+          <span className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase">
             FEATURED DOCUMENTARY & STORIES
           </span>
-          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#3A5F44]">
-            สารคดีและเรื่องราวชุมชน
-          </h2>
+          <span className="w-8 h-[1px] bg-[#6E8E77]"></span>
         </div>
 
-        <Link
-          to="/tambon/bangbaimai"
-          className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#3A5F44] text-[#3A5F44] hover:text-white text-xs font-semibold transition-colors shadow-xs"
-        >
-          <span>ชมเส้นทางทั้งหมด</span>
-          <i className="fa-solid fa-arrow-right text-[11px]" />
-        </Link>
+        <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#3A5F44] tracking-normal leading-tight">
+          สารคดีและเรื่องราวชุมชน
+        </h2>
+        <div className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase mt-2">
+          Stories from Khlong Roi Sai
+        </div>
+
+        <p className="text-xs sm:text-sm text-[#8B7C6A] mt-4 font-normal leading-relaxed max-w-xl mx-auto">
+          ถ่ายทอดวิถีชีวิตริมน้ำ ภูมิปัญญาท้องถิ่น และเรื่องเล่าจากชุมชนในบางทั้ง 6 ตำบล
+        </p>
       </div>
 
       {/* Wireframe 2-Column Layout: Left Large Video Story (7 cols) | Right 3 Stacked Mini Stories (5 cols) */}

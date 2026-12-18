@@ -1,9 +1,9 @@
 <?php
 // database.php - MySQL connection using PDO
-$host = 'localhost';
+$host = '127.0.0.1';
 $db   = 'sru_tourism';
-$user = 'your_username';
-$pass = 'your_password';
+$user = 'root';
+$pass = '';
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host=$host;dbname=$db;charset=$charset";

@@ -1,11 +1,20 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import map1Img from '../assets/map1.png';
-import { TAMBON_CONFIG, SPOTS_DATA } from '../data/tambonSpots.js';
+import { TAMBON_CONFIG } from '../data/tambonSpots.js';
+import { fetchPlaces, loadPlacesSync } from '../services/dataStore.js';
 
 function MasterplanSection() {
+  const [spots, setSpots] = useState(() => loadPlacesSync());
   const [hoveredId, setHoveredId] = useState(null);
   const [currentFilter, setCurrentFilter] = useState('ทั้งหมด');
+
+  useEffect(() => {
+    const sync = () => setSpots(loadPlacesSync());
+    fetchPlaces().then(setSpots);
+    window.addEventListener('ploenjai:data-updated', sync);
+    return () => window.removeEventListener('ploenjai:data-updated', sync);
+  }, []);
 
   const handleFilterChange = (tambon) => {
     setCurrentFilter(tambon);
@@ -14,76 +23,109 @@ function MasterplanSection() {
 
   return (
     <section
-      className="py-12 px-6 max-w-[1400px] mx-auto"
+      className="relative w-full bg-[#FAF7F2] py-20 sm:py-24 px-6 overflow-x-clip"
       data-purpose="masterplan-section"
       id="masterplan"
     >
-      <div>
-        {/* Main 2-Column Layout: Left Controls + CTA (top-aligned with map) | Right Interactive 3D Map */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Side: Heading + Description + Filter Pills + "ดูเลย" CTA */}
-          <div className="lg:col-span-4 space-y-5 text-center lg:text-left lg:pt-4">
-            <div>
-              <span className="text-[11px] font-bold tracking-[0.2em] text-[#6E8E77] uppercase block mb-1">
-                INTERACTIVE COMMUNITY MAP
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#3A5F44]">
-                แผนที่ชุมชนในบาง
-              </h2>
-              <p className="text-xs sm:text-sm text-[#8B7C6A] mt-1 leading-relaxed">
-                36 จุดเช็กอิน 6 ตำบลริมคลองร้อยสาย ชี้เมาส์ที่หมุดตัวเลขเพื่อดูข้อมูลแต่ละพื้นที่
+      {/* Top feathered white mist */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-24 pointer-events-none z-0"
+        style={{
+          background:
+            'linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,0.65) 50%, transparent 100%)',
+        }}
+      />
+      {/* Bottom feathered white mist */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-24 pointer-events-none z-0"
+        style={{
+          background:
+            'linear-gradient(to top, rgba(255,255,255,1) 0%, rgba(255,255,255,0.65) 50%, transparent 100%)',
+        }}
+      />
+
+      <div className="relative z-10 max-w-[1400px] mx-auto">
+        {/* Centered Header matching FEATURED PACKAGES */}
+        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16 relative z-10">
+          <div className="flex items-center justify-center gap-3 mb-3">
+            <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full"></span>
+            <span className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase">
+              INTERACTIVE COMMUNITY MAP
+            </span>
+            <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full"></span>
+          </div>
+
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#3A5F44] tracking-normal leading-tight">
+            แผนที่ชุมชนในบาง
+          </h2>
+          <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-2">
+            36 Check-in Spots
+          </div>
+        </div>
+
+        {/* Main 2-Column Layout: Left Controls + CTA (vertically centered with map) | Right Interactive 3D Map */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Side: Description + Filter Pills + CTA */}
+          <div className="lg:col-span-5 space-y-6 text-center lg:text-left">
+            <div className="space-y-5">
+              <p className="text-base sm:text-[17px] text-[#8B7C6A] leading-[1.85]">
+                สัมผัสเสน่ห์วิถีชีวิตริมสายน้ำและภูมิปัญญาท้องถิ่นแห่ง “ดินแดนคลองร้อยสาย” ผ่านแผนที่ท่องเที่ยวเชิงพื้นที่ที่รวบรวม 36 จุดเช็กอินห้ามพลาด ครอบคลุม 6 ตำบลสำคัญของโซนในบาง ได้แก่ บางใบไม้ บางไทร บางโพธิ์ บางชนะ คลองน้อย และคลองฉนาก ตั้งแต่แหล่งเรียนรู้การแปรรูปจากและมะพร้าว อู่ต่อเรือโบราณ ตลาดน้ำชุมชน ไปจนถึงศาสนสถานเก่าแก่ริมคลอง
               </p>
+
+              {/* Filter Pills by Tambon */}
+              <div className="space-y-2.5">
+                <span className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#6E8E77] block">
+                  เลือกกรองตามตำบล
+                </span>
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                  {['ทั้งหมด', ...Object.keys(TAMBON_CONFIG)].map((t) => {
+                    const isActive = currentFilter === t;
+                    const dotColor = t === 'ทั้งหมด' ? '#3A5F44' : TAMBON_CONFIG[t].color;
+                    return (
+                      <button
+                        key={t}
+                        type="button"
+                        onClick={() => handleFilterChange(t)}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 border cursor-pointer ${
+                          isActive
+                            ? 'bg-[#3A5F44] text-white border-[#3A5F44] shadow-sm'
+                            : 'bg-white text-[#3A5F44] border-[#DCE3DA] hover:bg-[#E2E4D9]/50'
+                        }`}
+                      >
+                        <span
+                          className="w-2 h-2 rounded-full inline-block"
+                          style={{ backgroundColor: isActive ? '#FFFFFF' : dotColor }}
+                        />
+                        <span>{t === 'ทั้งหมด' ? 'ทั้งหมด (36)' : `ต.${t}`}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
 
-            {/* Filter Pills by Tambon */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-1.5 pt-1">
-              {['ทั้งหมด', ...Object.keys(TAMBON_CONFIG)].map((t) => {
-                const isActive = currentFilter === t;
-                const dotColor = t === 'ทั้งหมด' ? '#3A5F44' : TAMBON_CONFIG[t].color;
-                return (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => handleFilterChange(t)}
-                    className={`px-3 py-1 rounded-full text-[11px] font-medium transition-all flex items-center gap-1.5 border cursor-pointer ${
-                      isActive
-                        ? 'bg-[#3A5F44] text-white border-[#3A5F44] shadow-sm'
-                        : 'bg-white text-[#3A5F44] border-[#DCE3DA] hover:bg-[#E2E4D9]/50'
-                    }`}
-                  >
-                    <span
-                      className="w-2 h-2 rounded-full inline-block"
-                      style={{ backgroundColor: isActive ? '#FFFFFF' : dotColor }}
-                    />
-                    <span>{t === 'ทั้งหมด' ? 'ทั้งหมด (36)' : `ต.${t}`}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <div className="pt-4 border-t border-[#E2E4D9]/80 flex flex-wrap items-center justify-center lg:justify-start">
               <Link
                 to="/map"
-                className="inline-flex items-center justify-center gap-2 bg-[#3A5F44] hover:bg-[#D9A58B] text-white px-7 py-3 rounded-full font-semibold text-xs shadow-md transition-all duration-200 transform hover:-translate-y-0.5 group"
+                className="inline-flex items-center justify-center gap-2 bg-[#3A5F44] hover:bg-[#D9A58B] text-white px-8 py-3.5 rounded-full font-semibold text-sm shadow-md transition-all duration-200 transform hover:-translate-y-0.5 group"
               >
                 <span>ดูเลย</span>
                 <i className="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
               </Link>
-              <span className="text-[11px] text-[#8B7C6A]">
-                หรือชี้ตัวเลขบนแผนที่ด้านขวา
-              </span>
             </div>
           </div>
 
           {/* Right Side: Interactive 3D Map (Info pops up directly on pin hover) */}
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-7">
             <div
               className="rounded-3xl p-2 sm:p-4 relative"
               style={{
                 background: 'radial-gradient(ellipse at center, rgba(229,244,250,0.75) 0%, rgba(237,246,242,0.45) 55%, rgba(255,255,255,0) 78%)',
               }}
             >
-              <div className="relative w-full max-w-[820px] mx-auto select-none">
+              <div className="relative w-full max-w-[660px] mx-auto select-none">
                 <img
                   src={map1Img}
                   alt="แผนที่ 36 จุดเช็กอิน เพลินใจ ในบาง"
@@ -92,13 +134,13 @@ function MasterplanSection() {
 
                 {/* 36 Interactive Numbered Pins with Hover Tooltip */}
                 <div className="absolute inset-0">
-                  {SPOTS_DATA.map((spot) => {
+                  {spots.map((spot) => {
                     const isHovered = hoveredId === spot.id;
                     const isFilteredMatch =
                       currentFilter !== 'ทั้งหมด' && spot.tambon === currentFilter;
                     const isDimmed =
                       currentFilter !== 'ทั้งหมด' && spot.tambon !== currentFilter;
-                    const tambonInfo = TAMBON_CONFIG[spot.tambon];
+                    const tambonInfo = TAMBON_CONFIG[spot.tambon] || TAMBON_CONFIG['บางใบไม้'];
                     const pinColor = tambonInfo.color;
                     const mapQuery = encodeURIComponent(`${spot.name} ตำบล${spot.tambon} สุราษฎร์ธานี`);
 
@@ -144,7 +186,10 @@ function MasterplanSection() {
                           <div
                             className={`absolute ${verticalPos} ${horizontalPos} w-64 sm:w-72 z-50 pointer-events-auto`}
                           >
-                            <div className="bg-white/98 backdrop-blur-md rounded-2xl overflow-hidden border border-[#DCE3DA] shadow-2xl text-left">
+                            <div
+                              className="bg-white rounded-2xl overflow-hidden border border-[#DCE3DA] shadow-[0_20px_50px_rgba(31,59,44,0.25)] text-left"
+                              style={{ backgroundColor: '#FFFFFF' }}
+                            >
                               {spot.image && (
                                 <div className="relative h-28 w-full bg-[#EAECE8] overflow-hidden">
                                   <img

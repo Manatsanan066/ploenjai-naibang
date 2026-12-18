@@ -844,772 +844,538 @@ function TambonDetail() {
   const [isZoomed, setIsZoomed] = useState(false);
 
   const tambon = TAMBON_DATA.find((item) => item.id === id) || TAMBON_DATA[0];
-  const collage = tambon.collageImages || DEFAULT_COLLAGE;
-  const pillars = tambon.pillars || DEFAULT_PILLARS;
+  const collage = tambon.collageImages && tambon.collageImages.length > 0 ? tambon.collageImages : DEFAULT_COLLAGE;
+  const extraSections = tambon.extraSections || [];
+  const featuredSection = extraSections[0] || null;
+  const remainingSections = extraSections.slice(1);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setIsZoomed(false);
   }, [id]);
 
-  return (
-    <div className="min-h-screen bg-[#FAF7F2] pb-20">
-      {/* Top Banner Header */}
+  // แบ่งเนื้อหา missionDesc เป็น 2 คอลัมน์สำหรับบล็อก "ภาพรวม"
+  const missionParagraphs = (tambon.missionDesc || '').split('\n\n').filter(Boolean);
+  const leftDesc = missionParagraphs[0] || tambon.missionDesc || '';
+  const rightDesc = missionParagraphs.slice(1).join('\n\n') || tambon.tagline || '';
+
+  // เตรียมการ์ดสำหรับกริด 3x2 (5 ช่องรูป + 1 ช่องข้อความ/ปุ่ม)
+  const gridSpots = extraSections.slice(0, 5);
+
+  // รวมภาพทั้งหมดของตำบลนี้สำหรับแถบสไลด์ Bento ด้านล่าง
+  const spotGalleryFlat = SPOT_GALLERIES[tambon.id]
+    ? Object.values(SPOT_GALLERIES[tambon.id]).flat()
+    : [];
+  const rawGallery = [
+    ...spotGalleryFlat,
+    ...collage,
+    ...extraSections.flatMap((s) => s.images || []),
+  ].filter(Boolean);
+  const uniqueGallery = Array.from(new Set(rawGallery));
+  const marqueePhotos =
+    uniqueGallery.length > 0
+      ? Array.from({ length: 16 }, (_, i) => uniqueGallery[i % uniqueGallery.length])
+      : DEFAULT_COLLAGE;
+
+  const renderBentoSet = (offset, keyPrefix) => {
+    const p = (idx) => marqueePhotos[(offset + idx) % marqueePhotos.length];
+    return (
       <div
-        className={`relative overflow-hidden pt-10 ${
-          tambon.bannerImage
-            ? 'min-h-[520px] sm:min-h-[600px] lg:min-h-[680px] pb-16 sm:pb-20 flex flex-col justify-between bg-[#1f3b2c]'
-            : 'pb-8 bg-[#E2E4D9] border-b border-[#A9C7B6]'
-        } px-6`}
-        style={
-          tambon.bannerImage
-            ? {
-                backgroundImage: `url(${tambon.bannerImage})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center center',
-              }
-            : undefined
-        }
+        key={keyPrefix}
+        className="w-[920px] sm:w-[1160px] shrink-0 h-[300px] sm:h-[380px] grid grid-cols-12 gap-3 pr-3"
       >
-        {/* Dark 50% overlay + bottom feathered mist when bannerImage is present */}
-        {tambon.bannerImage && (
-          <>
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 pointer-events-none z-0"
-              style={{ background: 'rgba(0, 0, 0, 0.5)' }}
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 pointer-events-none z-0"
-              style={{
-                background:
-                  'linear-gradient(to right, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.1) 55%, rgba(0, 0, 0, 0.25) 100%)',
-              }}
-            />
-          </>
-        )}
+        {/* คอลัมน์ 1: บนสูง + ล่างเตี้ย */}
+        <div className="col-span-2 flex flex-col gap-3 h-full">
+          <div className="flex-[58] rounded-2xl overflow-hidden bg-[#EAECE8] border border-[#DCE3DA]">
+            <img src={p(0)} alt={tambon.name} className="w-full h-full object-cover" />
+          </div>
+          <div className="flex-[42] rounded-2xl overflow-hidden bg-[#EAECE8] border border-[#DCE3DA]">
+            <img src={p(1)} alt={tambon.name} className="w-full h-full object-cover" />
+          </div>
+        </div>
 
-        <div className="relative z-10 max-w-6xl mx-auto w-full my-auto">
-          <div className="space-y-9 sm:space-y-10 text-center">
-            <div className="max-w-4xl mx-auto space-y-4">
-              {tambon.bannerEyebrow && (
-                <div className="flex items-center justify-center gap-4">
-                  <span className="w-10 sm:w-14 h-[1px] bg-white/75"></span>
-                  <span className="text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-white/95 drop-shadow-sm">
-                    {tambon.bannerEyebrow}
-                  </span>
-                  <span className="w-10 sm:w-14 h-[1px] bg-white/75"></span>
-                </div>
-              )}
+        {/* คอลัมน์ 2: ภาพแนวตั้งใหญ่เต็มความสูง */}
+        <div className="col-span-4 h-full rounded-2xl overflow-hidden bg-[#EAECE8] border border-[#DCE3DA]">
+          <img src={p(2)} alt={tambon.name} className="w-full h-full object-cover" />
+        </div>
 
-              <h1
-                className={`text-5xl sm:text-6xl lg:text-7xl font-serif font-bold leading-tight ${
-                  tambon.bannerImage ? 'text-white drop-shadow-lg' : 'text-[#3A5F44]'
-                }`}
-              >
-                {tambon.name}
-              </h1>
-
-              <p
-                className={`text-base sm:text-lg lg:text-xl leading-relaxed max-w-3xl mx-auto ${
-                  tambon.bannerImage ? 'text-white/95 drop-shadow-sm font-normal' : 'text-[#8B7C6A]'
-                }`}
-              >
-                {tambon.tagline}
-              </p>
+        {/* คอลัมน์ 3: บน 2 ภาพคู่ + ล่าง 1 ภาพแนวนอน */}
+        <div className="col-span-4 flex flex-col gap-3 h-full">
+          <div className="flex-1 grid grid-cols-2 gap-3 min-h-0">
+            <div className="rounded-2xl overflow-hidden bg-[#EAECE8] border border-[#DCE3DA]">
+              <img src={p(3)} alt={tambon.name} className="w-full h-full object-cover" />
             </div>
+            <div className="rounded-2xl overflow-hidden bg-[#EAECE8] border border-[#DCE3DA]">
+              <img src={p(4)} alt={tambon.name} className="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div className="flex-1 rounded-2xl overflow-hidden bg-[#EAECE8] border border-[#DCE3DA] min-h-0">
+            <img src={p(5)} alt={tambon.name} className="w-full h-full object-cover" />
+          </div>
+        </div>
 
-            {/* 6 Quick-Jump Section Buttons (centered, larger & balanced) */}
-            {tambon.quickAnchors ? (
-              <div className="pt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6 max-w-5xl mx-auto">
-                {tambon.quickAnchors.map((anchor) => (
-                  <button
-                    key={anchor.target}
-                    type="button"
-                    onClick={() => {
-                      const el = document.getElementById(anchor.target);
-                      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }}
-                    className="group flex flex-col items-center text-center gap-3 px-2 py-2 hover:-translate-y-1.5 transition-all duration-200 cursor-pointer"
-                  >
-                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/20 group-hover:bg-[#3A5F44] text-white flex items-center justify-center text-lg sm:text-xl transition-colors border-2 border-white/60 shadow-md backdrop-blur-xs">
-                      <i className={anchor.icon}></i>
-                    </div>
-                    <div>
-                      <div className="text-xs sm:text-sm font-bold text-white leading-snug drop-shadow-sm">
-                        {anchor.label}
-                      </div>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <div className="grid grid-cols-4 gap-3 sm:gap-5 max-w-md mx-auto pt-2">
-                {pillars.map((pillar) => (
-                  <div key={pillar.label} className="flex flex-col items-center text-center gap-2">
-                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/90 border border-[#A9C7B6] text-[#2F5B54] flex items-center justify-center text-base sm:text-lg shadow-xs">
-                      <i className={pillar.icon}></i>
-                    </div>
-                    <span className="text-[11px] sm:text-xs font-medium text-[#3A5F44] whitespace-pre-line leading-snug">
-                      {pillar.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
+        {/* คอลัมน์ 4: บนเตี้ย + ล่างสูง */}
+        <div className="col-span-2 flex flex-col gap-3 h-full">
+          <div className="flex-[42] rounded-2xl overflow-hidden bg-[#EAECE8] border border-[#DCE3DA]">
+            <img src={p(6)} alt={tambon.name} className="w-full h-full object-cover" />
+          </div>
+          <div className="flex-[58] rounded-2xl overflow-hidden bg-[#EAECE8] border border-[#DCE3DA]">
+            <img src={p(7)} alt={tambon.name} className="w-full h-full object-cover" />
           </div>
         </div>
       </div>
+    );
+  };
 
-      {/* Editorial Mission / Collage Section (above Infographic) */}
-      <section
-        id={tambon.firstSectionId || 'wat-bangbaimai'}
-        className="bg-white py-14 sm:py-16 px-4 sm:px-6 scroll-mt-20"
-      >
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left: Organic 3-Photo Collage (Auto-Loop Gallery) */}
-          <div className="lg:col-span-6">
-            <HeroCollage images={collage} title={tambon.name} />
-          </div>
+  return (
+    <div className="min-h-screen bg-[#FAF7F2] text-[#3A5F44] pb-24">
+      {/* ── 1. HERO SPLIT (Left: Title + Tagline + CTA | Right: Tall Hero Photo) ── */}
+      <section className="relative bg-white overflow-hidden">
+        {/* ขอบล่างฟุ้งนุ่มๆ กลืนกับพื้นหลังครีม */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 z-0"
+          style={{ background: 'linear-gradient(to top, #FAF7F2, transparent)' }}
+        />
+        <div className="relative z-10 max-w-6xl mx-auto px-6 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column */}
+          <div className="lg:col-span-6 space-y-6">
+            <div className="flex items-center gap-3">
+              <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full" />
+              <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#6E8E77]">
+                {tambon.bannerEyebrow || 'เพลินใจ ในบาง • ชุมชนลุ่มน้ำตาปี'}
+              </span>
+            </div>
 
-          {/* Right: Heading + Description + 4 Feature Icons */}
-          <div className="lg:col-span-6 space-y-5">
-            <span className="inline-block text-[11px] font-bold tracking-[0.18em] uppercase text-[#4f949a]">
-              {tambon.eyebrow}
-            </span>
+            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-serif font-bold text-[#3A5F44] leading-[1.12]">
+              {tambon.name}
+            </h1>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-bold text-[#1f3b2c] leading-[1.18]">
-              {tambon.missionLine1 && (
-                <>
-                  {tambon.missionLine1}
-                  <br />
-                </>
-              )}
-              {tambon.missionLine2}
-              {tambon.missionHighlight && (
-                <>
-                  {' '}
-                  <em className="italic font-normal text-[#4f949a]">
-                    {tambon.missionHighlight}
-                  </em>
-                </>
-              )}
-            </h2>
-
-            <p className="text-sm text-[#6B7268] leading-relaxed max-w-xl whitespace-pre-line">
-              {tambon.missionDesc}
+            <p className="text-sm sm:text-base text-[#8B7C6A] leading-relaxed max-w-lg">
+              {tambon.tagline}
             </p>
 
-            {/* Contact & QR Code Info Card (below description) */}
-            {tambon.contact && (
-              <div className="bg-[#FAF7F2] rounded-2xl p-4 border border-[#DCE3DA] shadow-xs grid grid-cols-1 sm:grid-cols-12 gap-4 items-center max-w-xl">
-                <div className="sm:col-span-6 space-y-1">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E8E77] flex items-center gap-1.5">
-                    <i className="fa-solid fa-phone text-[10px]"></i>
-                    <span>ช่องทางติดต่อ</span>
-                  </div>
-                  <a
-                    href={`tel:${tambon.contact.phone.replace(/-/g, '')}`}
-                    className="block text-sm font-bold text-[#3A5F44] hover:text-[#4f949a] transition-colors"
-                  >
-                    {tambon.contact.phone}
-                  </a>
-                  <p className="text-xs text-[#6B7268] font-medium">
-                    {tambon.contact.name}
-                  </p>
-                </div>
-
-                <div className="sm:col-span-6 sm:border-l sm:border-[#DCE3DA] sm:pl-4 flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E8E77]">
-                      QR Code
-                    </div>
-                    <p className="text-[11px] text-[#3A5F44] font-semibold leading-snug mt-0.5">
-                      {tambon.contact.qrTitle}
-                    </p>
-                    <p className="text-[11px] text-[#6B7268] mt-0.5">
-                      {tambon.contact.qrSubtitle}
-                    </p>
-                  </div>
-                  <a
-                    href={tambon.contact.playlistUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="เปิดชมสารคดีชุมชน"
-                    className="w-16 h-16 shrink-0 rounded-xl bg-white p-1.5 border border-[#DCE3DA] shadow-xs flex items-center justify-center hover:scale-105 transition-transform"
-                  >
-                    <img
-                      src={`https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(tambon.contact.playlistUrl)}`}
-                      alt="QR Code สารคดีชุมชน"
-                      className="w-full h-full object-contain"
-                    />
-                  </a>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* Extra Sections */}
-      {tambon.extraSections &&
-        tambon.extraSections.map((sec) =>
-          sec.layout === 'offset-left' ? (
-            /* Layout matching the 3rd reference image 100% (theme-adapted colors) */
-            <section
-              key={sec.id}
-              id={sec.id}
-              className="bg-[#FAF7F2] relative w-full py-16 sm:py-20 px-4 sm:px-6 overflow-hidden scroll-mt-20"
-            >
-              <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                {/* Left Side: Offset 3-Photo Collage (Auto-Loop Gallery) */}
-                <div className="lg:col-span-6">
-                  <OffsetLeftCollage images={sec.images} title={sec.title} />
-                </div>
-
-                {/* Right Side: Eyebrow + Title + Description + Contact & QR */}
-                <div className="lg:col-span-6 space-y-5">
-                  <span className="inline-block text-[11px] font-bold tracking-[0.2em] uppercase text-[#3A5F44]">
-                    {sec.eyebrow}
-                  </span>
-
-                  <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-serif font-bold text-[#1f3b2c] leading-[1.2]">
-                    {sec.title}
-                  </h2>
-
-                  <p className="text-sm text-[#555D54] leading-relaxed whitespace-pre-line">
-                    {sec.desc}
-                  </p>
-
-                  {sec.contact && (
-                    <div className="bg-white rounded-2xl p-4 border border-[#DCE3DA] shadow-xs grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-                      <div className="sm:col-span-6 space-y-1.5">
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E8E77] flex items-center gap-1.5">
-                          <i className="fa-solid fa-phone text-[10px]"></i>
-                          <span>ช่องทางติดต่อ</span>
-                        </div>
-                        {sec.contact.phones ? (
-                          <div className="space-y-1.5">
-                            {sec.contact.phones.map((p) => (
-                              <div key={p.phone}>
-                                <a
-                                  href={`tel:${p.phone.replace(/-/g, '')}`}
-                                  className="block text-sm font-bold text-[#3A5F44] hover:text-[#4f949a] transition-colors"
-                                >
-                                  {p.phone}
-                                </a>
-                                <p className="text-[11px] text-[#6B7268] font-medium">
-                                  {p.name}
-                                </p>
-                              </div>
-                            ))}
-                          </div>
-                        ) : (
-                          <>
-                            <a
-                              href={`tel:${sec.contact.phone.replace(/-/g, '')}`}
-                              className="block text-sm font-bold text-[#3A5F44] hover:text-[#4f949a] transition-colors"
-                            >
-                              {sec.contact.phone}
-                            </a>
-                            <p className="text-xs text-[#6B7268] font-medium">
-                              {sec.contact.name}
-                            </p>
-                          </>
-                        )}
-                      </div>
-
-                      <div className="sm:col-span-6 sm:border-l sm:border-[#DCE3DA] sm:pl-4 flex items-center justify-between gap-3">
-                        <div className="min-w-0">
-                          <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E8E77]">
-                            QR Code
-                          </div>
-                          <p className="text-[11px] text-[#3A5F44] font-semibold leading-snug mt-0.5">
-                            {sec.contact.qrTitle}
-                          </p>
-                          <p className="text-[11px] text-[#6B7268] mt-0.5">
-                            {sec.contact.qrSubtitle}
-                          </p>
-                        </div>
-                        <a
-                          href={sec.contact.playlistUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title="เปิดชมสารคดีชุมชน"
-                          className="w-16 h-16 shrink-0 rounded-xl bg-[#FAF7F2] p-1.5 border border-[#DCE3DA] shadow-xs flex items-center justify-center hover:scale-105 transition-transform"
-                        >
-                          <img
-                            src={`https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(sec.contact.playlistUrl)}`}
-                            alt="QR Code สารคดีชุมชน"
-                            className="w-full h-full object-contain"
-                          />
-                        </a>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </section>
-          ) : sec.layout === 'tilted-right' ? (
-            /* Layout matching the 4th reference image 100% (3 tilted overlapping cards on right, green feathered bg) */
-            <section
-              key={sec.id}
-              id={sec.id}
-              className="bg-[#E2E4D9] relative w-full py-24 sm:py-28 px-4 sm:px-6 overflow-hidden scroll-mt-20"
-            >
-              {/* Top feathered mist blending seamlessly with section above */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-24 sm:h-32 pointer-events-none z-0"
-                style={{
-                  background: `linear-gradient(to bottom, rgba(${sec.topMistColor || '250,247,242'},1) 0%, rgba(${sec.topMistColor || '250,247,242'},0.85) 25%, rgba(${sec.topMistColor || '250,247,242'},0.4) 60%, transparent 100%)`,
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  const el = document.getElementById('tambon-overview');
+                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }}
-              />
-              {/* Bottom feathered mist blending with #FAF7F2 below */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-24 sm:h-32 pointer-events-none z-0"
-                style={{
-                  background:
-                    'linear-gradient(to top, rgba(250,247,242,1) 0%, rgba(250,247,242,0.85) 25%, rgba(250,247,242,0.4) 60%, transparent 100%)',
-                }}
-              />
-
-              <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                {/* Left Side: Badge + Title + Description + Contact & QR */}
-                <div className="lg:col-span-5 space-y-5">
-                  <span className="inline-block px-3.5 py-1 rounded-full bg-white/80 text-[#3A5F44] border border-[#A9C7B6] text-[11px] font-bold tracking-[0.15em] uppercase shadow-xs">
-                    {sec.eyebrow}
-                  </span>
-
-                  <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-bold text-[#1f3b2c] leading-[1.18]">
-                    {sec.title}
-                  </h2>
-
-                  <p className="text-sm text-[#555D54] leading-relaxed whitespace-pre-line">
-                    {sec.desc}
-                  </p>
-
-                  {sec.contact && (
-                    <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-4 border border-[#A9C7B6]/70 shadow-xs grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-                      <div className="sm:col-span-6 space-y-1.5">
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E8E77] flex items-center gap-1.5">
-                          <i className="fa-solid fa-phone text-[10px]"></i>
-                          <span>ช่องทางติดต่อ</span>
-                        </div>
-                        {sec.contact.phones ? (
-                          <div className="space-y-1.5">
-                            {sec.contact.phones.map((p) => (
-                              <div key={p.phone}>
-                                <a
-                                  href={`tel:${p.phone.replace(/-/g, '')}`}
-                                  className="block text-sm font-bold text-[#3A5F44] hover:text-[#4f949a] transition-colors"
-                                >
-                                  {p.phone}
-                                </a>
-                                <p className="text-[11px] text-[#6B7268] font-medium">
-                                  {p.name}
-                                </p>
-                              </div>
-                            ))}
-                          </div>
-                        ) : (
-                          <>
-                            <a
-                              href={`tel:${sec.contact.phone.replace(/-/g, '')}`}
-                              className="block text-sm font-bold text-[#3A5F44] hover:text-[#4f949a] transition-colors"
-                            >
-                              {sec.contact.phone}
-                            </a>
-                            <p className="text-xs text-[#6B7268] font-medium">
-                              {sec.contact.name}
-                            </p>
-                          </>
-                        )}
-                      </div>
-
-                      <div className="sm:col-span-6 sm:border-l sm:border-[#DCE3DA] sm:pl-4 flex items-center justify-between gap-3">
-                        <div className="min-w-0">
-                          <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E8E77]">
-                            QR Code
-                          </div>
-                          <p className="text-[11px] text-[#3A5F44] font-semibold leading-snug mt-0.5">
-                            {sec.contact.qrTitle}
-                          </p>
-                          <p className="text-[11px] text-[#6B7268] mt-0.5">
-                            {sec.contact.qrSubtitle}
-                          </p>
-                        </div>
-                        <a
-                          href={sec.contact.playlistUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title="เปิดชมสารคดีชุมชน"
-                          className="w-16 h-16 shrink-0 rounded-xl bg-white p-1.5 border border-[#DCE3DA] shadow-xs flex items-center justify-center hover:scale-105 transition-transform"
-                        >
-                          <img
-                            src={`https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(sec.contact.playlistUrl)}`}
-                            alt="QR Code สารคดีชุมชน"
-                            className="w-full h-full object-contain"
-                          />
-                        </a>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Right Side: 3 Tilted Overlapping Cards (Auto-Loop Gallery) */}
-                <div className="lg:col-span-7">
-                  <TiltedRightCollage images={sec.images} title={sec.title} />
-                </div>
-              </div>
-
-              {/* Centered Bottom Logo (e.g. เพลินใจ ในบาง for ตลาดน้ำประชารัฐบางใบไม้) */}
-              {sec.centerLogo && (
-                <div className="relative z-10 mt-12 sm:mt-16 flex justify-center">
-                  <img
-                    src={sec.centerLogo}
-                    alt="เพลินใจ ในบาง"
-                    className="w-64 sm:w-80 lg:w-96 h-auto object-contain pointer-events-none select-none opacity-85"
-                    style={{
-                      filter:
-                        'brightness(0) saturate(100%) invert(29%) sepia(18%) saturate(850%) hue-rotate(85deg) brightness(95%) contrast(92%)',
-                    }}
-                  />
-                </div>
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+              >
+                <span>สำรวจเรื่องราวชุมชน</span>
+                <i className="fa-solid fa-arrow-down text-[11px]" />
+              </button>
+              {tambon.image && (
+                <a
+                  href={`/docs/${tambon.id}.pdf`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#FAF7F2] hover:bg-[#D9A58B] text-[#3A5F44] hover:text-white border border-[#DCE3DA] text-xs font-semibold transition-colors"
+                >
+                  <i className="fa-regular fa-file-pdf text-sm" />
+                  <span>เปิดดูแผนผัง (PDF)</span>
+                </a>
               )}
-            </section>
-          ) : sec.layout === 'curved-left' ? (
-            /* Curved 3-photo collage on left (same shape style as กิจกรรมสานหมาน้ำ), text on right */
-            <section
-              key={sec.id}
-              id={sec.id}
-              className="bg-[#FAF7F2] relative w-full py-16 sm:py-20 px-4 sm:px-6 overflow-hidden scroll-mt-20"
-            >
-              <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                {/* Left Side: 3-Photo Curved Collage */}
-                <div className="lg:col-span-6">
-                  <div className="grid grid-cols-12 gap-3.5 items-stretch max-w-lg mx-auto lg:mr-auto">
-                    {/* Left Tall Photo */}
-                    <div className="col-span-6 overflow-hidden rounded-[80px_68px_12px_80px] shadow-md border-2 border-white min-h-[300px] sm:min-h-[340px]">
-                      <img
-                        src={sec.images[0]}
-                        alt={`${sec.title} ภาพที่ 1`}
-                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
+              <Link
+                to="/map"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-[#E2E4D9] text-[#3A5F44] border border-[#DCE3DA] text-xs font-semibold transition-colors"
+              >
+                <span>ดูแผนที่ 36 จุด</span>
+              </Link>
+            </div>
 
-                    {/* Right 2 Stacked Photos */}
-                    <div className="col-span-6 flex flex-col gap-3.5">
-                      <div className="flex-1 overflow-hidden rounded-[44px_12px_44px_12px] shadow-md border-2 border-white min-h-[142px]">
-                        <img
-                          src={sec.images[1]}
-                          alt={`${sec.title} ภาพที่ 2`}
-                          className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                        />
-                      </div>
-                      <div className="flex-1 overflow-hidden rounded-[12px_44px_44px_44px] shadow-md border-2 border-white min-h-[142px]">
-                        <img
-                          src={sec.images[2]}
-                          alt={`${sec.title} ภาพที่ 3`}
-                          className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                        />
-                      </div>
-                    </div>
+            {/* ติดต่อประสานงานเฉพาะตำบลนั้นๆ (ไม่มีกรอบพื้นหลังและไม่มีปุ่มเลือกตำบลอื่น) */}
+            <div className="pt-4 border-t border-[#ECEAE4] flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="text-sm font-bold text-[#3A5F44]">
+                  ติดต่อประสานงาน • {tambon.name}
+                </div>
+                {tambon.contact ? (
+                  <div className="text-xs text-[#6B7268]">
+                    <a
+                      href={`tel:${(tambon.contact.phone || '').replace(/-/g, '')}`}
+                      className="font-bold text-[#3A5F44] hover:text-[#D9A58B] mr-2"
+                    >
+                      <i className="fa-solid fa-phone text-[10px] mr-1" />
+                      {tambon.contact.phone}
+                    </a>
+                    <span>{tambon.contact.name}</span>
                   </div>
-                </div>
-
-                {/* Right Side: Eyebrow + Title + Description + Contact & QR */}
-                <div className="lg:col-span-6 space-y-5">
-                  <span className="inline-block text-[11px] font-bold tracking-[0.2em] uppercase text-[#3A5F44]">
-                    {sec.eyebrow}
-                  </span>
-
-                  <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-serif font-bold text-[#1f3b2c] leading-[1.2]">
-                    {sec.title}
-                  </h2>
-
-                  <p className="text-sm text-[#555D54] leading-relaxed whitespace-pre-line">
-                    {sec.desc}
-                  </p>
-
-                  {sec.contact && (
-                    <div className="bg-white rounded-2xl p-4 border border-[#DCE3DA] shadow-xs grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-                      <div className="sm:col-span-6 space-y-1.5">
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E8E77] flex items-center gap-1.5">
-                          <i className="fa-solid fa-phone text-[10px]"></i>
-                          <span>ช่องทางติดต่อ</span>
-                        </div>
-                        {sec.contact.phones ? (
-                          <div className="space-y-1.5">
-                            {sec.contact.phones.map((p) => (
-                              <div key={p.phone}>
-                                <a
-                                  href={`tel:${p.phone.replace(/-/g, '')}`}
-                                  className="block text-sm font-bold text-[#3A5F44] hover:text-[#4f949a] transition-colors"
-                                >
-                                  {p.phone}
-                                </a>
-                                <p className="text-[11px] text-[#6B7268] font-medium">
-                                  {p.name}
-                                </p>
-                              </div>
-                            ))}
-                          </div>
-                        ) : (
-                          <>
-                            <a
-                              href={`tel:${sec.contact.phone.replace(/-/g, '')}`}
-                              className="block text-sm font-bold text-[#3A5F44] hover:text-[#4f949a] transition-colors"
-                            >
-                              {sec.contact.phone}
-                            </a>
-                            <p className="text-xs text-[#6B7268] font-medium">
-                              {sec.contact.name}
-                            </p>
-                          </>
-                        )}
-                      </div>
-
-                      <div className="sm:col-span-6 sm:border-l sm:border-[#DCE3DA] sm:pl-4 flex items-center justify-between gap-3">
-                        <div className="min-w-0">
-                          <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E8E77]">
-                            QR Code
-                          </div>
-                          <p className="text-[11px] text-[#3A5F44] font-semibold leading-snug mt-0.5">
-                            {sec.contact.qrTitle}
-                          </p>
-                          <p className="text-[11px] text-[#6B7268] mt-0.5">
-                            {sec.contact.qrSubtitle}
-                          </p>
-                        </div>
-                        <a
-                          href={sec.contact.playlistUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title="เปิดชมสารคดีชุมชน"
-                          className="w-16 h-16 shrink-0 rounded-xl bg-[#FAF7F2] p-1.5 border border-[#DCE3DA] shadow-xs flex items-center justify-center hover:scale-105 transition-transform"
-                        >
-                          <img
-                            src={`https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(sec.contact.playlistUrl)}`}
-                            alt="QR Code สารคดีชุมชน"
-                            className="w-full h-full object-contain"
-                          />
-                        </a>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </section>
-          ) : (
-            <section
-              key={sec.id}
-              id={sec.id}
-              className="bg-[#E2E4D9] relative w-full py-24 sm:py-28 px-4 sm:px-6 overflow-hidden scroll-mt-20"
-            >
-            {/* Top feathered white mist */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-24 sm:h-32 pointer-events-none z-0"
-              style={{
-                background:
-                  'linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,0.85) 25%, rgba(255,255,255,0.4) 60%, transparent 100%)',
-              }}
-            />
-            {/* Bottom feathered white mist */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-24 sm:h-32 pointer-events-none z-0"
-              style={{
-                background:
-                  'linear-gradient(to top, rgba(250,247,242,1) 0%, rgba(250,247,242,0.85) 25%, rgba(250,247,242,0.4) 60%, transparent 100%)',
-              }}
-            />
-
-            <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              {/* Left Side: Title + Content + Contact + QR Code */}
-              <div className="lg:col-span-6 space-y-5">
-                <span className="inline-block text-[11px] font-bold tracking-[0.18em] uppercase text-[#4f949a]">
-                  {sec.eyebrow}
-                </span>
-
-                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-bold text-[#1f3b2c] leading-[1.18]">
-                  {sec.title}
-                </h2>
-
-                <p className="text-sm text-[#555D54] leading-relaxed max-w-xl whitespace-pre-line">
-                  {sec.desc}
-                </p>
-
-                {sec.contact && (
-                  <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-4 border border-[#A9C7B6]/70 shadow-xs grid grid-cols-1 sm:grid-cols-12 gap-4 items-center max-w-xl">
-                    <div className="sm:col-span-6 space-y-1">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E8E77] flex items-center gap-1.5">
-                        <i className="fa-solid fa-phone text-[10px]"></i>
-                        <span>ช่องทางติดต่อ</span>
-                      </div>
-                      <a
-                        href={`tel:${sec.contact.phone.replace(/-/g, '')}`}
-                        className="block text-sm font-bold text-[#3A5F44] hover:text-[#4f949a] transition-colors"
-                      >
-                        {sec.contact.phone}
-                      </a>
-                      <p className="text-xs text-[#6B7268] font-medium">
-                        {sec.contact.name}
-                      </p>
-                    </div>
-
-                    <div className="sm:col-span-6 sm:border-l sm:border-[#DCE3DA] sm:pl-4 flex items-center justify-between gap-3">
-                      <div className="min-w-0">
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E8E77]">
-                          QR Code
-                        </div>
-                        <p className="text-[11px] text-[#3A5F44] font-semibold leading-snug mt-0.5">
-                          {sec.contact.qrTitle}
-                        </p>
-                        <p className="text-[11px] text-[#6B7268] mt-0.5">
-                          {sec.contact.qrSubtitle}
-                        </p>
-                      </div>
-                      <a
-                        href={sec.contact.playlistUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title="เปิดชมสารคดีชุมชน"
-                        className="w-16 h-16 shrink-0 rounded-xl bg-white p-1.5 border border-[#DCE3DA] shadow-xs flex items-center justify-center hover:scale-105 transition-transform"
-                      >
-                        <img
-                          src={`https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(sec.contact.playlistUrl)}`}
-                          alt="QR Code สารคดีชุมชน"
-                          className="w-full h-full object-contain"
-                        />
-                      </a>
-                    </div>
+                ) : (
+                  <div className="text-xs text-[#8B7C6A]">
+                    ศูนย์ประสานงานการท่องเที่ยวชุมชนลุ่มน้ำคลองร้อยสาย
                   </div>
                 )}
               </div>
 
-              {/* Right Side: 3-Photo Collage matching the reference image 100% (1 tall left + 2 stacked right) */}
-              <div className="lg:col-span-6">
-                <div className="grid grid-cols-12 gap-3.5 items-stretch max-w-lg mx-auto lg:ml-auto">
-                  {/* Left Tall Photo */}
-                  <div className="col-span-6 overflow-hidden rounded-[80px_68px_12px_80px] shadow-md border-2 border-white min-h-[300px] sm:min-h-[340px]">
-                    <img
-                      src={sec.images[0]}
-                      alt={`${sec.title} ภาพที่ 1`}
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
+              {tambon.contact?.playlistUrl && (
+                <a
+                  href={tambon.contact.playlistUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-14 h-14 shrink-0 rounded-xl bg-white p-1 border border-[#DCE3DA] hover:scale-105 transition-transform"
+                  title="เปิดชมสารคดีชุมชน"
+                >
+                  <img
+                    src={`https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(tambon.contact.playlistUrl)}`}
+                    alt="QR Code"
+                    className="w-full h-full object-contain"
+                  />
+                </a>
+              )}
+            </div>
 
-                  {/* Right 2 Stacked Photos */}
-                  <div className="col-span-6 flex flex-col gap-3.5">
-                    <div className="flex-1 overflow-hidden rounded-[44px_12px_44px_12px] shadow-md border-2 border-white min-h-[142px]">
-                      <img
-                        src={sec.images[1]}
-                        alt={`${sec.title} ภาพที่ 2`}
-                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                      />
+          </div>
+
+          {/* Right Column: Tall Hero Photo */}
+          <div className="lg:col-span-6">
+            <div className="aspect-[4/5] max-h-[540px] w-full rounded-3xl overflow-hidden border border-[#DCE3DA] shadow-lg bg-[#EAECE8]">
+              <img
+                src={collage[0] || tambon.bannerImage}
+                alt={tambon.name}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 2. OVERVIEW BLOCK ("ภาพรวมตำบล" : 3 Equal Photos + 2-Column Text) ── */}
+      <section id="tambon-overview" className="max-w-6xl mx-auto px-6 py-16 sm:py-20 scroll-mt-16">
+        <div className="mb-8">
+          <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#D9A58B] block mb-2">
+            {tambon.eyebrow || `ภาพรวม • ${tambon.shortName}`}
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#3A5F44]">
+            {tambon.missionLine2 || tambon.name}
+          </h2>
+        </div>
+
+        {/* 3 Equal Photos Row */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-10">
+          {[0, 1, 2].map((idx) => (
+            <div
+              key={idx}
+              className="aspect-[4/3] rounded-2xl overflow-hidden border border-[#DCE3DA] bg-[#EAECE8] shadow-sm"
+            >
+              <img
+                src={collage[idx] || collage[0]}
+                alt={`${tambon.missionLine2 || tambon.name} ภาพที่ ${idx + 1}`}
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* 2-Column Text */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm text-[#6B7268] leading-relaxed">
+          <div>
+            <p className="whitespace-pre-line">{leftDesc}</p>
+          </div>
+          <div>
+            <p className="whitespace-pre-line">{rightDesc}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 3. FEATURED SPOT (Asymmetric 2-Col Split: Tall Left + Text/Btn + Wide Photo Right) ── */}
+      {featuredSection && (
+        <section
+          id={featuredSection.id}
+          className="relative bg-white py-20 sm:py-24 px-6 scroll-mt-16 overflow-hidden"
+        >
+          {/* ขอบบน-ล่างฟุ้งนุ่มๆ */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-20 z-0"
+            style={{ background: 'linear-gradient(to bottom, #FAF7F2, transparent)' }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 z-0"
+            style={{ background: 'linear-gradient(to top, #FAF7F2, transparent)' }}
+          />
+          <div className="relative z-10 max-w-6xl mx-auto">
+            <div className="mb-8">
+              <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#D9A58B] block mb-2">
+                {featuredSection.eyebrow}
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#3A5F44]">
+                {featuredSection.title}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+              {/* Left Tall Photo */}
+              <div className="lg:col-span-6">
+                <div className="h-full min-h-[340px] max-h-[540px] rounded-3xl overflow-hidden border border-[#DCE3DA] shadow-sm bg-[#EAECE8]">
+                  <img
+                    src={featuredSection.images?.[0] || collage[0]}
+                    alt={featuredSection.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+
+              {/* Right Text + CTA + Landscape Photo */}
+              <div className="lg:col-span-6 flex flex-col justify-between gap-6">
+                <div className="space-y-4">
+                  <p className="text-sm text-[#6B7268] leading-relaxed whitespace-pre-line">
+                    {featuredSection.desc}
+                  </p>
+                  {featuredSection.contact && (
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                      <a
+                        href={`tel:${(featuredSection.contact.phone || '').replace(/-/g, '')}`}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold transition-colors"
+                      >
+                        <i className="fa-solid fa-phone text-[10px]" />
+                        <span>ติดต่อ: {featuredSection.contact.phone}</span>
+                      </a>
+                      <span className="text-xs text-[#8B7C6A]">{featuredSection.contact.name}</span>
                     </div>
-                    <div className="flex-1 overflow-hidden rounded-[12px_44px_44px_44px] shadow-md border-2 border-white min-h-[142px]">
-                      <img
-                        src={sec.images[2]}
-                        alt={`${sec.title} ภาพที่ 3`}
-                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                  </div>
+                  )}
+                </div>
+
+                <div className="aspect-[16/9] rounded-2xl overflow-hidden border border-[#DCE3DA] shadow-sm bg-[#EAECE8]">
+                  <img
+                    src={featuredSection.images?.[1] || featuredSection.images?.[0] || collage[1]}
+                    alt={`${featuredSection.title} บรรยากาศ`}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               </div>
             </div>
-          </section>
-          )
-        )}
+          </div>
+        </section>
+      )}
 
-      {/* Main Content */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 mt-10">
-        {tambon.image ? (
-          <div className="space-y-6">
-            {/* Highlights Pills */}
-            {tambon.highlights.length > 0 && (
-              <div className="bg-white rounded-2xl p-5 border border-[#DCE3DA] shadow-sm">
-                <div className="text-xs font-bold text-[#6E8E77] uppercase tracking-wider mb-3 flex items-center gap-2">
-                  <i className="fa-solid fa-map-pin"></i>
-                  <span>จุดเช็กอินแนะนำใน{tambon.name}</span>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {tambon.highlights.map((spot, index) => (
-                    <span
-                      key={spot}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium bg-[#F4F6F3] text-[#3A5F44] px-3 py-1.5 rounded-full border border-[#DCE3DA]"
-                    >
-                      <span className="w-4 h-4 rounded-full bg-[#3A5F44] text-white text-[10px] font-bold flex items-center justify-center">
-                        {index + 1}
-                      </span>
-                      {spot}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
+      {/* ── 4. SPOTS PORTFOLIO GRID (3x2 Grid: 5 Spot Photos + 6th Summary/CTA Slot) ── */}
+      {gridSpots.length > 0 && (
+        <section className="max-w-6xl mx-auto px-6 py-16 sm:py-20">
+          <div className="mb-8">
+            <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#D9A58B] block mb-2">
+              CHECK-IN HIGHLIGHTS • {tambon.shortName}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#3A5F44]">
+              เส้นทางท่องเที่ยวและจุดเช็กอิน
+            </h2>
+          </div>
 
-            {/* Infographic Image Display */}
-            <div className="bg-white rounded-3xl p-3 sm:p-5 border border-[#DCE3DA] shadow-md">
-              <div className="flex items-center justify-between gap-2 mb-3 px-1">
-                <span className="text-xs text-[#8B7C6A]">
-                  คลิกที่ภาพเพื่อขยายดูรายละเอียดขนาดเต็ม
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setIsZoomed(true)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3A5F44] hover:text-white bg-[#E2E4D9] hover:bg-[#3A5F44] px-3.5 py-1.5 rounded-full transition-colors cursor-pointer"
-                >
-                  <i className="fa-solid fa-magnifying-glass-plus"></i>
-                  <span>ขยายภาพ</span>
-                </button>
-              </div>
-              <div
-                onClick={() => setIsZoomed(true)}
-                className="cursor-zoom-in overflow-hidden rounded-2xl border border-[#EAECE8]"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {gridSpots.map((spot) => (
+              <button
+                key={spot.id}
+                type="button"
+                onClick={() => {
+                  const el = document.getElementById(spot.id);
+                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#DCE3DA] bg-[#EAECE8] shadow-sm text-left cursor-pointer"
               >
                 <img
-                  src={tambon.image}
-                  alt={`แผนผังจุดเช็กอิน ${tambon.name}`}
-                  className="w-full h-auto object-contain mx-auto"
+                  src={spot.images?.[0] || collage[0]}
+                  alt={spot.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 text-white">
+                  <span className="text-[10px] font-bold tracking-wider uppercase text-[#F0C24B] block">
+                    {spot.eyebrow}
+                  </span>
+                  <div className="text-base font-bold leading-snug mt-0.5">{spot.title}</div>
+                </div>
+              </button>
+            ))}
+
+            {/* Slot 6: Editorial Summary & CTA */}
+            <div className="rounded-2xl p-6 bg-white border border-[#DCE3DA] shadow-sm flex flex-col justify-between">
+              <div className="space-y-2.5">
+                <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#D9A58B]">
+                  {tambon.name}
+                </span>
+                <h3 className="text-xl font-serif font-bold text-[#3A5F44]">
+                  ปักหมุดครบทุกจุดในตำบล
+                </h3>
+                <p className="text-xs text-[#8B7C6A] leading-relaxed">
+                  เลือกดูรายละเอียดเส้นทาง พิกัดแผนที่ และเบอร์ติดต่อประสานงานชุมชนของ{tambon.name} หรือเปิดแผนที่รวม 36 จุดเช็กอิน
+                </p>
+              </div>
+              <div className="pt-4">
+                <Link
+                  to="/map"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold transition-colors"
+                >
+                  <span>เปิดแผนที่ชุมชน</span>
+                  <i className="fa-solid fa-arrow-right text-[11px]" />
+                </Link>
               </div>
             </div>
           </div>
-        ) : !tambon.extraSections || tambon.extraSections.length === 0 ? (
-          /* Coming Soon State */
-          <div className="bg-white rounded-3xl p-10 sm:p-16 border border-[#DCE3DA] shadow-sm text-center">
-            <div className="w-16 h-16 rounded-full bg-[#E2E4D9] text-[#3A5F44] flex items-center justify-center mx-auto mb-5 text-2xl">
-              <i className="fa-regular fa-clock"></i>
-            </div>
-            <h2 className="text-2xl font-serif font-bold text-[#3A5F44]">
-              {tambon.name}
+        </section>
+      )}
+
+      {/* ── 5. REMAINING STORY / DOCUMENTARY SECTIONS (Asymmetric Editorial Splits) ── */}
+      {remainingSections.length > 0 && (
+        <div className="space-y-0">
+          {remainingSections.map((sec, idx) => (
+            <section
+              key={sec.id}
+              id={sec.id}
+              className={`relative py-20 sm:py-24 px-6 scroll-mt-16 overflow-hidden ${
+                idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF7F2]'
+              }`}
+            >
+              {idx % 2 === 0 && (
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-20 z-0"
+                    style={{ background: 'linear-gradient(to bottom, #FAF7F2, transparent)' }}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-20 z-0"
+                    style={{ background: 'linear-gradient(to top, #FAF7F2, transparent)' }}
+                  />
+                </>
+              )}
+              <div className="relative z-10 max-w-6xl mx-auto">
+                <div className="mb-8">
+                  <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#D9A58B] block mb-2">
+                    {sec.eyebrow}
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#3A5F44]">
+                    {sec.title}
+                  </h2>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                  <div className="lg:col-span-6">
+                    <div className="h-full min-h-[320px] max-h-[520px] rounded-3xl overflow-hidden border border-[#DCE3DA] shadow-sm bg-[#EAECE8]">
+                      <img
+                        src={sec.images?.[0] || collage[0]}
+                        alt={sec.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-6 flex flex-col justify-between gap-6">
+                    <div className="space-y-4">
+                      <p className="text-sm text-[#6B7268] leading-relaxed whitespace-pre-line">
+                        {sec.desc}
+                      </p>
+                      {sec.contact && (
+                        <div className="flex flex-wrap items-center gap-3 pt-1">
+                          {sec.contact.phone && (
+                            <a
+                              href={`tel:${sec.contact.phone.replace(/-/g, '')}`}
+                              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#3A5F44] text-[#3A5F44] hover:bg-[#3A5F44] hover:text-white text-xs font-semibold transition-colors"
+                            >
+                              <i className="fa-solid fa-phone text-[10px]" />
+                              <span>{sec.contact.phone}</span>
+                            </a>
+                          )}
+                          {sec.contact.playlistUrl && (
+                            <a
+                              href={sec.contact.playlistUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold transition-colors"
+                            >
+                              <i className="fa-brands fa-youtube text-xs" />
+                              <span>ชมสารคดีชุมชน</span>
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="aspect-[16/9] rounded-2xl overflow-hidden border border-[#DCE3DA] shadow-sm bg-[#EAECE8]">
+                      <img
+                        src={sec.images?.[1] || sec.images?.[0] || collage[1]}
+                        alt={`${sec.title} ภาพประกอบ`}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          ))}
+        </div>
+      )}
+
+      {/* ── 6. BENTO GALLERY MARQUEE (สไลด์ภาพรวมบรรยากาศในตำบลแบบต่อเนื่อง) ── */}
+      <section className="pt-16 pb-4 overflow-hidden">
+        <style>{`
+          @keyframes tambon-marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+          }
+          .tambon-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: tambon-marquee 38s linear infinite;
+          }
+          .tambon-marquee-wrap:hover .tambon-marquee-track {
+            animation-play-state: paused;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .tambon-marquee-track { animation: none; }
+          }
+        `}</style>
+
+        <div className="max-w-6xl mx-auto px-6 mb-6 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#D9A58B] block">
+              GALLERY • {tambon.shortName}
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#3A5F44] mt-1">
+              ภาพบรรยากาศ{tambon.name}
             </h2>
-            <p className="text-sm text-[#8B7C6A] mt-3 max-w-md mx-auto leading-relaxed">
-              ขณะนี้กำลังอยู่ระหว่างการรวบรวมข้อมูลและจัดทำภาพเส้นทางท่องเที่ยวเชิงวัฒนธรรมของ{tambon.name} สามารถเลือกชมข้อมูลตำบลอื่นๆ ในชุมชนในบางได้จากแถบด้านบนครับ
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => navigate('/tambon/bangbaimai')}
-                className="px-5 py-2.5 rounded-full bg-[#3A5F44] hover:bg-[#2D4732] text-white text-xs font-semibold transition-colors cursor-pointer"
-              >
-                ดูตำบลบางใบไม้
-              </button>
-              <Link
-                to="/"
-                className="px-5 py-2.5 rounded-full bg-[#F4F6F3] hover:bg-[#E2E4D9] text-[#3A5F44] text-xs font-semibold border border-[#DCE3DA] transition-colors"
-              >
-                กลับหน้าแรก
-              </Link>
-            </div>
           </div>
-        ) : null}
+          <span className="text-xs text-[#8B7C6A]">
+            ชี้เมาส์บนภาพเพื่อหยุดดู • รวม {uniqueGallery.length} ภาพ
+          </span>
+        </div>
+
+        <div className="tambon-marquee-wrap relative w-full overflow-hidden">
+          {/* ขอบซ้าย-ขวาฟุ้งนุ่มๆ */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 z-10"
+            style={{ background: 'linear-gradient(to right, #FAF7F2, transparent)' }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 z-10"
+            style={{ background: 'linear-gradient(to left, #FAF7F2, transparent)' }}
+          />
+
+          <div className="tambon-marquee-track">
+            {renderBentoSet(0, 'set-a')}
+            {renderBentoSet(8, 'set-b')}
+            {renderBentoSet(0, 'set-a-dup')}
+            {renderBentoSet(8, 'set-b-dup')}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 7. โลโก้เว็บไซต์อยู่ตรงกลางด้านล่างสุด ── */}
+      <div className="pt-12 pb-4 flex justify-center px-6">
+        <img
+          src={ploenjaiLogo}
+          alt="เพลินใจ ในบาง"
+          className="w-48 sm:w-64 h-auto object-contain select-none opacity-85"
+          style={{
+            filter:
+              'brightness(0) saturate(100%) invert(29%) sepia(18%) saturate(850%) hue-rotate(85deg) brightness(95%) contrast(92%)',
+          }}
+        />
       </div>
 
       {/* Lightbox Modal for Fullscreen Zoom */}

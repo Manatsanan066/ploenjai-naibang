@@ -7,6 +7,8 @@ import PlaceDetail from './pages/PlaceDetail.jsx';
 import MapView from './pages/MapView.jsx';
 import Admin from './pages/Admin.jsx';
 import TambonDetail from './pages/TambonDetail.jsx';
+import Products from './pages/Products.jsx';
+import ProductDetail from './pages/ProductDetail.jsx';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 
@@ -21,6 +23,8 @@ function App() {
         <Route path="/places/:id" element={<PlaceDetail />} />
         <Route path="/tambon/:id" element={<TambonDetail />} />
         <Route path="/map" element={<MapView />} />
+        <Route path="/products" element={<Products />} />
+        <Route path="/products/:id" element={<ProductDetail />} />
         <Route path="/admin" element={<Admin />} />
       </Routes>
       <Footer />

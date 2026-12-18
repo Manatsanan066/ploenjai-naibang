@@ -1,11 +1,20 @@
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import map1Img from '../assets/map1.png';
-import { TAMBON_CONFIG, SPOTS_DATA } from '../data/tambonSpots.js';
+import { TAMBON_CONFIG } from '../data/tambonSpots.js';
+import { fetchPlaces, loadPlacesSync } from '../services/dataStore.js';
 
 function MapView() {
+  const [spots, setSpots] = useState(() => loadPlacesSync());
   const [currentFilter, setCurrentFilter] = useState('ทั้งหมด');
   const [selectedId, setSelectedId] = useState(1);
+
+  useEffect(() => {
+    const sync = () => setSpots(loadPlacesSync());
+    fetchPlaces().then(setSpots);
+    window.addEventListener('ploenjai:data-updated', sync);
+    return () => window.removeEventListener('ploenjai:data-updated', sync);
+  }, []);
 
   // Zoom & Pan state
   const [scale, setScale] = useState(1);
@@ -14,13 +23,13 @@ function MapView() {
   const dragStartRef = useRef({ x: 0, y: 0 });
   const mapViewportRef = useRef(null);
 
-  const selectedSpot = SPOTS_DATA.find((s) => s.id === selectedId) || SPOTS_DATA[0];
-  const selectedTambon = TAMBON_CONFIG[selectedSpot.tambon];
+  const selectedSpot = spots.find((s) => s.id === selectedId) || spots[0];
+  const selectedTambon = TAMBON_CONFIG[selectedSpot.tambon] || TAMBON_CONFIG['บางใบไม้'];
 
   const filteredSpots =
     currentFilter === 'ทั้งหมด'
-      ? SPOTS_DATA
-      : SPOTS_DATA.filter((s) => s.tambon === currentFilter);
+      ? spots
+      : spots.filter((s) => s.tambon === currentFilter);
 
   const handleZoom = (delta) => {
     setScale((prev) => {
@@ -63,7 +72,7 @@ function MapView() {
   const handleFilterChange = (tambon) => {
     setCurrentFilter(tambon);
     if (tambon !== 'ทั้งหมด') {
-      const first = SPOTS_DATA.find((s) => s.tambon === tambon);
+      const first = spots.find((s) => s.tambon === tambon);
       if (first) setSelectedId(first.id);
     }
   };
@@ -206,7 +215,7 @@ function MapView() {
 
                 {/* 36 Interactive Numbered Pins */}
                 <div className="absolute inset-0">
-                  {SPOTS_DATA.map((spot) => {
+                  {spots.map((spot) => {
                     const isSelected = spot.id === selectedId;
                     const isDimmed =
                       currentFilter !== 'ทั้งหมด' && spot.tambon !== currentFilter;

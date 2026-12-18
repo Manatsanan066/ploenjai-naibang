@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SPOT_GALLERIES } from '../data/spotGalleries.js';
 import { LoopPhoto, useGalleryTicker } from '../components/LoopPhotoSlot.jsx';
@@ -8,6 +8,7 @@ import boatImg from '../assets/boat.png';
 import canalBg from '../assets/canal-bg.jpg';
 import TourPackageCarousel from '../components/TourPackageCarousel.jsx';
 import MasterplanSection from '../components/MasterplanSection.jsx';
+import TravelerHighlightsSection from '../components/TravelerHighlightsSection.jsx';
 import OnlineChannelsSection from '../components/OnlineChannelsSection.jsx';
 
 // ── หิ่งห้อยลอยในส่วน Hero ──
@@ -44,89 +45,6 @@ function Fireflies() {
           }}
         />
       ))}
-    </div>
-  );
-}
-
-// ── เส้นทางเรือประ: ค่อยๆ ขีดตามการเลื่อนหน้าจอ (เฉพาะจอ md ขึ้นไป) ──
-const TRAIL_D =
-  'M 40 0 C 300 80, 700 40, 960 140 S 700 330, 300 380 S 40 520, 250 600 S 800 640, 960 760 S 700 940, 500 1000';
-
-function BoatTrail() {
-  const wrapRef = useRef(null);
-  const pathRef = useRef(null);
-  const maskRef = useRef(null);
-  const boatRef = useRef(null);
-
-  useEffect(() => {
-    const wrap = wrapRef.current;
-    const path = pathRef.current;
-    const mask = maskRef.current;
-    const boat = boatRef.current;
-    if (!wrap || !path || !mask || !boat) return undefined;
-
-    const total = path.getTotalLength();
-    mask.style.strokeDasharray = String(total);
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const r = wrap.getBoundingClientRect();
-      let p = reduce ? 1 : (window.innerHeight * 0.75 - r.top) / r.height;
-      p = Math.min(1, Math.max(0, p));
-      mask.style.strokeDashoffset = String(total * (1 - p));
-      const pt = path.getPointAtLength(total * p);
-      boat.style.left = `${pt.x / 10}%`;
-      boat.style.top = `${pt.y / 10}%`;
-      boat.style.opacity = !reduce && p > 0.01 && p < 0.995 ? '1' : '0';
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  return (
-    <div ref={wrapRef} aria-hidden="true" className="hidden md:block absolute inset-0 z-0 pointer-events-none overflow-hidden">
-      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1000 1000" preserveAspectRatio="none">
-        <defs>
-          <mask id="boat-trail-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
-            <path ref={maskRef} d={TRAIL_D} fill="none" stroke="#fff" strokeWidth="40" strokeLinecap="round" />
-          </mask>
-        </defs>
-        <path
-          ref={pathRef}
-          d={TRAIL_D}
-          fill="none"
-          stroke="#6E8E77"
-          strokeWidth="2"
-          strokeDasharray="2 10"
-          strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
-          opacity="0.7"
-          mask="url(#boat-trail-mask)"
-        />
-      </svg>
-      <div
-        ref={boatRef}
-        className="absolute -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300"
-        style={{ left: '4%', top: '0%', opacity: 0 }}
-      >
-        <svg viewBox="0 0 28 24" className="w-8 h-7 text-[#3A5F44] drop-shadow-md" fill="currentColor">
-          <path d="M2 16 L26 16 L21 22 L7 22 Z" />
-          <path d="M14 2 L14 15 L23 13 Z" />
-          <path d="M12.5 5 L12.5 15 L6 14 Z" opacity="0.7" />
-        </svg>
-      </div>
     </div>
   );
 }
@@ -214,6 +132,20 @@ function Home() {
 
   const cardTicker = useGalleryTicker(30, 3200);
 
+  // รูปสำหรับคอลลาจ 3 ช่องในส่วน Hero
+  const heroPhotos = useMemo(
+    () => [
+      ...bangbaimaiPhotos.slice(0, 3),
+      ...bangsaiPhotos.slice(0, 3),
+      ...bangphoPhotos.slice(0, 3),
+      ...bangchanaPhotos.slice(0, 2),
+      ...khlongnoiPhotos.slice(0, 2),
+    ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+  const heroTicker = useGalleryTicker(heroPhotos.length, 4200);
+
   return (
     <div className="font-sans antialiased selection:bg-[#3A5F44] selection:text-white bg-white overflow-x-hidden">
       <style>{`
@@ -232,128 +164,113 @@ function Home() {
         }
       `}</style>
 
-      {/* Hero Section */}
-      <section
-        className="relative min-h-[600px] lg:h-[680px] w-full flex items-center bg-[#3A5F44] overflow-hidden pb-20 sm:pb-24"
-        data-purpose="hero-banner"
-        style={{ backgroundImage: `url(${bg})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
-      >
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-          {/* Organic multi-layered ribbon S-wave transition at bottom of Hero Banner */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1440 200"
-            preserveAspectRatio="none"
-            className="absolute inset-x-0 bottom-0 w-full h-28 sm:h-36 lg:h-44 pointer-events-none"
-          >
-            <path
-              d="M0,15 C220,145 470,160 720,98 C920,48 1050,20 1170,42 C1285,62 1375,110 1440,125 L1440,152 C1370,132 1280,82 1160,62 C1040,42 920,72 720,122 C480,182 220,170 0,38 Z"
-              fill="#84A98C"
-              fillOpacity="0.62"
-            />
-            <path
-              d="M0,45 C240,175 490,145 735,105 C950,70 1130,115 1440,28 L1440,52 C1130,132 945,88 725,122 C480,160 235,188 0,58 Z"
-              fill="#3A5F44"
-              fillOpacity="0.38"
-            />
-            <path
-              d="M0,30 C220,165 480,175 720,115 C920,65 1040,35 1160,55 C1280,75 1370,125 1440,145 L1440,200 L0,200 Z"
-              fill="#FFFFFF"
-            />
-            <path
-              d="M0,30 C220,158 480,172 720,112 C920,62 1040,32 1160,52 C1280,72 1370,122 1440,142 L1440,158 C1370,138 1280,88 1160,68 C1040,48 920,78 720,128 C480,187 220,175 0,42 Z"
-              fill="#6E8E77"
-              fillOpacity="0.52"
-            />
-          </svg>
-        </div>
-
+      {/* ── Hero Section: ข้อความซ้าย / คอลลาจรูป 3 ช่องขวา ── */}
+      <section className="relative w-full bg-gradient-to-br from-[#EDF2EB] via-[#F7F6F0] to-[#FAF7F2] overflow-hidden" data-purpose="hero-banner">
+        <img
+          src={bg}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-[0.14] grayscale pointer-events-none select-none"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-white/55 via-transparent to-white pointer-events-none" />
         <Fireflies />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 py-16 w-full flex flex-col justify-between h-full">
-          <div className="absolute top-8 right-8 hidden lg:flex flex-col items-center rotate-6 pointer-events-none select-none text-white drop-shadow-lg">
-            <span className="font-handwriting text-3xl font-bold leading-none tracking-wide text-white/95">Good</span>
-            <span className="font-handwriting text-2xl font-bold italic text-amber-200">Places</span>
-            <span className="font-handwriting text-3xl font-bold leading-none text-white/95 mt-1">Brighter</span>
-            <span className="font-handwriting text-2xl font-bold italic text-amber-200">People</span>
-            <i className="fa-solid fa-leaf text-[#A9C7B6] text-lg mt-1 rotate-45"></i>
-          </div>
-
-          <div className="max-w-2xl text-white my-auto pt-6">
-            <div className="flex items-center gap-2 mb-4 text-[11px] font-bold tracking-[0.22em] text-[#A9C7B6] uppercase">
-              <span>Explore</span>
-              <span className="w-1 h-1 rounded-full bg-[#A9C7B6]"></span>
-              <span>Preserve</span>
-              <span className="w-1 h-1 rounded-full bg-[#A9C7B6]"></span>
-              <span>Travel Better</span>
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pt-12 pb-16 sm:pt-16 sm:pb-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-10">
+          {/* Left: Headline */}
+          <div className="lg:col-span-6">
+            <div className="inline-flex flex-wrap items-center gap-2 mb-4 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-xs border border-[#DCE3DA] text-[11px] font-bold tracking-[0.2em] text-[#3A5F44] uppercase shadow-2xs">
+              <span>Discover</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D9A58B]"></span>
+              <span>Taste</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D9A58B]"></span>
+              <span>Take Home</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[62px] leading-[1.12] font-semibold text-white drop-shadow-sm font-serif-title">
-              Meaningful <span className="font-bold">Journeys</span><br />
-              <em className="font-serif italic font-normal text-emerald-100">for a Brighter Tomorrow</em>
+            <h1 className="text-4xl sm:text-5xl lg:text-[54px] leading-[1.14] font-semibold text-[#3A5F44] font-serif-title">
+              Slow Down in the <span className="font-bold">Canals,</span>
+              <br />
+              <span className="font-semibold text-[#6E8E77]">Connect with the Locals</span>
             </h1>
-            <p className="mt-6 text-sm sm:text-base text-gray-100/90 font-normal leading-relaxed max-w-lg">
-              Discover incredible places, support local communities, and help protect our planet through sustainable travel.
+            <p className="mt-6 text-sm sm:text-base text-[#8B7C6A] font-normal leading-relaxed max-w-lg">
+              สัมผัสเสน่ห์วิถีชีวิตและภูมิปัญญาชาวคลองร้อยสาย จังหวัดสุราษฎร์ธานี แวะชิมของอร่อย เรียนรู้งานฝีมือ และเลือกซื้อของฝากจากชุมชนท้องถิ่นได้ครบในที่เดียว
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
-                className="inline-flex items-center justify-center px-7 py-3 rounded-full text-xs font-semibold bg-[#3A5F44] hover:bg-[#D9A58B] text-white ring-1 ring-white/20 shadow-lg hover:shadow-xl transition-all group"
+                className="inline-flex items-center justify-center px-7 py-3 rounded-full text-xs font-semibold bg-[#3A5F44] hover:bg-[#D9A58B] text-white shadow-md hover:shadow-lg transition-all group"
                 href="#destinations"
               >
                 <span>Explore Destinations</span>
                 <i className="fa-solid fa-arrow-right ml-2.5 text-xs transition-transform group-hover:translate-x-1"></i>
               </a>
+              <Link
+                to="/about"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-full text-xs font-semibold bg-white hover:bg-[#FAF7F2] text-[#3A5F44] border border-[#DCE3DA] hover:border-[#D9A58B] shadow-sm transition-all"
+              >
+                <span>รู้จักโครงการ</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Right: 3-photo collage (1 tall + 2 stacked) */}
+          <div className="lg:col-span-6">
+            <div className="grid grid-cols-12 gap-3 sm:gap-4 max-w-xl mx-auto lg:max-w-none">
+              <div className="col-span-7 aspect-[3/4] rounded-3xl overflow-hidden border-4 border-white shadow-lg bg-[#EAECE8]">
+                <LoopPhoto images={heroPhotos} slotIndex={0} tick={heroTicker.tick} alt="บรรยากาศคลองร้อยสาย ภาพที่ 1" />
+              </div>
+              <div className="col-span-5 flex flex-col gap-3 sm:gap-4">
+                <div className="aspect-square rounded-3xl overflow-hidden border-4 border-white shadow-lg bg-[#EAECE8]">
+                  <LoopPhoto images={heroPhotos} slotIndex={1} tick={heroTicker.tick} alt="บรรยากาศคลองร้อยสาย ภาพที่ 2" />
+                </div>
+                <div className="aspect-[4/3.6] rounded-3xl overflow-hidden border-4 border-white shadow-lg bg-[#EAECE8] mt-3 sm:mt-6">
+                  <LoopPhoto images={heroPhotos} slotIndex={2} tick={heroTicker.tick} alt="บรรยากาศคลองร้อยสาย ภาพที่ 3" />
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── การ์ด 5 ตำบล + เส้นทางเรือประเชื่อมไปยังแผนที่ 36 จุดเช็กอิน ── */}
-      <div className="relative bg-white">
-        <BoatTrail />
-
+      {/* ── การ์ด 5 ตำบล + แผนที่ 36 จุดเช็กอิน ── */}
+      <div className="relative bg-gradient-to-b from-white via-[#F6F9F4] to-white">
         <div id="destinations" className="relative z-20 pt-8 pb-16 px-6" data-purpose="destinations-cards-wrapper">
           <div className="relative z-10 max-w-[1400px] mx-auto">
-            {/* Header Row matching "FEATURED DOCUMENTARY & STORIES" */}
-            <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-              <div>
-                <span className="text-[11px] font-bold tracking-[0.2em] text-[#6E8E77] uppercase block mb-1">
-                  TOP DESTINATIONS • NAI BANG
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#3A5F44]">
-                  สถานที่ท่องเที่ยวชุมชนในบาง
-                </h2>
+            <div className="text-center max-w-2xl mx-auto mb-10 relative z-10">
+              <div className="flex items-center justify-center gap-3 mb-3">
+                <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full"></span>
+                <span className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase">TOP DESTINATIONS • NAI BANG</span>
+                <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full"></span>
               </div>
 
-              <Link
-                to="/map"
-                className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#3A5F44] text-[#3A5F44] hover:text-white text-xs font-semibold transition-colors shadow-xs"
-              >
-                <span>ดูแผนที่ทั้งหมด</span>
-                <i className="fa-solid fa-arrow-right text-[11px]" />
-              </Link>
+              <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#3A5F44] tracking-normal leading-tight">
+                สถานที่ท่องเที่ยวชุมชนในบาง
+              </h2>
+              <div className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase mt-2">
+                6 Tambons along Khlong Roi Sai
+              </div>
+
+              <p className="text-xs sm:text-sm text-[#8B7C6A] mt-4 font-normal leading-relaxed max-w-xl mx-auto">
+                เลือกเส้นทางท่องเที่ยวเชิงเกษตร ธรรมชาติ และวิถีชุมชนริมสายน้ำตาปี จังหวัดสุราษฎร์ธานี
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-[18px] group/cards">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 group/cards">
 
             {/* Card 1 — ตำบลบางไทร */}
-            <Link to="/tambon/bangsai" className="relative z-10 bg-white rounded-3xl p-3.5 shadow-sm transition-all duration-300 flex flex-col justify-between group border border-[#DCE3DA] group-hover/cards:opacity-75 group-hover/cards:scale-[0.98] hover:!opacity-100 hover:!scale-[1.12] hover:z-50 hover:shadow-2xl" data-purpose="destination-card">
+            <Link to="/tambon/bangsai" className="relative z-10 bg-white rounded-3xl p-4 shadow-sm transition-all duration-300 flex flex-col justify-between group border border-[#DCE3DA] hover:-translate-y-1 hover:shadow-xl" data-purpose="destination-card">
               <div>
-                <div className="relative w-full aspect-square rounded-2xl overflow-hidden mb-3.5 bg-[#EAECE8]">
+                <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3.5 bg-[#EAECE8]">
                   <LoopPhoto images={bangsaiPhotos} slotIndex={0} tick={cardTicker.tick} alt="ตำบลบางไทร" className="group-hover:scale-105" />
-                  <span className="absolute top-2.5 left-2.5 bg-[#F2F5F0]/94 backdrop-blur-sm text-[#3A5A40] text-[11px] font-medium px-2.5 py-1 rounded-full border border-[#DCE3DA] shadow-sm z-10">🌾 สายเกษตร</span>
+                  <span className="absolute top-2.5 left-2.5 bg-[#FAF7F2]/95 backdrop-blur-sm text-[#3A5A40] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#D9A58B]/40 shadow-sm z-10">🌾 สายเกษตร</span>
                 </div>
                 <div className="flex items-start justify-between gap-2 px-1">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1 text-[#3A5A40] font-bold text-base leading-snug">
-                      <i className="fa-solid fa-location-dot text-[#588157] text-xs shrink-0"></i>
+                      <i className="fa-solid fa-location-dot text-[#D9A58B] text-xs shrink-0"></i>
                       <span className="truncate">ตำบลบางไทร</span>
                     </div>
                     <p className="text-[12px] text-[#7F6E5D] mt-1 leading-relaxed line-clamp-2 min-h-[36px]">แหล่งเรียนรู้การทำน้ำส้มจากน้ำหวานจาก</p>
                   </div>
-                  <span aria-label="Explore บางไทร" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#2D4732] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
+                  <span aria-label="Explore บางไทร" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D9A58B] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
                     <i className="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
@@ -362,21 +279,21 @@ function Home() {
             </Link>
 
             {/* Card 2 — ตำบลบางใบไม้ */}
-            <Link to="/tambon/bangbaimai" className="relative z-10 bg-white rounded-3xl p-3.5 shadow-sm transition-all duration-300 flex flex-col justify-between group border border-[#DCE3DA] group-hover/cards:opacity-75 group-hover/cards:scale-[0.98] hover:!opacity-100 hover:!scale-[1.12] hover:z-50 hover:shadow-2xl" data-purpose="destination-card">
+            <Link to="/tambon/bangbaimai" className="relative z-10 bg-white rounded-3xl p-4 shadow-sm transition-all duration-300 flex flex-col justify-between group border border-[#DCE3DA] hover:-translate-y-1 hover:shadow-xl" data-purpose="destination-card">
               <div>
-                <div className="relative w-full aspect-square rounded-2xl overflow-hidden mb-3.5 bg-[#EAECE8]">
+                <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3.5 bg-[#EAECE8]">
                   <LoopPhoto images={bangbaimaiPhotos} slotIndex={1} tick={cardTicker.tick} alt="ตำบลบางใบไม้" className="group-hover:scale-105" />
-                  <span className="absolute top-2.5 left-2.5 bg-[#F2F5F0]/94 backdrop-blur-sm text-[#3A5A40] text-[11px] font-medium px-2.5 py-1 rounded-full border border-[#DCE3DA] shadow-sm z-10">🛶 ล่องเรือ & ธรรมชาติ</span>
+                  <span className="absolute top-2.5 left-2.5 bg-[#FAF7F2]/95 backdrop-blur-sm text-[#3A5A40] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#D9A58B]/40 shadow-sm z-10">🛶 ล่องเรือ & ธรรมชาติ</span>
                 </div>
                 <div className="flex items-start justify-between gap-2 px-1">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1 text-[#3A5A40] font-bold text-base leading-snug">
-                      <i className="fa-solid fa-location-dot text-[#588157] text-xs shrink-0"></i>
+                      <i className="fa-solid fa-location-dot text-[#D9A58B] text-xs shrink-0"></i>
                       <span className="truncate">ตำบลบางใบไม้</span>
                     </div>
                     <p className="text-[12px] text-[#7F6E5D] mt-1 leading-relaxed line-clamp-2 min-h-[36px]">ล่องเรือคลองร้อยสาย - อุโมงค์จาก</p>
                   </div>
-                  <span aria-label="Explore บางใบไม้" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#2D4732] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
+                  <span aria-label="Explore บางใบไม้" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D9A58B] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
                     <i className="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
@@ -385,21 +302,21 @@ function Home() {
             </Link>
 
             {/* Card 3 — ตำบลบางโพธิ์ */}
-            <Link to="/tambon/bangpho" className="relative z-10 bg-white rounded-3xl p-3.5 shadow-sm transition-all duration-300 flex flex-col justify-between group border border-[#DCE3DA] group-hover/cards:opacity-75 group-hover/cards:scale-[0.98] hover:!opacity-100 hover:!scale-[1.12] hover:z-50 hover:shadow-2xl" data-purpose="destination-card">
+            <Link to="/tambon/bangpho" className="relative z-10 bg-white rounded-3xl p-4 shadow-sm transition-all duration-300 flex flex-col justify-between group border border-[#DCE3DA] hover:-translate-y-1 hover:shadow-xl" data-purpose="destination-card">
               <div>
-                <div className="relative w-full aspect-square rounded-2xl overflow-hidden mb-3.5 bg-[#EAECE8]">
+                <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3.5 bg-[#EAECE8]">
                   <LoopPhoto images={bangphoPhotos} slotIndex={2} tick={cardTicker.tick} alt="ตำบลบางโพธิ์" className="group-hover:scale-105" />
-                  <span className="absolute top-2.5 left-2.5 bg-[#F2F5F0]/94 backdrop-blur-sm text-[#3A5A40] text-[11px] font-medium px-2.5 py-1 rounded-full border border-[#DCE3DA] shadow-sm z-10">🌴 วิถีชุมชนริมน้ำ</span>
+                  <span className="absolute top-2.5 left-2.5 bg-[#FAF7F2]/95 backdrop-blur-sm text-[#3A5A40] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#D9A58B]/40 shadow-sm z-10">🌴 วิถีชุมชนริมน้ำ</span>
                 </div>
                 <div className="flex items-start justify-between gap-2 px-1">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1 text-[#3A5A40] font-bold text-base leading-snug">
-                      <i className="fa-solid fa-location-dot text-[#588157] text-xs shrink-0"></i>
+                      <i className="fa-solid fa-location-dot text-[#D9A58B] text-xs shrink-0"></i>
                       <span className="truncate">ตำบลบางโพธิ์</span>
                     </div>
                     <p className="text-[12px] text-[#7F6E5D] mt-1 leading-relaxed line-clamp-2 min-h-[36px]">กลุ่มแปรรูปใบจากครบวงจร</p>
                   </div>
-                  <span aria-label="Explore บางโพธิ์" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#2D4732] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
+                  <span aria-label="Explore บางโพธิ์" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D9A58B] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
                     <i className="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
@@ -408,21 +325,21 @@ function Home() {
             </Link>
 
             {/* Card 4 — ตำบลบางชนะ */}
-            <Link to="/tambon/bangchana" className="relative z-10 bg-white rounded-3xl p-3.5 shadow-sm transition-all duration-300 flex flex-col justify-between group border border-[#DCE3DA] group-hover/cards:opacity-75 group-hover/cards:scale-[0.98] hover:!opacity-100 hover:!scale-[1.12] hover:z-50 hover:shadow-2xl" data-purpose="destination-card">
+            <Link to="/tambon/bangchana" className="relative z-10 bg-white rounded-3xl p-4 shadow-sm transition-all duration-300 flex flex-col justify-between group border border-[#DCE3DA] hover:-translate-y-1 hover:shadow-xl" data-purpose="destination-card">
               <div>
-                <div className="relative w-full aspect-square rounded-2xl overflow-hidden mb-3.5 bg-[#EAECE8]">
+                <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3.5 bg-[#EAECE8]">
                   <LoopPhoto images={bangchanaPhotos} slotIndex={3} tick={cardTicker.tick} alt="ตำบลบางชนะ" className="group-hover:scale-105" />
-                  <span className="absolute top-2.5 left-2.5 bg-[#F2F5F0]/94 backdrop-blur-sm text-[#3A5A40] text-[11px] font-medium px-2.5 py-1 rounded-full border border-[#DCE3DA] shadow-sm z-10">🎨 งานฝีมือ & ภูมิปัญญา</span>
+                  <span className="absolute top-2.5 left-2.5 bg-[#FAF7F2]/95 backdrop-blur-sm text-[#3A5A40] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#D9A58B]/40 shadow-sm z-10">🎨 งานฝีมือ & ภูมิปัญญา</span>
                 </div>
                 <div className="flex items-start justify-between gap-2 px-1">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1 text-[#3A5A40] font-bold text-base leading-snug">
-                      <i className="fa-solid fa-location-dot text-[#588157] text-xs shrink-0"></i>
+                      <i className="fa-solid fa-location-dot text-[#D9A58B] text-xs shrink-0"></i>
                       <span className="truncate">ตำบลบางชนะ</span>
                     </div>
                     <p className="text-[12px] text-[#7F6E5D] mt-1 leading-relaxed line-clamp-2 min-h-[36px]">แหล่งเรียนรู้วิชาผ้าพิมพ์ลายจากธรรมชาติ</p>
                   </div>
-                  <span aria-label="Explore บางชนะ" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#2D4732] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
+                  <span aria-label="Explore บางชนะ" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D9A58B] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
                     <i className="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
@@ -431,27 +348,57 @@ function Home() {
             </Link>
 
             {/* Card 5 — ตำบลคลองน้อย */}
-            <Link to="/tambon/khlongnoi" className="relative z-10 bg-white rounded-3xl p-3.5 shadow-sm transition-all duration-300 flex flex-col justify-between group border border-[#DCE3DA] group-hover/cards:opacity-75 group-hover/cards:scale-[0.98] hover:!opacity-100 hover:!scale-[1.12] hover:z-50 hover:shadow-2xl" data-purpose="destination-card">
+            <Link to="/tambon/khlongnoi" className="relative z-10 bg-white rounded-3xl p-4 shadow-sm transition-all duration-300 flex flex-col justify-between group border border-[#DCE3DA] hover:-translate-y-1 hover:shadow-xl" data-purpose="destination-card">
               <div>
-                <div className="relative w-full aspect-square rounded-2xl overflow-hidden mb-3.5 bg-[#EAECE8]">
+                <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3.5 bg-[#EAECE8]">
                   <LoopPhoto images={khlongnoiPhotos} slotIndex={4} tick={cardTicker.tick} alt="ตำบลคลองน้อย" className="group-hover:scale-105" />
-                  <span className="absolute top-2.5 left-2.5 bg-[#F2F5F0]/94 backdrop-blur-sm text-[#3A5A40] text-[11px] font-medium px-2.5 py-1 rounded-full border border-[#DCE3DA] shadow-sm z-10">🏡 โฮมสเตย์ & ประมง</span>
+                  <span className="absolute top-2.5 left-2.5 bg-[#FAF7F2]/95 backdrop-blur-sm text-[#3A5A40] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#D9A58B]/40 shadow-sm z-10">🏡 โฮมสเตย์ & ประมง</span>
                 </div>
                 <div className="flex items-start justify-between gap-2 px-1">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1 text-[#3A5A40] font-bold text-base leading-snug">
-                      <i className="fa-solid fa-location-dot text-[#588157] text-xs shrink-0"></i>
+                      <i className="fa-solid fa-location-dot text-[#D9A58B] text-xs shrink-0"></i>
                       <span className="truncate">ตำบลคลองน้อย</span>
                     </div>
                     <p className="text-[12px] text-[#7F6E5D] mt-1 leading-relaxed line-clamp-2 min-h-[36px]">โฮมสเตย์คลองน้อย & สวนกระท้อนลุงชัย</p>
                   </div>
-                  <span aria-label="Explore คลองน้อย" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#2D4732] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
+                  <span aria-label="Explore คลองน้อย" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D9A58B] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
                     <i className="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
               </div>
               <p className="text-[12px] text-[#7F6E5D] px-1 pt-2.5 border-t border-[#ECEAE4] mt-3.5 truncate">พักผ่อนสัมผัสวิถีชีวิตริมคลอง</p>
             </Link>
+
+            {/* Slot 6 — Editorial Summary & CTA matching wireframe */}
+            <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#FAF7F2] to-[#EEF2EB] border border-[#DCE3DA] flex flex-col justify-between">
+              <div className="space-y-3">
+                <span className="inline-block text-[10px] font-bold tracking-[0.22em] uppercase text-[#D9A58B]">
+                  6 TAMBONS • 36 CHECK-IN SPOTS
+                </span>
+                <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#3A5F44] leading-snug">
+                  สัมผัสมนต์เสน่ห์คลองร้อยสายครบทุกพื้นที่
+                </h3>
+                <p className="text-xs sm:text-sm text-[#8B7C6A] leading-relaxed">
+                  นอกจาก 5 ตำบลยอดนิยม ยังมีตำบลคลองฉนากและตำบลวัดประดู่ที่เต็มไปด้วยเรื่องราวประวัติศาสตร์ วิถีประมง และแหล่งเรียนรู้ภูมิปัญญาชุมชนรอให้คุณไปค้นพบ
+                </p>
+              </div>
+              <div className="pt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  to="/tambon/khlongchanak"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold shadow-sm transition-colors"
+                >
+                  <span>ชมตำบลคลองฉนาก</span>
+                  <i className="fa-solid fa-arrow-right text-[11px]" />
+                </Link>
+                <Link
+                  to="/map"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#F2F5F0] text-[#3A5F44] border border-[#DCE3DA] text-xs font-semibold transition-colors"
+                >
+                  <span>ดูแผนที่ทั้งหมด</span>
+                </Link>
+              </div>
+            </div>
 
             </div>
           </div>
@@ -466,10 +413,76 @@ function Home() {
       {/* ── สารคดีและเรื่องราวชุมชน ── */}
       <TourPackageCarousel />
 
+      {/* ── TRAVELER'S HIGHLIGHTS Section (Project Origin) ── */}
+      <TravelerHighlightsSection />
+
+      {/* ── PRODUCTS SHOWCASE Banner (above Online Channels) ── */}
+      <section className="max-w-7xl mx-auto px-6 py-12 sm:py-16" data-purpose="home-products-showcase">
+        <div className="rounded-[2rem] bg-gradient-to-br from-[#FAF7F2] via-[#F4F6F1] to-[#EFECE4]/70 border border-[#E2E4D9] p-7 sm:p-12 shadow-sm">
+          {/* Centered Header matching other sections */}
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+            <div className="flex items-center justify-center gap-3 mb-3">
+              <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full" />
+              <span className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase">
+                PLOENJAI IN NAI BANG • 10 PROTOTYPES
+              </span>
+              <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full" />
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-bold text-[#3A5F44] leading-tight">
+              ผลิตภัณฑ์ชุมชน
+            </h2>
+            <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-2">
+              ของฝากในบาง
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5 space-y-5 text-center lg:text-left">
+              <p className="text-sm sm:text-base text-[#8B7C6A] leading-[1.85] max-w-md mx-auto lg:mx-0">
+                รวม 10 ผลิตภัณฑ์ต้นแบบที่พัฒนาจากทรัพยากรท้องถิ่นและภูมิปัญญาชาวคลองร้อยสาย ร่วมกับศูนย์ปฏิบัติการนวัตกรรมอาหาร มหาวิทยาลัยราชภัฏสุราษฎร์ธานี
+              </p>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                <Link
+                  to="/products"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold shadow-md transition-colors"
+                >
+                  <span>เลือกชมสินค้า</span>
+                  <i className="fa-solid fa-arrow-right text-[11px]" />
+                </Link>
+                <span className="inline-flex items-center gap-1.5 text-[11px] text-[#3A5F44] font-medium bg-white px-3.5 py-2 rounded-full border border-[#DCE3DA] shadow-2xs">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  <span>อัปเดตสต็อกสินค้าเรียลไทม์</span>
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <Link
+                to="/products"
+                className="block rounded-3xl overflow-hidden bg-white border-2 border-white shadow-lg aspect-[16/9] relative group"
+              >
+                <img
+                  src="/images/products/product-12.jpg"
+                  alt="รวมผลิตภัณฑ์ต้นแบบ ของฝากในบาง"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute bottom-3 left-3 bg-[#3A5F44]/95 text-white px-4 py-1.5 rounded-full text-[11px] font-semibold shadow-md flex items-center gap-1.5">
+                  <i className="fa-solid fa-award text-[#F0C24B]" />
+                  <span>10 ผลิตภัณฑ์ต้นแบบ • มาตรฐาน มรส.</span>
+                </div>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── ONLINE CHANNELS QR CODE Section ── */}
+      <OnlineChannelsSection />
+
       {/* ── แถบตัวเลขสีเขียวเข้ม ── */}
       <StatsBand />
 
-      {/* ── FEATURED PACKAGES Section — ย้ายมาไว้บนช่องทางการติดต่อ ── */}
+      {/* ── FEATURED PACKAGES Section — ล่างสุด ── */}
       <div
         className="relative w-full"
         data-purpose="featured-wrapper"
@@ -502,7 +515,7 @@ function Home() {
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#3A5F44] tracking-normal leading-tight">
               Sustainable Tours
             </h2>
-            <div className="font-handwriting text-3xl sm:text-4xl lg:text-[46px] text-[#6E8E77] italic font-semibold mt-1">
+            <div className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase mt-2">
               For Meaningful Memories
             </div>
 
@@ -512,9 +525,6 @@ function Home() {
           </div>
         </section>
       </div>
-
-      {/* ── ONLINE CHANNELS QR CODE Section ── */}
-      <OnlineChannelsSection />
     </div>
   );
 }
