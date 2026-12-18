@@ -1042,7 +1042,72 @@ function TambonDetail() {
         </div>
       </section>
 
-      {/* ── 2. OVERVIEW BLOCK ("ภาพรวมตำบล" : 3 Equal Photos + 2-Column Text) ── */}
+      {/* ── 2. SPOTS PORTFOLIO GRID (3x2 Grid: 5 Spot Photos + 6th Summary/CTA Slot) ── */}
+      {gridSpots.length > 0 && (
+        <section id="tambon-highlights" className="max-w-6xl mx-auto px-6 py-16 sm:py-20 scroll-mt-16">
+          <div className="mb-8">
+            <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#D9A58B] block mb-2">
+              CHECK-IN HIGHLIGHTS • {tambon.shortName}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#3A5F44]">
+              เส้นทางท่องเที่ยวและจุดเช็กอิน
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {gridSpots.map((spot) => (
+              <button
+                key={spot.id}
+                type="button"
+                onClick={() => {
+                  const el = document.getElementById(spot.id);
+                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#DCE3DA] bg-[#EAECE8] shadow-sm text-left cursor-pointer"
+              >
+                <img
+                  src={spot.images?.[0] || collage[0]}
+                  alt={spot.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 text-white">
+                  <span className="text-[10px] font-bold tracking-wider uppercase text-[#F0C24B] block">
+                    {spot.eyebrow}
+                  </span>
+                  <div className="text-base font-bold leading-snug mt-0.5">{spot.title}</div>
+                </div>
+              </button>
+            ))}
+
+            {/* Slot 6: Editorial Summary & CTA */}
+            <div className="rounded-2xl p-6 bg-white border border-[#DCE3DA] shadow-sm flex flex-col justify-between">
+              <div className="space-y-2.5">
+                <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#D9A58B]">
+                  {tambon.name}
+                </span>
+                <h3 className="text-xl font-serif font-bold text-[#3A5F44]">
+                  ปักหมุดครบทุกจุดในตำบล
+                </h3>
+                <p className="text-xs text-[#8B7C6A] leading-relaxed">
+                  เลือกดูรายละเอียดเส้นทาง พิกัดแผนที่ และเบอร์ติดต่อประสานงานชุมชนของ{tambon.name} หรือเปิดแผนที่รวม 36 จุดเช็กอิน
+                </p>
+              </div>
+              <div className="pt-4">
+                <Link
+                  to="/map"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold transition-colors"
+                >
+                  <span>เปิดแผนที่ชุมชน</span>
+                  <i className="fa-solid fa-arrow-right text-[11px]" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── 3. OVERVIEW BLOCK ("ศูนย์รวมศรัทธา" : 3 Equal Photos + 2-Column Text) ── */}
       <section id="tambon-overview" className="max-w-6xl mx-auto px-6 py-16 sm:py-20 scroll-mt-16">
         <div className="mb-8">
           <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#D9A58B] block mb-2">
@@ -1146,71 +1211,6 @@ function TambonDetail() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ── 4. SPOTS PORTFOLIO GRID (3x2 Grid: 5 Spot Photos + 6th Summary/CTA Slot) ── */}
-      {gridSpots.length > 0 && (
-        <section className="max-w-6xl mx-auto px-6 py-16 sm:py-20">
-          <div className="mb-8">
-            <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#D9A58B] block mb-2">
-              CHECK-IN HIGHLIGHTS • {tambon.shortName}
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#3A5F44]">
-              เส้นทางท่องเที่ยวและจุดเช็กอิน
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {gridSpots.map((spot) => (
-              <button
-                key={spot.id}
-                type="button"
-                onClick={() => {
-                  const el = document.getElementById(spot.id);
-                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }}
-                className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#DCE3DA] bg-[#EAECE8] shadow-sm text-left cursor-pointer"
-              >
-                <img
-                  src={spot.images?.[0] || collage[0]}
-                  alt={spot.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <span className="text-[10px] font-bold tracking-wider uppercase text-[#F0C24B] block">
-                    {spot.eyebrow}
-                  </span>
-                  <div className="text-base font-bold leading-snug mt-0.5">{spot.title}</div>
-                </div>
-              </button>
-            ))}
-
-            {/* Slot 6: Editorial Summary & CTA */}
-            <div className="rounded-2xl p-6 bg-white border border-[#DCE3DA] shadow-sm flex flex-col justify-between">
-              <div className="space-y-2.5">
-                <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#D9A58B]">
-                  {tambon.name}
-                </span>
-                <h3 className="text-xl font-serif font-bold text-[#3A5F44]">
-                  ปักหมุดครบทุกจุดในตำบล
-                </h3>
-                <p className="text-xs text-[#8B7C6A] leading-relaxed">
-                  เลือกดูรายละเอียดเส้นทาง พิกัดแผนที่ และเบอร์ติดต่อประสานงานชุมชนของ{tambon.name} หรือเปิดแผนที่รวม 36 จุดเช็กอิน
-                </p>
-              </div>
-              <div className="pt-4">
-                <Link
-                  to="/map"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold transition-colors"
-                >
-                  <span>เปิดแผนที่ชุมชน</span>
-                  <i className="fa-solid fa-arrow-right text-[11px]" />
-                </Link>
               </div>
             </div>
           </div>
