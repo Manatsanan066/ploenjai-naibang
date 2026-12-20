@@ -5,19 +5,73 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { TAMBON_CONFIG } from '../data/tambonSpots.js';
 import { fetchPlaces, loadPlacesSync } from '../services/dataStore.js';
 
-const MAP_STYLES = {
-  roads: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
-  clean: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+const OSM_RASTER_STYLE = {
+  version: 8,
+  sources: {
+    osm: {
+      type: 'raster',
+      tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+      tileSize: 256,
+      attribution: '© OpenStreetMap contributors',
+    },
+  },
+  layers: [
+    {
+      id: 'osm-tiles',
+      type: 'raster',
+      source: 'osm',
+      paint: {
+        'raster-saturation': -0.25,
+        'raster-brightness-min': 0.05,
+        'raster-contrast': -0.05,
+      },
+    },
+  ],
 };
 
-// แปลงพิกัดเปอร์เซ็นต์ (x, y) ให้เป็นพิกัดจริง [lng, lat] ในพื้นที่คลองร้อยสาย จ.สุราษฎร์ธานี
+const CARTO_CLEAN_STYLE = {
+  version: 8,
+  sources: {
+    carto: {
+      type: 'raster',
+      tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'],
+      tileSize: 256,
+      attribution: '© CARTO © OpenStreetMap',
+    },
+  },
+  layers: [
+    {
+      id: 'carto-tiles',
+      type: 'raster',
+      source: 'carto',
+    },
+  ],
+};
+
+const MAP_STYLES = {
+  roads: OSM_RASTER_STYLE,
+  clean: CARTO_CLEAN_STYLE,
+};
+
+// พิกัดศูนย์กลางจริงของทั้ง 6 ตำบล ใน อ.เมืองสุราษฎร์ธานี
+const TAMBON_REAL_CENTERS = {
+  บางใบไม้: [99.308, 9.152],
+  บางไทร: [99.316, 9.166],
+  บางโพธิ์: [99.293, 9.169],
+  บางชนะ: [99.289, 9.146],
+  คลองน้อย: [99.276, 9.126],
+  คลองฉนาก: [99.342, 9.182],
+};
+
+// แปลงพิกัดจริง [lng, lat] ในพื้นที่ 6 ตำบล จ.สุราษฎร์ธานี
 function getSpotLngLat(spot) {
   if (typeof spot.lng === 'number' && typeof spot.lat === 'number') {
     return [spot.lng, spot.lat];
   }
-  const lng = 99.268 + (Number(spot.x || 50) / 100) * 0.088;
-  const lat = 9.188 - (Number(spot.y || 50) / 100) * 0.078;
-  return [Number(lng.toFixed(5)), Number(lat.toFixed(5))];
+  const base = TAMBON_REAL_CENTERS[spot.tambon] || [99.308, 9.152];
+  const offsetLng = ((Number(spot.x || 50) - 50) / 100) * 0.016;
+  const offsetLat = ((50 - Number(spot.y || 50)) / 100) * 0.014;
+  return [Number((base[0] + offsetLng).toFixed(5)), Number((base[1] + offsetLat).toFixed(5))];
 }
 
 function getSpotThumb(spot) {
@@ -83,10 +137,10 @@ function MapView() {
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
       style: MAP_STYLES.roads,
-      center: [99.312, 9.149],
-      zoom: 12.6,
-      pitch: 46,
-      bearing: -10,
+      center: [99.308, 9.152],
+      zoom: 12.2,
+      pitch: 42,
+      bearing: -8,
       antialias: true,
     });
 
