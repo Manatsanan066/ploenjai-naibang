@@ -476,15 +476,6 @@ function Admin() {
     { id: 'tambons', label: 'ข้อมูลตำบล', icon: 'fa-landmark', badge: tambons.length },
   ];
 
-  const activeSearchValue = tab === 'places' ? placeSearch : prodSearch;
-  const setActiveSearchValue = (v) => {
-    if (tab === 'places') setPlaceSearch(v);
-    else {
-      setProdSearch(v);
-      if (tab !== 'products') setTab('products');
-    }
-  };
-
   return (
     <div className="min-h-screen bg-[#F5F6F8] text-slate-800 flex">
       <Toast toast={toast} onClose={() => setToast(null)} />
@@ -504,24 +495,28 @@ function Admin() {
         />
       )}
 
-      {/* ── LEFT SIDEBAR (Clean White SaaS Style matching reference) ── */}
+      {/* ── LEFT SIDEBAR (Clean White Sidebar, single top navbar above) ── */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-64 shrink-0 bg-white border-r border-slate-100 flex flex-col justify-between p-5 transition-transform duration-200 ${
+        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-60 shrink-0 bg-white border-r border-slate-100 flex flex-col justify-between p-4 transition-transform duration-200 ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         <div>
-          {/* Brand */}
-          <div className="flex items-center justify-between mb-8 px-2">
-            <Link to="/" className="flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-xl bg-[#3A5F44] text-white flex items-center justify-center shadow-sm">
-                <i className="fa-solid fa-leaf text-sm" />
-              </span>
-              <div>
-                <div className="text-sm font-bold text-slate-800 leading-tight">เพลินใจ ในบาง</div>
-                <div className="text-[10px] font-medium text-slate-400">Admin Console</div>
-              </div>
-            </Link>
+          <div className="flex items-center justify-between mb-4 px-2">
+            <span
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ${
+                session.mode === 'mysql'
+                  ? 'bg-emerald-50 text-emerald-700'
+                  : 'bg-amber-50 text-amber-700'
+              }`}
+            >
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  session.mode === 'mysql' ? 'bg-emerald-500' : 'bg-amber-500'
+                }`}
+              />
+              {session.mode === 'mysql' ? 'MySQL Connected' : 'Local Sync Mode'}
+            </span>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
@@ -602,69 +597,18 @@ function Admin() {
 
       {/* ── RIGHT WORKSPACE ── */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Top Bar */}
-        <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-sm border-b border-slate-100 px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 flex-1 max-w-md">
+        {/* Main Content Canvas */}
+        <main className="p-5 sm:p-8 flex-1">
+          <div className="lg:hidden mb-4">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden w-9 h-9 rounded-xl border border-slate-200 flex items-center justify-center text-slate-600"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700"
             >
-              <i className="fa-solid fa-bars text-sm" />
+              <i className="fa-solid fa-bars" />
+              <span>เมนูแอดมิน</span>
             </button>
-
-            <div className="relative flex-1">
-              <i className="fa-solid fa-magnifying-glass text-xs text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder={tab === 'places' ? 'ค้นหาจุดเช็กอิน...' : 'ค้นหาสินค้า, รหัส SKU...'}
-                value={activeSearchValue}
-                onChange={(e) => setActiveSearchValue(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 rounded-full bg-slate-50 border border-slate-100 text-xs sm:text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#3A5F44]"
-              />
-            </div>
           </div>
-
-          <div className="flex items-center gap-3">
-            <span
-              className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold ${
-                session.mode === 'mysql'
-                  ? 'bg-emerald-50 text-emerald-700'
-                  : 'bg-amber-50 text-amber-700'
-              }`}
-            >
-              <span
-                className={`w-1.5 h-1.5 rounded-full ${
-                  session.mode === 'mysql' ? 'bg-emerald-500' : 'bg-amber-500'
-                }`}
-              />
-              {session.mode === 'mysql' ? 'MySQL Connected' : 'Local Sync Mode'}
-            </span>
-
-            <Link
-              to="/"
-              title="กลับหน้าแรกเว็บไซต์"
-              className="w-9 h-9 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-500 flex items-center justify-center transition-colors"
-            >
-              <i className="fa-solid fa-globe text-xs" />
-            </Link>
-
-            <div className="flex items-center gap-2.5 pl-2 border-l border-slate-100">
-              <div className="w-8 h-8 rounded-full bg-[#3A5F44]/10 text-[#3A5F44] flex items-center justify-center font-bold text-xs">
-                {(session.admin?.username || 'A')[0].toUpperCase()}
-              </div>
-              <div className="hidden md:block leading-tight">
-                <div className="text-xs font-semibold text-slate-800">
-                  {session.admin?.full_name || session.admin?.username}
-                </div>
-                <div className="text-[10px] text-slate-400">{session.admin?.email || 'admin@sru.ac.th'}</div>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        {/* Main Content Canvas */}
-        <main className="p-5 sm:p-8 flex-1">
           {/* ── TAB 1: DASHBOARD ── */}
           {tab === 'dashboard' && (
             <div className="space-y-6 max-w-6xl">
@@ -770,6 +714,17 @@ function Admin() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="relative">
+                    <i className="fa-solid fa-magnifying-glass text-[10px] text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      placeholder="ค้นหาสินค้า, รหัส SKU..."
+                      value={prodSearch}
+                      onChange={(e) => setProdSearch(e.target.value)}
+                      className="pl-8 pr-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 bg-white placeholder:text-slate-400 focus:outline-none focus:border-[#3A5F44] w-44 sm:w-52"
+                    />
+                  </div>
+
                   <div className="relative">
                     <i className="fa-solid fa-filter text-[10px] text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <select
@@ -930,6 +885,17 @@ function Admin() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="relative">
+                    <i className="fa-solid fa-magnifying-glass text-[10px] text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      placeholder="ค้นหาจุดเช็กอิน..."
+                      value={placeSearch}
+                      onChange={(e) => setPlaceSearch(e.target.value)}
+                      className="pl-8 pr-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 bg-white placeholder:text-slate-400 focus:outline-none focus:border-[#3A5F44] w-44 sm:w-52"
+                    />
+                  </div>
+
                   <select
                     value={placeTambonFilter}
                     onChange={(e) => setPlaceTambonFilter(e.target.value)}
