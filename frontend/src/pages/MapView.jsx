@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import map1Img from '../assets/map1.png';
 import { TAMBON_CONFIG } from '../data/tambonSpots.js';
@@ -7,7 +7,9 @@ import { fetchPlaces, loadPlacesSync } from '../services/dataStore.js';
 function MapView() {
   const [spots, setSpots] = useState(() => loadPlacesSync());
   const [currentFilter, setCurrentFilter] = useState('ทั้งหมด');
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedId, setSelectedId] = useState(1);
+  const [showCard, setShowCard] = useState(true);
 
   useEffect(() => {
     const sync = () => setSpots(loadPlacesSync());
@@ -26,10 +28,18 @@ function MapView() {
   const selectedSpot = spots.find((s) => s.id === selectedId) || spots[0];
   const selectedTambon = TAMBON_CONFIG[selectedSpot.tambon] || TAMBON_CONFIG['บางใบไม้'];
 
-  const filteredSpots =
-    currentFilter === 'ทั้งหมด'
-      ? spots
-      : spots.filter((s) => s.tambon === currentFilter);
+  const filteredSpots = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return spots.filter((s) => {
+      const matchTambon = currentFilter === 'ทั้งหมด' || s.tambon === currentFilter;
+      const matchQ =
+        !q ||
+        s.name.toLowerCase().includes(q) ||
+        (s.desc || '').toLowerCase().includes(q) ||
+        String(s.id).includes(q);
+      return matchTambon && matchQ;
+    });
+  }, [spots, currentFilter, searchQuery]);
 
   const handleZoom = (delta) => {
     setScale((prev) => {
@@ -45,7 +55,7 @@ function MapView() {
   };
 
   const handleMouseDown = (e) => {
-    if (e.target.closest('button')) return;
+    if (e.target.closest('button') || e.target.closest('a')) return;
     setIsDragging(true);
     dragStartRef.current = { x: e.clientX - pan.x, y: e.clientY - pan.y };
   };
@@ -64,6 +74,7 @@ function MapView() {
 
   const handleSelectSpot = (id, scrollToMap = false) => {
     setSelectedId(id);
+    setShowCard(true);
     if (scrollToMap && mapViewportRef.current) {
       mapViewportRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
@@ -73,7 +84,10 @@ function MapView() {
     setCurrentFilter(tambon);
     if (tambon !== 'ทั้งหมด') {
       const first = spots.find((s) => s.tambon === tambon);
-      if (first) setSelectedId(first.id);
+      if (first) {
+        setSelectedId(first.id);
+        setShowCard(true);
+      }
     }
   };
 
@@ -83,249 +97,388 @@ function MapView() {
     `https://placehold.co/600x360/E8EFE6/2D5A27?text=${encodeURIComponent(`จุดที่ ${selectedSpot.id} • ต.${selectedSpot.tambon}`)}`;
 
   return (
-    <section
-      className="py-16 px-4 sm:px-6 max-w-7xl mx-auto"
-      data-purpose="masterplan-section"
-      id="masterplan"
-    >
-      {/* Outer Frame matching site aesthetic */}
-      <div className="bg-[#FAF7F2] rounded-3xl border border-[#DCE3DA] shadow-[0_20px_50px_rgba(58,95,68,0.08)] p-4 sm:p-7 overflow-hidden">
-        {/* Top Header Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#E2E4D9]">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full border-2 border-[#3A5F44] bg-white flex items-center justify-center text-[#3A5F44]">
-              <i className="fa-solid fa-compass text-base"></i>
-            </div>
-            <div>
-              <span className="inline-block text-[10px] font-bold tracking-[0.2em] uppercase text-[#6E8E77]">
-                INTERACTIVE MAP • ชุมชนในบางแห่งคลองร้อยสาย
-              </span>
-              <h2 className="text-lg sm:text-2xl font-serif font-bold text-[#3A5F44] leading-tight">
-                36 จุดเช็กอิน เพลินใจ ในบาง
-              </h2>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-md bg-[#3A5F44] text-white text-[10px] font-bold tracking-widest uppercase">
-              SRU
-            </span>
-            <span className="text-xs font-semibold text-[#8B7C6A] tracking-wider uppercase">
-              NAI BANG • 6 TAMBONS
-            </span>
-          </div>
+    <div className="min-h-screen bg-white text-slate-900">
+      {/* ── 1. CENTERED HERO HEADER + FLOATING PILL FILTER BAR ── */}
+      <section className="relative pt-12 sm:pt-16 pb-6 px-4 sm:px-6 text-center max-w-4xl mx-auto">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-600 mb-5">
+          <span className="w-2 h-2 rounded-full bg-[#D9A58B]" />
+          <span>Interactive Map • ชุมชนในบาง</span>
         </div>
 
-        {/* Subtitle & Filter Pills */}
-        <div className="mt-5 mb-6 text-center">
-          <p className="text-xs sm:text-sm text-[#8B7C6A] mb-4">
-            คลิกที่หมุดตัวเลขบนแผนที่ หรือเลือกรายชื่อสถานที่ด้านล่างเพื่อดูข้อมูล เส้นทางนำทาง และสารคดีชุมชน
-          </p>
+        <h1 className="text-3xl sm:text-5xl font-serif font-bold text-[#223528] tracking-tight leading-[1.15]">
+          สำรวจ 36 จุดเช็กอิน
+          <span className="block mt-1">
+            วิถีคลองร้อยสาย{' '}
+            <span className="inline-block align-middle mx-1 px-3 py-0.5 rounded-full bg-[#F4F6F1] border border-[#DCE3DA] text-sm sm:text-base font-sans font-semibold text-[#3A5F44]">
+              6 ตำบล
+            </span>{' '}
+            สุราษฎร์ธานี
+          </span>
+        </h1>
 
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {['ทั้งหมด', ...Object.keys(TAMBON_CONFIG)].map((t) => {
-              const isActive = currentFilter === t;
-              const dotColor = t === 'ทั้งหมด' ? '#3A5F44' : TAMBON_CONFIG[t].color;
-              return (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => handleFilterChange(t)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 border cursor-pointer ${
-                    isActive
-                      ? 'bg-[#3A5F44] text-white border-[#3A5F44] shadow-sm'
-                      : 'bg-white text-[#3A5F44] border-[#DCE3DA] hover:bg-[#E2E4D9]/50'
-                  }`}
-                >
-                  <span
-                    className="w-2.5 h-2.5 rounded-full inline-block"
-                    style={{ backgroundColor: isActive ? '#FFFFFF' : dotColor }}
-                  />
-                  <span>{t === 'ทั้งหมด' ? 'ทุกตำบล (36)' : `ต.${t}`}</span>
-                </button>
-              );
-            })}
+        <p className="mt-4 text-xs sm:text-sm text-slate-500 max-w-xl mx-auto leading-relaxed">
+          คลิกที่หมุดตัวเลขบนแผนที่เพื่อดูข้อมูลสถานที่ เส้นทางนำทาง Google Maps และสารคดีชุมชน
+        </p>
+
+        {/* Floating Pill Search / Filter Bar matching reference */}
+        <div className="mt-7 max-w-2xl mx-auto bg-white rounded-full border border-slate-200 shadow-[0_12px_36px_rgba(15,23,42,0.08)] p-1.5 pl-5 flex flex-wrap sm:flex-nowrap items-center gap-2">
+          <div className="flex-1 min-w-[140px] text-left">
+            <span className="block text-[10px] font-semibold text-slate-400 leading-none mb-0.5">
+              ตำบล
+            </span>
+            <select
+              value={currentFilter}
+              onChange={(e) => handleFilterChange(e.target.value)}
+              className="w-full text-xs sm:text-sm font-semibold text-slate-800 bg-transparent focus:outline-none cursor-pointer"
+            >
+              <option value="ทั้งหมด">ทุกตำบล ({spots.length})</option>
+              {Object.keys(TAMBON_CONFIG).map((t) => (
+                <option key={t} value={t}>
+                  ต.{t}
+                </option>
+              ))}
+            </select>
           </div>
+
+          <div className="hidden sm:block w-px h-7 bg-slate-200" />
+
+          <div className="flex-[1.3] min-w-[150px] text-left">
+            <span className="block text-[10px] font-semibold text-slate-400 leading-none mb-0.5">
+              ค้นหาสถานที่
+            </span>
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="พิมพ์ชื่อสถานที่หรือเลขหมุด..."
+              className="w-full text-xs sm:text-sm font-medium text-slate-800 placeholder:text-slate-400 bg-transparent focus:outline-none"
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (filteredSpots.length > 0) {
+                handleSelectSpot(filteredSpots[0].id, true);
+              }
+            }}
+            aria-label="ค้นหาบนแผนที่"
+            className="w-10 h-10 rounded-full bg-[#223528] hover:bg-[#3A5F44] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+          >
+            <i className="fa-solid fa-magnifying-glass text-xs" />
+          </button>
         </div>
+      </section>
 
-        {/* Main Grid: Map (8 cols) + Spot Detail Card (4 cols) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-8">
-          {/* Left: Interactive Zoom & Pan Map */}
-          <div className="lg:col-span-8 bg-gradient-to-b from-[#E5F4FA] via-[#EDF6F2] to-[#D9EDE4] rounded-3xl border-2 border-[#A9C7B6]/70 shadow-inner relative overflow-hidden">
-            {/* Zoom Controls */}
-            <div className="absolute top-3.5 right-3.5 z-30 flex flex-col gap-1 bg-white/95 backdrop-blur-sm p-1.5 rounded-2xl shadow-md border border-[#DCE3DA]">
-              <button
-                type="button"
-                onClick={() => handleZoom(0.3)}
-                title="ซูมเข้า"
-                className="w-8 h-8 rounded-xl hover:bg-[#E2E4D9]/60 flex items-center justify-center font-bold text-base text-[#3A5F44] transition cursor-pointer"
-              >
-                +
-              </button>
-              <button
-                type="button"
-                onClick={() => handleZoom(-0.3)}
-                title="ซูมออก"
-                className="w-8 h-8 rounded-xl hover:bg-[#E2E4D9]/60 flex items-center justify-center font-bold text-base text-[#3A5F44] transition cursor-pointer"
-              >
-                −
-              </button>
-              <div className="h-[1px] bg-[#E2E4D9] mx-1" />
-              <button
-                type="button"
-                onClick={handleReset}
-                title="รีเซ็ตขนาด"
-                className="w-8 h-8 rounded-xl hover:bg-[#E2E4D9]/60 flex items-center justify-center text-[10px] font-bold text-[#3A5F44] transition cursor-pointer"
-              >
-                100%
-              </button>
-            </div>
+      {/* ── 2. FULL-WIDTH CLEAN MAP STAGE WITH FLOATING WHITE SPOT CARD ── */}
+      <section className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+        <div className="relative rounded-3xl overflow-hidden border border-slate-200/80 bg-gradient-to-b from-[#F4F8F9] via-[#F7FAF8] to-white shadow-sm">
+          {/* Top/Bottom soft white mist */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-12 z-10"
+            style={{ background: 'linear-gradient(to bottom, rgba(255,255,255,0.85), transparent)' }}
+          />
 
-            {/* Bottom-Left Usage Tip */}
-            <div className="absolute bottom-3 left-3.5 z-20 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] text-[#8B7C6A] pointer-events-none shadow-sm border border-[#DCE3DA]/60">
-              🖱️ ลากเพื่อเลื่อนดูแผนที่ • กด +/- เพื่อขยาย • ซูม {Math.round(scale * 100)}%
-            </div>
+          {/* Zoom Controls */}
+          <div className="absolute top-4 right-4 z-30 flex flex-col gap-1 bg-white/95 backdrop-blur-sm p-1.5 rounded-2xl shadow-md border border-slate-200">
+            <button
+              type="button"
+              onClick={() => handleZoom(0.3)}
+              title="ซูมเข้า"
+              className="w-8 h-8 rounded-xl hover:bg-slate-100 flex items-center justify-center font-bold text-base text-slate-700 transition cursor-pointer"
+            >
+              +
+            </button>
+            <button
+              type="button"
+              onClick={() => handleZoom(-0.3)}
+              title="ซูมออก"
+              className="w-8 h-8 rounded-xl hover:bg-slate-100 flex items-center justify-center font-bold text-base text-slate-700 transition cursor-pointer"
+            >
+              −
+            </button>
+            <div className="h-[1px] bg-slate-200 mx-1" />
+            <button
+              type="button"
+              onClick={handleReset}
+              title="รีเซ็ตขนาด"
+              className="w-8 h-8 rounded-xl hover:bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-700 transition cursor-pointer"
+            >
+              100%
+            </button>
+          </div>
 
-            {/* Map Viewport */}
+          {/* Map Viewport */}
+          <div
+            ref={mapViewportRef}
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUp}
+            onMouseLeave={handleMouseUp}
+            className={`w-full h-[420px] sm:h-[520px] lg:h-[580px] relative overflow-hidden flex items-center justify-center select-none ${
+              isDragging ? 'cursor-grabbing' : 'cursor-grab'
+            }`}
+          >
             <div
-              ref={mapViewportRef}
-              onMouseDown={handleMouseDown}
-              onMouseMove={handleMouseMove}
-              onMouseUp={handleMouseUp}
-              onMouseLeave={handleMouseUp}
-              className={`w-full h-[430px] sm:h-[520px] md:h-[580px] relative overflow-hidden flex items-center justify-center select-none ${
-                isDragging ? 'cursor-grabbing' : 'cursor-grab'
+              style={{
+                transform: `translate(${pan.x}px, ${pan.y}px) scale(${scale})`,
+                transformOrigin: 'center center',
+              }}
+              className={`relative w-full max-w-[820px] ${
+                isDragging ? '' : 'transition-transform duration-200 ease-out'
               }`}
             >
-              <div
-                style={{
-                  transform: `translate(${pan.x}px, ${pan.y}px) scale(${scale})`,
-                  transformOrigin: 'center center',
-                }}
-                className={`relative w-full max-w-[820px] ${
-                  isDragging ? '' : 'transition-transform duration-200 ease-out'
-                }`}
-              >
-                {/* 3D Map Background Image */}
-                <img
-                  src={map1Img}
-                  alt="แผนที่ 36 จุดเช็กอิน เพลินใจ ในบาง"
-                  className="w-full h-auto block pointer-events-none drop-shadow-[0_14px_28px_rgba(58,95,68,0.18)]"
-                />
+              <img
+                src={map1Img}
+                alt="แผนที่ 36 จุดเช็กอิน เพลินใจ ในบาง"
+                className="w-full h-auto block pointer-events-none drop-shadow-[0_14px_28px_rgba(34,53,40,0.14)]"
+              />
 
-                {/* 36 Interactive Numbered Pins */}
-                <div className="absolute inset-0">
-                  {spots.map((spot) => {
-                    const isSelected = spot.id === selectedId;
-                    const isDimmed =
-                      currentFilter !== 'ทั้งหมด' && spot.tambon !== currentFilter;
-                    const pinColor = TAMBON_CONFIG[spot.tambon].color;
+              {/* Numbered Pins */}
+              <div className="absolute inset-0">
+                {spots.map((spot) => {
+                  const isSelected = spot.id === selectedId;
+                  const matchesSearch = filteredSpots.some((f) => f.id === spot.id);
+                  const isDimmed = !matchesSearch;
+                  const pinColor = (TAMBON_CONFIG[spot.tambon] || TAMBON_CONFIG['บางใบไม้']).color;
 
-                    return (
-                      <button
-                        key={spot.id}
-                        type="button"
-                        onClick={() => handleSelectSpot(spot.id, false)}
-                        style={{
-                          left: `${spot.x}%`,
-                          top: `${spot.y}%`,
-                          backgroundColor: isSelected ? '#D9822B' : pinColor,
-                        }}
-                        title={`${spot.id}. ${spot.name}`}
-                        className={`absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 md:w-7 md:h-7 rounded-full text-white font-bold text-[11px] flex items-center justify-center shadow-md border-2 border-white transition-all duration-200 cursor-pointer ${
-                          isSelected
-                            ? 'scale-125 z-30 ring-4 ring-amber-300/80 animate-pulse'
-                            : 'hover:scale-125 z-10'
-                        } ${isDimmed ? 'opacity-25 scale-90' : 'opacity-100'}`}
-                      >
-                        {spot.id}
-                      </button>
-                    );
-                  })}
-                </div>
+                  return (
+                    <button
+                      key={spot.id}
+                      type="button"
+                      onClick={() => handleSelectSpot(spot.id, false)}
+                      style={{
+                        left: `${spot.x}%`,
+                        top: `${spot.y}%`,
+                        backgroundColor: isSelected ? '#223528' : pinColor,
+                      }}
+                      title={`${spot.id}. ${spot.name}`}
+                      className={`absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 md:w-7 md:h-7 rounded-full text-white font-bold text-[11px] flex items-center justify-center shadow-md border-2 border-white transition-all duration-200 cursor-pointer ${
+                        isSelected
+                          ? 'scale-125 z-30 ring-4 ring-[#D9A58B]/80'
+                          : 'hover:scale-125 z-10'
+                      } ${isDimmed ? 'opacity-25 scale-90' : 'opacity-100'}`}
+                    >
+                      {spot.id}
+                    </button>
+                  );
+                })}
               </div>
             </div>
-          </div>
 
-          {/* Right: Spot Detail Card (4 cols) */}
-          <div className="lg:col-span-4 bg-white rounded-3xl p-5 border border-[#DCE3DA] shadow-md sticky top-24">
-            <div className="relative aspect-video rounded-2xl overflow-hidden mb-4 bg-[#EAECE8] border border-[#DCE3DA]">
-              <img
-                key={selectedSpot.id}
-                src={cardImgUrl}
-                alt={selectedSpot.name}
-                className="w-full h-full object-cover"
-              />
+            {/* Floating White Detail Card on Map (Desktop overlay, clean like Brickwise card) */}
+            {showCard && (
+              <div className="hidden lg:block absolute left-6 bottom-6 z-30 w-[300px] bg-white rounded-2xl p-3.5 shadow-[0_18px_45px_rgba(15,23,42,0.14)] border border-slate-100">
+                <div className="relative aspect-[16/10] rounded-xl overflow-hidden mb-3 bg-slate-100">
+                  <img
+                    key={selectedSpot.id}
+                    src={cardImgUrl}
+                    alt={selectedSpot.name}
+                    className="w-full h-full object-cover"
+                  />
+                  <span
+                    style={{ backgroundColor: selectedTambon.color }}
+                    className="absolute top-2.5 right-2.5 text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full shadow"
+                  >
+                    ต.{selectedSpot.tambon}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowCard(false)}
+                    aria-label="ซ่อนการ์ด"
+                    className="absolute top-2.5 left-2.5 w-6 h-6 rounded-full bg-white/90 text-slate-600 hover:text-slate-900 flex items-center justify-center text-[10px] cursor-pointer"
+                  >
+                    <i className="fa-solid fa-xmark" />
+                  </button>
+                </div>
+
+                <div className="px-0.5">
+                  <div className="text-[11px] font-semibold text-[#D9A58B]">
+                    จุดเช็กอิน #{selectedSpot.id}
+                  </div>
+                  <h3 className="text-sm font-bold text-slate-900 leading-snug mt-0.5">
+                    {selectedSpot.name}
+                  </h3>
+                  <p className="text-[11px] text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+                    {selectedSpot.desc}
+                  </p>
+
+                  <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <a
+                        href={selectedTambon.playlist}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="ชมสารคดี YouTube"
+                        className="w-7 h-7 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 flex items-center justify-center text-xs transition-colors"
+                      >
+                        <i className="fa-brands fa-youtube" />
+                      </a>
+                      <Link
+                        to={`/tambon/${selectedTambon.id}`}
+                        title={`ดูข้อมูลตำบล${selectedSpot.tambon}`}
+                        className="w-7 h-7 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center justify-center text-[11px] transition-colors"
+                      >
+                        <i className="fa-solid fa-map" />
+                      </Link>
+                    </div>
+
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3.5 py-1.5 rounded-full bg-[#223528] hover:bg-[#3A5F44] text-white text-[11px] font-semibold transition-colors"
+                    >
+                      นำทาง →
+                    </a>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Usage Tip */}
+            <div className="absolute bottom-3 right-4 z-20 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] text-slate-500 pointer-events-none border border-slate-200/70">
+              ลากเพื่อเลื่อน • กด +/- เพื่อซูม ({Math.round(scale * 100)}%)
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Spot Detail Card (below map on smaller screens) */}
+        <div className="lg:hidden mt-4 bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div className="flex items-start gap-3.5">
+            <img
+              src={cardImgUrl}
+              alt={selectedSpot.name}
+              className="w-20 h-20 rounded-xl object-cover shrink-0 bg-slate-100"
+            />
+            <div className="min-w-0 flex-1">
               <span
                 style={{ backgroundColor: selectedTambon.color }}
-                className="absolute top-3 left-3 z-10 text-white text-[11px] font-semibold px-3 py-1 rounded-full shadow"
+                className="inline-block text-white text-[10px] font-semibold px-2 py-0.5 rounded-full mb-1"
               >
                 จุดที่ {selectedSpot.id} • ต.{selectedSpot.tambon}
               </span>
+              <h3 className="text-sm font-bold text-slate-900">{selectedSpot.name}</h3>
+              <p className="text-xs text-slate-500 mt-1 line-clamp-2">{selectedSpot.desc}</p>
+            </div>
+          </div>
+          <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap gap-2">
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 py-2 px-3 rounded-xl bg-[#223528] text-white text-xs font-semibold text-center"
+            >
+              Google Maps
+            </a>
+            <Link
+              to={`/tambon/${selectedTambon.id}`}
+              className="py-2 px-3 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold"
+            >
+              ดูตำบล{selectedSpot.tambon}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 3. CLEAN 4-METRIC STRIP (matching Brickwise stats row) ── */}
+      <section className="border-y border-slate-100 bg-white">
+        <div className="max-w-5xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
+          <div className="flex items-center justify-center md:justify-start gap-3">
+            <span className="text-2xl sm:text-3xl font-bold text-[#223528]">6</span>
+            <span className="text-[11px] uppercase tracking-wider text-slate-400 leading-tight">
+              ตำบล
+              <br />
+              ริมคลองร้อยสาย
+            </span>
+          </div>
+          <div className="flex items-center justify-center md:justify-start gap-3">
+            <span className="text-2xl sm:text-3xl font-bold text-[#223528]">{spots.length}</span>
+            <span className="text-[11px] uppercase tracking-wider text-slate-400 leading-tight">
+              จุดเช็กอิน
+              <br />
+              แหล่งเรียนรู้
+            </span>
+          </div>
+          <div className="flex items-center justify-center md:justify-start gap-3">
+            <span className="text-2xl sm:text-3xl font-bold text-[#223528]">36</span>
+            <span className="text-[11px] uppercase tracking-wider text-slate-400 leading-tight">
+              ตอน
+              <br />
+              สารคดีชุมชน
+            </span>
+          </div>
+          <div className="flex items-center justify-center md:justify-start gap-3">
+            <span className="text-2xl sm:text-3xl font-bold text-[#223528]">10</span>
+            <span className="text-[11px] uppercase tracking-wider text-slate-400 leading-tight">
+              ผลิตภัณฑ์
+              <br />
+              ของฝากในบาง
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 4. LOWER EDITORIAL SPLIT + FULL 36-SPOT DIRECTORY ── */}
+      <section className="max-w-6xl mx-auto px-6 py-14 sm:py-16 space-y-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-5 space-y-4">
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#D9A58B]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D9A58B]" />
+              <span>เหตุผลที่ต้องมาเยือน</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#223528] leading-snug">
+              เปิดประสบการณ์ท่องเที่ยวเชิงนิเวศครบ 6 ตำบล
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
+              เลือกจุดเช็กอินจากทำเนียบด้านล่างเพื่อปักหมุดบนแผนที่ ดูเส้นทางนำทาง และรับชมสารคดีเรื่องเล่าจากชุมชน
+            </p>
+            <Link
+              to="/products"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#223528] hover:bg-[#3A5F44] text-white text-xs font-semibold transition-colors"
+            >
+              <span>ชมของฝากในบาง</span>
+              <i className="fa-solid fa-chevron-right text-[10px]" />
+            </Link>
+          </div>
+
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="rounded-2xl bg-slate-50 border border-slate-100 p-5 space-y-2">
+              <div className="w-9 h-9 rounded-xl bg-[#223528] text-white flex items-center justify-center text-xs">
+                <i className="fa-solid fa-route" />
+              </div>
+              <h3 className="text-sm font-bold text-slate-900">นำทางแม่นยำด้วย Google Maps</h3>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                กดปุ่มนำทางจากการ์ดสถานที่เพื่อเปิดพิกัดจริงสู่ชุมชนและปราชญ์ชาวบ้าน
+              </p>
             </div>
 
-            <h3 className="text-lg font-bold text-[#3A5F44] leading-snug mb-2">
-              {selectedSpot.id}. {selectedSpot.name}
-            </h3>
-            <p className="text-xs sm:text-sm text-[#8B7C6A] leading-relaxed mb-5">
-              {selectedSpot.desc}
-            </p>
-
-            <div className="space-y-2.5">
-              <a
-                href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-2.5 px-4 bg-[#3A5F44] hover:bg-[#2D4732] text-white text-xs sm:text-sm font-medium rounded-xl transition flex items-center justify-center gap-2 shadow-sm"
-              >
-                <i className="fa-solid fa-location-arrow"></i>
-                <span>เปิดเส้นทางนำทาง (Google Maps)</span>
-              </a>
-
-              <a
-                href={selectedTambon.playlist}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-2.5 px-4 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-medium rounded-xl transition flex items-center justify-center gap-2"
-              >
-                <i className="fa-brands fa-youtube text-base"></i>
-                <span>ชมสารคดีตำบล{selectedSpot.tambon} (YouTube)</span>
-              </a>
-
-              <Link
-                to={`/tambon/${selectedTambon.id}`}
-                className="w-full py-2.5 px-4 bg-[#F4F6F3] hover:bg-[#E2E4D9] text-[#3A5F44] border border-[#DCE3DA] text-xs sm:text-sm font-medium rounded-xl transition flex items-center justify-center gap-2"
-              >
-                <i className="fa-solid fa-map"></i>
-                <span>ดูแผ่นผังข้อมูลตำบล{selectedSpot.tambon}</span>
-              </Link>
+            <div className="rounded-2xl bg-slate-50 border border-slate-100 p-5 space-y-2">
+              <div className="w-9 h-9 rounded-xl bg-[#D9A58B] text-white flex items-center justify-center text-xs">
+                <i className="fa-brands fa-youtube" />
+              </div>
+              <h3 className="text-sm font-bold text-slate-900">ครบ 36 ตอนสารคดีชุมชน</h3>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                รับชมเรื่องเล่าประวัติศาสตร์และภูมิปัญญาประจำแต่ละตำบลได้ทันที
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Bottom: Directory of 36 Check-in Spots */}
-        <div className="bg-white rounded-3xl p-5 sm:p-7 border border-[#DCE3DA] shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-[#E2E4D9]">
-            <div>
-              <h3 className="text-lg sm:text-xl font-bold text-[#3A5F44]">
-                ทำเนียบ 36 จุดเช็กอิน เพลินใจ ในบาง
-              </h3>
-              <p className="text-xs text-[#8B7C6A]">
-                คลิกที่ชื่อสถานที่เพื่อดูตำแหน่งบนแผนที่และรายละเอียด
-              </p>
-            </div>
-            <span className="text-xs font-semibold text-[#D9822B]">
-              {currentFilter === 'ทั้งหมด'
-                ? 'แสดงทั้งหมด 36 แห่ง'
-                : `ตำบล${currentFilter} (${filteredSpots.length} แห่ง)`}
-            </span>
+        {/* Clickable Directory of Spots */}
+        <div className="pt-8 border-t border-slate-100">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <h3 className="text-lg font-bold text-[#223528]">
+              ทำเนียบ {filteredSpots.length} จุดเช็กอิน
+            </h3>
+            <span className="text-xs text-slate-400">คลิกเพื่อเลื่อนไปดูหมุดบนแผนที่</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
             {filteredSpots.map((spot) => {
               const isSelected = spot.id === selectedId;
-              const badgeColor = TAMBON_CONFIG[spot.tambon].color;
-
+              const badgeColor = (TAMBON_CONFIG[spot.tambon] || TAMBON_CONFIG['บางใบไม้']).color;
               return (
                 <button
                   key={spot.id}
@@ -333,37 +486,27 @@ function MapView() {
                   onClick={() => handleSelectSpot(spot.id, true)}
                   className={`text-left p-2.5 rounded-xl border transition-all flex items-center gap-2.5 cursor-pointer ${
                     isSelected
-                      ? 'bg-amber-50 border-[#D9822B] shadow-sm ring-1 ring-[#D9822B]'
-                      : 'bg-[#FAF7F2] border-[#DCE3DA] hover:bg-white hover:border-[#3A5F44]'
+                      ? 'bg-[#F4F6F1] border-[#3A5F44] ring-1 ring-[#3A5F44]'
+                      : 'bg-white border-slate-200/80 hover:border-slate-300 hover:bg-slate-50'
                   }`}
                 >
                   <span
-                    style={{ backgroundColor: isSelected ? '#D9822B' : badgeColor }}
+                    style={{ backgroundColor: isSelected ? '#223528' : badgeColor }}
                     className="w-6 h-6 rounded-full text-white text-xs font-bold flex items-center justify-center shrink-0"
                   >
                     {spot.id}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-semibold text-[#3A5F44] truncate">
-                      {spot.name}
-                    </div>
-                    <div className="text-[10px] text-[#8B7C6A]">
-                      ต.{spot.tambon}
-                    </div>
+                    <div className="text-xs font-semibold text-slate-800 truncate">{spot.name}</div>
+                    <div className="text-[10px] text-slate-400">ต.{spot.tambon}</div>
                   </div>
                 </button>
               );
             })}
           </div>
         </div>
-
-        {/* Bottom Footer Caption Bar */}
-        <div className="mt-4 pt-3 border-t border-[#E2E4D9] flex items-center justify-between text-[11px] text-[#8B7C6A] px-2">
-          <span>Masterplan • 36 จุดเช็กอิน 6 ตำบล</span>
-          <span>Concept • คลองร้อยสาย สุราษฎร์ธานี</span>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
 
