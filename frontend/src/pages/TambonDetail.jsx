@@ -1107,43 +1107,76 @@ function TambonDetail() {
         </section>
       )}
 
-      {/* ── 3. OVERVIEW BLOCK ("ศูนย์รวมศรัทธา" : 3 Equal Photos + 2-Column Text) ── */}
-      <section id="tambon-overview" className="max-w-6xl mx-auto px-6 py-16 sm:py-20 scroll-mt-16">
-        <div className="mb-8">
-          <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#D9A58B] block mb-2">
-            {tambon.eyebrow || `ภาพรวม • ${tambon.shortName}`}
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#3A5F44]">
-            {tambon.missionLine2 || tambon.name}
-          </h2>
-        </div>
+      {/* ── 3. FIRST SPOT BLOCK (รูปแบบเดียวกับจุดเช็กอินอื่นๆ: ภาพซ้ายสูง + เนื้อหา/ปุ่มติดต่อ/ภาพขวา) ── */}
+      {tambon.missionDesc && (
+        <section id="tambon-overview" className="max-w-6xl mx-auto px-6 py-16 sm:py-20 scroll-mt-16">
+          <div className="mb-8">
+            <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#D9A58B] block mb-2">
+              {tambon.eyebrow || `ภาพรวม • ${tambon.shortName}`}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#3A5F44]">
+              {tambon.missionLine2 || tambon.name}
+            </h2>
+          </div>
 
-        {/* 3 Equal Photos Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-10">
-          {[0, 1, 2].map((idx) => (
-            <div
-              key={idx}
-              className="aspect-[4/3] rounded-2xl overflow-hidden border border-[#DCE3DA] bg-[#EAECE8] shadow-sm"
-            >
-              <img
-                src={collage[idx] || collage[0]}
-                alt={`${tambon.missionLine2 || tambon.name} ภาพที่ ${idx + 1}`}
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-              />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Left Tall Photo */}
+            <div className="lg:col-span-6">
+              <div className="h-full min-h-[340px] max-h-[540px] rounded-3xl overflow-hidden border border-[#DCE3DA] shadow-sm bg-[#EAECE8]">
+                <img
+                  src={collage[0]}
+                  alt={`${tambon.missionLine2 || tambon.name} ภาพที่ 1`}
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
-          ))}
-        </div>
 
-        {/* 2-Column Text */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm text-[#6B7268] leading-relaxed">
-          <div>
-            <p className="whitespace-pre-line">{leftDesc}</p>
+            {/* Right Text + Contact/YouTube + Wide Photo */}
+            <div className="lg:col-span-6 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <p className="text-sm text-[#6B7268] leading-relaxed whitespace-pre-line">
+                  {tambon.missionDesc}
+                </p>
+                {tambon.contact && (
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    {tambon.contact.phone && (
+                      <a
+                        href={`tel:${tambon.contact.phone.replace(/-/g, '')}`}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold transition-colors"
+                      >
+                        <i className="fa-solid fa-phone text-[10px]" />
+                        <span>ติดต่อ: {tambon.contact.phone}</span>
+                      </a>
+                    )}
+                    {tambon.contact.playlistUrl && (
+                      <a
+                        href={tambon.contact.playlistUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#3A5F44] text-[#3A5F44] hover:bg-[#3A5F44] hover:text-white text-xs font-semibold transition-colors"
+                      >
+                        <i className="fa-brands fa-youtube text-xs" />
+                        <span>ชมสารคดีชุมชน</span>
+                      </a>
+                    )}
+                    {tambon.contact.name && (
+                      <span className="text-xs text-[#8B7C6A]">{tambon.contact.name}</span>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div className="aspect-[16/9] rounded-2xl overflow-hidden border border-[#DCE3DA] shadow-sm bg-[#EAECE8]">
+                <img
+                  src={collage[1] || collage[0]}
+                  alt={`${tambon.missionLine2 || tambon.name} บรรยากาศ`}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
           </div>
-          <div>
-            <p className="whitespace-pre-line">{rightDesc}</p>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ── 3. FEATURED SPOT (Asymmetric 2-Col Split: Tall Left + Text/Btn + Wide Photo Right) ── */}
       {featuredSection && (

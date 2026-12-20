@@ -34,7 +34,7 @@ const SIDE_STORIES = [
 
 function TourPackageCarousel() {
   const [isMuted, setIsMuted] = useState(true);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
   const videoRef = useRef(null);
 
   const handleTogglePlay = () => {
@@ -85,7 +85,8 @@ function TourPackageCarousel() {
               ref={videoRef}
               src="/videos/highlight-2min.mp4"
               poster={bgAqua}
-              preload="none"
+              preload="auto"
+              autoPlay
               muted={isMuted}
               loop
               playsInline

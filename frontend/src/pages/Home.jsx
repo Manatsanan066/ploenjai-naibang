@@ -418,60 +418,58 @@ function Home() {
 
       {/* ── PRODUCTS SHOWCASE Banner (above Online Channels) ── */}
       <section className="max-w-7xl mx-auto px-6 py-12 sm:py-16" data-purpose="home-products-showcase">
-        <div className="rounded-[2rem] bg-gradient-to-br from-[#FAF7F2] via-[#F4F6F1] to-[#EFECE4]/70 border border-[#E2E4D9] p-7 sm:p-12 shadow-sm">
-          {/* Centered Header matching other sections */}
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-            <div className="flex items-center justify-center gap-3 mb-3">
-              <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full" />
-              <span className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase">
-                PLOENJAI IN NAI BANG • 10 PROTOTYPES
+        {/* Centered Header matching other sections */}
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <div className="flex items-center justify-center gap-3 mb-3">
+            <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full" />
+            <span className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase">
+              PLOENJAI IN NAI BANG • 10 PROTOTYPES
+            </span>
+            <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full" />
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-bold text-[#3A5F44] leading-tight">
+            ผลิตภัณฑ์ชุมชน
+          </h2>
+          <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-2">
+            ของฝากในบาง
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-5 space-y-5 text-center lg:text-left">
+            <p className="text-sm sm:text-base text-[#8B7C6A] leading-[1.85] max-w-md mx-auto lg:mx-0">
+              รวม 10 ผลิตภัณฑ์ต้นแบบที่พัฒนาจากทรัพยากรท้องถิ่นและภูมิปัญญาชาวคลองร้อยสาย ร่วมกับศูนย์ปฏิบัติการนวัตกรรมอาหาร มหาวิทยาลัยราชภัฏสุราษฎร์ธานี
+            </p>
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+              <Link
+                to="/products"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold shadow-md transition-colors"
+              >
+                <span>เลือกชมสินค้า</span>
+                <i className="fa-solid fa-arrow-right text-[11px]" />
+              </Link>
+              <span className="inline-flex items-center gap-1.5 text-[11px] text-[#3A5F44] font-medium bg-[#FAF7F2] px-3.5 py-2 rounded-full border border-[#DCE3DA]">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <span>อัปเดตสต็อกสินค้าเรียลไทม์</span>
               </span>
-              <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full" />
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-bold text-[#3A5F44] leading-tight">
-              ผลิตภัณฑ์ชุมชน
-            </h2>
-            <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-2">
-              ของฝากในบาง
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5 space-y-5 text-center lg:text-left">
-              <p className="text-sm sm:text-base text-[#8B7C6A] leading-[1.85] max-w-md mx-auto lg:mx-0">
-                รวม 10 ผลิตภัณฑ์ต้นแบบที่พัฒนาจากทรัพยากรท้องถิ่นและภูมิปัญญาชาวคลองร้อยสาย ร่วมกับศูนย์ปฏิบัติการนวัตกรรมอาหาร มหาวิทยาลัยราชภัฏสุราษฎร์ธานี
-              </p>
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
-                <Link
-                  to="/products"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold shadow-md transition-colors"
-                >
-                  <span>เลือกชมสินค้า</span>
-                  <i className="fa-solid fa-arrow-right text-[11px]" />
-                </Link>
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-[#3A5F44] font-medium bg-white px-3.5 py-2 rounded-full border border-[#DCE3DA] shadow-2xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  <span>อัปเดตสต็อกสินค้าเรียลไทม์</span>
-                </span>
+          <div className="lg:col-span-7">
+            <Link
+              to="/products"
+              className="block rounded-3xl overflow-hidden bg-white border border-[#DCE3DA] shadow-lg aspect-[16/9] relative group"
+            >
+              <img
+                src="/images/products/product-12.jpg"
+                alt="รวมผลิตภัณฑ์ต้นแบบ ของฝากในบาง"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute bottom-3 left-3 bg-[#3A5F44]/95 text-white px-4 py-1.5 rounded-full text-[11px] font-semibold shadow-md flex items-center gap-1.5">
+                <i className="fa-solid fa-award text-[#F0C24B]" />
+                <span>10 ผลิตภัณฑ์ต้นแบบ • มาตรฐาน มรส.</span>
               </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <Link
-                to="/products"
-                className="block rounded-3xl overflow-hidden bg-white border-2 border-white shadow-lg aspect-[16/9] relative group"
-              >
-                <img
-                  src="/images/products/product-12.jpg"
-                  alt="รวมผลิตภัณฑ์ต้นแบบ ของฝากในบาง"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute bottom-3 left-3 bg-[#3A5F44]/95 text-white px-4 py-1.5 rounded-full text-[11px] font-semibold shadow-md flex items-center gap-1.5">
-                  <i className="fa-solid fa-award text-[#F0C24B]" />
-                  <span>10 ผลิตภัณฑ์ต้นแบบ • มาตรฐาน มรส.</span>
-                </div>
-              </Link>
-            </div>
+            </Link>
           </div>
         </div>
       </section>
