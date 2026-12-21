@@ -104,7 +104,7 @@ function StatsBand() {
       <div className="relative z-10 max-w-6xl mx-auto px-6 py-14 sm:py-16 grid grid-cols-2 lg:grid-cols-4 gap-y-10">
         {STATS.map((st, i) => (
           <div key={st.u} className={`text-center px-4 ${i > 0 ? 'lg:border-l lg:border-white/15' : ''}`}>
-            <div className="font-serif font-bold text-white text-5xl sm:text-6xl leading-none">
+            <div className="font-sans font-bold text-white text-5xl sm:text-6xl leading-none">
               <CountUp to={st.n} />
               <span className="ml-1.5 text-lg sm:text-xl font-semibold text-[#D9A58B]">{st.u}</span>
             </div>

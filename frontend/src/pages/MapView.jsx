@@ -284,7 +284,7 @@ function MapView() {
           <span>แผนที่ 3 มิติ • คลองร้อยสาย</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-serif font-bold text-[#1E2922] tracking-tight leading-[1.18]">
+        <h1 className="text-3xl sm:text-5xl font-sans font-bold text-[#1E2922] tracking-tight leading-[1.18]">
           สำรวจ 36 จุดเช็กอิน
           <span className="block mt-1">ชุมชนในบาง สุราษฎร์ธานี</span>
         </h1>
@@ -613,7 +613,7 @@ function MapView() {
               <span className="w-1.5 h-1.5 rounded-full bg-[#D9A58B]" />
               <span>เหตุผลที่ต้องมาเยือน</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1E2922] leading-[1.18]">
+            <h2 className="text-3xl sm:text-4xl font-sans font-bold text-[#1E2922] leading-[1.18]">
               เปิดประสบการณ์
               <br />
               วิถีคลองร้อยสาย 6 ตำบล

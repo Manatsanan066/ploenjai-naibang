@@ -151,7 +151,7 @@ function Products() {
           {/* Right: 3 Clean Stacked Metric Cards */}
           <div className="lg:col-span-3 grid grid-cols-3 lg:grid-cols-1 gap-3.5 order-3">
             <div className="bg-white rounded-2xl p-4 border border-[#E7E2D9] shadow-2xs text-center lg:text-left">
-              <div className="text-2xl sm:text-3xl font-serif font-bold text-[#1F3B2C]">
+              <div className="text-2xl sm:text-3xl font-sans font-bold text-[#1F3B2C]">
                 {products.length}+
               </div>
               <p className="text-xs sm:text-sm font-medium text-[#3D3A34] mt-0.5">
@@ -159,7 +159,7 @@ function Products() {
               </p>
             </div>
             <div className="bg-white rounded-2xl p-4 border border-[#E7E2D9] shadow-2xs text-center lg:text-left">
-              <div className="text-2xl sm:text-3xl font-serif font-bold text-[#1F3B2C]">
+              <div className="text-2xl sm:text-3xl font-sans font-bold text-[#1F3B2C]">
                 {inStockCount}
               </div>
               <p className="text-xs sm:text-sm font-medium text-[#3D3A34] mt-0.5">
@@ -167,7 +167,7 @@ function Products() {
               </p>
             </div>
             <div className="bg-white rounded-2xl p-4 border border-[#E7E2D9] shadow-2xs text-center lg:text-left">
-              <div className="text-2xl sm:text-3xl font-serif font-bold text-[#1F3B2C]">
+              <div className="text-2xl sm:text-3xl font-sans font-bold text-[#1F3B2C]">
                 100%
               </div>
               <p className="text-xs sm:text-sm font-medium text-[#3D3A34] mt-0.5">
@@ -479,11 +479,11 @@ function Products() {
 
           <div className="lg:col-span-2 flex flex-row lg:flex-col justify-center gap-4">
             <div className="flex-1 bg-white rounded-2xl p-5 border border-[#EAE5DA] shadow-2xs flex flex-col items-center justify-center text-center">
-              <div className="text-2xl sm:text-3xl font-serif font-bold text-[#1F3B2C]">+10</div>
+              <div className="text-2xl sm:text-3xl font-sans font-bold text-[#1F3B2C]">+10</div>
               <div className="text-xs font-semibold text-[#3D3A34] mt-1">ผลิตภัณฑ์ต้นแบบ</div>
             </div>
             <div className="flex-1 bg-white rounded-2xl p-5 border border-[#EAE5DA] shadow-2xs flex flex-col items-center justify-center text-center">
-              <div className="text-2xl sm:text-3xl font-serif font-bold text-[#1F3B2C]">6 ตำบล</div>
+              <div className="text-2xl sm:text-3xl font-sans font-bold text-[#1F3B2C]">6 ตำบล</div>
               <div className="text-xs font-semibold text-[#3D3A34] mt-1">เครือข่ายคลองร้อยสาย</div>
             </div>
           </div>
