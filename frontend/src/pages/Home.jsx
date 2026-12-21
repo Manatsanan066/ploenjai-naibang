@@ -106,7 +106,7 @@ function StatsBand() {
           <div key={st.u} className={`text-center px-4 ${i > 0 ? 'lg:border-l lg:border-white/15' : ''}`}>
             <div className="font-serif font-bold text-white text-5xl sm:text-6xl leading-none">
               <CountUp to={st.n} />
-              <span className="ml-1.5 text-lg sm:text-xl font-semibold text-[#D9A58B]">{st.u}</span>
+              <span className="ml-1.5 text-lg sm:text-xl font-semibold text-[#D49B1A]">{st.u}</span>
             </div>
             <p className="mt-3 text-xs sm:text-sm text-[#A9C7B6]">{st.l}</p>
           </div>
@@ -180,9 +180,9 @@ function Home() {
           <div className="lg:col-span-6">
             <div className="inline-flex flex-wrap items-center gap-2 mb-4 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-xs border border-[#DCE3DA] text-[11px] font-bold tracking-[0.2em] text-[#3A5F44] uppercase shadow-2xs">
               <span>Discover</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D9A58B]"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D49B1A]"></span>
               <span>Taste</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D9A58B]"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D49B1A]"></span>
               <span>Take Home</span>
             </div>
 
@@ -196,7 +196,7 @@ function Home() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
-                className="inline-flex items-center justify-center px-7 py-3.5 rounded-full text-sm font-semibold bg-[#3A5F44] hover:bg-[#D9A58B] text-white shadow-md hover:shadow-lg transition-all group"
+                className="inline-flex items-center justify-center px-7 py-3.5 rounded-full text-sm font-semibold bg-[#3A5F44] hover:bg-[#D49B1A] text-white shadow-md hover:shadow-lg transition-all group"
                 href="#destinations"
               >
                 <span>Explore Destinations</span>
@@ -204,7 +204,7 @@ function Home() {
               </a>
               <Link
                 to="/about"
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-full text-sm font-semibold bg-white hover:bg-[#FAF7F2] text-[#1F3B2C] border border-[#DCE3DA] hover:border-[#D9A58B] shadow-sm transition-all"
+                className="inline-flex items-center justify-center px-6 py-3.5 rounded-full text-sm font-semibold bg-white hover:bg-[#FAF7F2] text-[#1F3B2C] border border-[#DCE3DA] hover:border-[#D49B1A] shadow-sm transition-all"
               >
                 <span>รู้จักโครงการ</span>
               </Link>
@@ -236,9 +236,9 @@ function Home() {
           <div className="relative z-10 max-w-[1400px] mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-10 relative z-10">
               <div className="flex items-center justify-center gap-3 mb-3">
-                <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full"></span>
+                <span className="w-8 h-[2px] bg-[#D49B1A] rounded-full"></span>
                 <span className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase">TOP DESTINATIONS • NAI BANG</span>
-                <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full"></span>
+                <span className="w-8 h-[2px] bg-[#D49B1A] rounded-full"></span>
               </div>
 
               <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#3A5F44] tracking-normal leading-tight">
@@ -260,17 +260,17 @@ function Home() {
               <div>
                 <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3.5 bg-[#EAECE8]">
                   <LoopPhoto images={bangsaiPhotos} slotIndex={0} tick={cardTicker.tick} alt="ตำบลบางไทร" className="group-hover:scale-105" />
-                  <span className="absolute top-2.5 left-2.5 bg-[#FAF7F2]/95 backdrop-blur-sm text-[#3A5A40] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#D9A58B]/40 shadow-sm z-10">🌾 สายเกษตร</span>
+                  <span className="absolute top-2.5 left-2.5 bg-[#FAF7F2]/95 backdrop-blur-sm text-[#3A5A40] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#D49B1A]/40 shadow-sm z-10">🌾 สายเกษตร</span>
                 </div>
                 <div className="flex items-start justify-between gap-2 px-1">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1 text-[#3A5A40] font-bold text-base leading-snug">
-                      <i className="fa-solid fa-location-dot text-[#D9A58B] text-xs shrink-0"></i>
+                      <i className="fa-solid fa-location-dot text-[#D49B1A] text-xs shrink-0"></i>
                       <span className="truncate">ตำบลบางไทร</span>
                     </div>
                     <p className="text-[12px] text-[#7F6E5D] mt-1 leading-relaxed line-clamp-2 min-h-[36px]">แหล่งเรียนรู้การทำน้ำส้มจากน้ำหวานจาก</p>
                   </div>
-                  <span aria-label="Explore บางไทร" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D9A58B] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
+                  <span aria-label="Explore บางไทร" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D49B1A] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
                     <i className="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
@@ -283,17 +283,17 @@ function Home() {
               <div>
                 <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3.5 bg-[#EAECE8]">
                   <LoopPhoto images={bangbaimaiPhotos} slotIndex={1} tick={cardTicker.tick} alt="ตำบลบางใบไม้" className="group-hover:scale-105" />
-                  <span className="absolute top-2.5 left-2.5 bg-[#FAF7F2]/95 backdrop-blur-sm text-[#3A5A40] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#D9A58B]/40 shadow-sm z-10">🛶 ล่องเรือ & ธรรมชาติ</span>
+                  <span className="absolute top-2.5 left-2.5 bg-[#FAF7F2]/95 backdrop-blur-sm text-[#3A5A40] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#D49B1A]/40 shadow-sm z-10">🛶 ล่องเรือ & ธรรมชาติ</span>
                 </div>
                 <div className="flex items-start justify-between gap-2 px-1">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1 text-[#3A5A40] font-bold text-base leading-snug">
-                      <i className="fa-solid fa-location-dot text-[#D9A58B] text-xs shrink-0"></i>
+                      <i className="fa-solid fa-location-dot text-[#D49B1A] text-xs shrink-0"></i>
                       <span className="truncate">ตำบลบางใบไม้</span>
                     </div>
                     <p className="text-[12px] text-[#7F6E5D] mt-1 leading-relaxed line-clamp-2 min-h-[36px]">ล่องเรือคลองร้อยสาย - อุโมงค์จาก</p>
                   </div>
-                  <span aria-label="Explore บางใบไม้" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D9A58B] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
+                  <span aria-label="Explore บางใบไม้" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D49B1A] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
                     <i className="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
@@ -306,17 +306,17 @@ function Home() {
               <div>
                 <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3.5 bg-[#EAECE8]">
                   <LoopPhoto images={bangphoPhotos} slotIndex={2} tick={cardTicker.tick} alt="ตำบลบางโพธิ์" className="group-hover:scale-105" />
-                  <span className="absolute top-2.5 left-2.5 bg-[#FAF7F2]/95 backdrop-blur-sm text-[#3A5A40] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#D9A58B]/40 shadow-sm z-10">🌴 วิถีชุมชนริมน้ำ</span>
+                  <span className="absolute top-2.5 left-2.5 bg-[#FAF7F2]/95 backdrop-blur-sm text-[#3A5A40] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#D49B1A]/40 shadow-sm z-10">🌴 วิถีชุมชนริมน้ำ</span>
                 </div>
                 <div className="flex items-start justify-between gap-2 px-1">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1 text-[#3A5A40] font-bold text-base leading-snug">
-                      <i className="fa-solid fa-location-dot text-[#D9A58B] text-xs shrink-0"></i>
+                      <i className="fa-solid fa-location-dot text-[#D49B1A] text-xs shrink-0"></i>
                       <span className="truncate">ตำบลบางโพธิ์</span>
                     </div>
                     <p className="text-[12px] text-[#7F6E5D] mt-1 leading-relaxed line-clamp-2 min-h-[36px]">กลุ่มแปรรูปใบจากครบวงจร</p>
                   </div>
-                  <span aria-label="Explore บางโพธิ์" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D9A58B] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
+                  <span aria-label="Explore บางโพธิ์" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D49B1A] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
                     <i className="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
@@ -329,17 +329,17 @@ function Home() {
               <div>
                 <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3.5 bg-[#EAECE8]">
                   <LoopPhoto images={bangchanaPhotos} slotIndex={3} tick={cardTicker.tick} alt="ตำบลบางชนะ" className="group-hover:scale-105" />
-                  <span className="absolute top-2.5 left-2.5 bg-[#FAF7F2]/95 backdrop-blur-sm text-[#3A5A40] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#D9A58B]/40 shadow-sm z-10">🎨 งานฝีมือ & ภูมิปัญญา</span>
+                  <span className="absolute top-2.5 left-2.5 bg-[#FAF7F2]/95 backdrop-blur-sm text-[#3A5A40] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#D49B1A]/40 shadow-sm z-10">🎨 งานฝีมือ & ภูมิปัญญา</span>
                 </div>
                 <div className="flex items-start justify-between gap-2 px-1">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1 text-[#3A5A40] font-bold text-base leading-snug">
-                      <i className="fa-solid fa-location-dot text-[#D9A58B] text-xs shrink-0"></i>
+                      <i className="fa-solid fa-location-dot text-[#D49B1A] text-xs shrink-0"></i>
                       <span className="truncate">ตำบลบางชนะ</span>
                     </div>
                     <p className="text-[12px] text-[#7F6E5D] mt-1 leading-relaxed line-clamp-2 min-h-[36px]">แหล่งเรียนรู้วิชาผ้าพิมพ์ลายจากธรรมชาติ</p>
                   </div>
-                  <span aria-label="Explore บางชนะ" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D9A58B] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
+                  <span aria-label="Explore บางชนะ" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D49B1A] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
                     <i className="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
@@ -352,17 +352,17 @@ function Home() {
               <div>
                 <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3.5 bg-[#EAECE8]">
                   <LoopPhoto images={khlongnoiPhotos} slotIndex={4} tick={cardTicker.tick} alt="ตำบลคลองน้อย" className="group-hover:scale-105" />
-                  <span className="absolute top-2.5 left-2.5 bg-[#FAF7F2]/95 backdrop-blur-sm text-[#3A5A40] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#D9A58B]/40 shadow-sm z-10">🏡 โฮมสเตย์ & ประมง</span>
+                  <span className="absolute top-2.5 left-2.5 bg-[#FAF7F2]/95 backdrop-blur-sm text-[#3A5A40] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#D49B1A]/40 shadow-sm z-10">🏡 โฮมสเตย์ & ประมง</span>
                 </div>
                 <div className="flex items-start justify-between gap-2 px-1">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1 text-[#3A5A40] font-bold text-base leading-snug">
-                      <i className="fa-solid fa-location-dot text-[#D9A58B] text-xs shrink-0"></i>
+                      <i className="fa-solid fa-location-dot text-[#D49B1A] text-xs shrink-0"></i>
                       <span className="truncate">ตำบลคลองน้อย</span>
                     </div>
                     <p className="text-[12px] text-[#7F6E5D] mt-1 leading-relaxed line-clamp-2 min-h-[36px]">โฮมสเตย์คลองน้อย & สวนกระท้อนลุงชัย</p>
                   </div>
-                  <span aria-label="Explore คลองน้อย" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D9A58B] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
+                  <span aria-label="Explore คลองน้อย" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D49B1A] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
                     <i className="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
@@ -373,7 +373,7 @@ function Home() {
             {/* Slot 6 — Editorial Summary & CTA matching wireframe */}
             <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#FAF7F2] to-[#EEF2EB] border border-[#DCE3DA] flex flex-col justify-between">
               <div className="space-y-3">
-                <span className="inline-block text-[10px] font-bold tracking-[0.22em] uppercase text-[#D9A58B]">
+                <span className="inline-block text-[10px] font-bold tracking-[0.22em] uppercase text-[#D49B1A]">
                   6 TAMBONS • 36 CHECK-IN SPOTS
                 </span>
                 <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#3A5F44] leading-snug">
@@ -386,7 +386,7 @@ function Home() {
               <div className="pt-6 flex flex-wrap items-center gap-3">
                 <Link
                   to="/tambon/khlongchanak"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold shadow-sm transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3A5F44] hover:bg-[#D49B1A] text-white text-xs font-semibold shadow-sm transition-colors"
                 >
                   <span>ชมตำบลคลองฉนาก</span>
                   <i className="fa-solid fa-arrow-right text-[11px]" />
@@ -421,16 +421,16 @@ function Home() {
         {/* Centered Header matching other sections */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           <div className="flex items-center justify-center gap-3 mb-3">
-            <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full" />
+            <span className="w-8 h-[2px] bg-[#D49B1A] rounded-full" />
             <span className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase">
               PLOENJAI IN NAI BANG • 10 PROTOTYPES
             </span>
-            <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full" />
+            <span className="w-8 h-[2px] bg-[#D49B1A] rounded-full" />
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-bold text-[#3A5F44] leading-tight">
             ผลิตภัณฑ์ชุมชน
           </h2>
-          <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-2">
+          <div className="text-[11px] font-bold tracking-[0.25em] text-[#D49B1A] uppercase mt-2">
             ของฝากในบาง
           </div>
         </div>
@@ -443,7 +443,7 @@ function Home() {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
               <Link
                 to="/products"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-sm font-semibold shadow-md transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3A5F44] hover:bg-[#D49B1A] text-white text-sm font-semibold shadow-md transition-colors"
               >
                 <span>เลือกชมสินค้า</span>
                 <i className="fa-solid fa-arrow-right text-xs" />

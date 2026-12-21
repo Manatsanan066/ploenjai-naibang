@@ -50,17 +50,17 @@ function MasterplanSection() {
         {/* Centered Header matching FEATURED PACKAGES */}
         <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16 relative z-10">
           <div className="flex items-center justify-center gap-3 mb-3">
-            <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full"></span>
+            <span className="w-8 h-[2px] bg-[#D49B1A] rounded-full"></span>
             <span className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase">
               INTERACTIVE COMMUNITY MAP
             </span>
-            <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full"></span>
+            <span className="w-8 h-[2px] bg-[#D49B1A] rounded-full"></span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#3A5F44] tracking-normal leading-tight">
             แผนที่ชุมชนในบาง
           </h2>
-          <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-2">
+          <div className="text-[11px] font-bold tracking-[0.25em] text-[#D49B1A] uppercase mt-2">
             36 Check-in Spots
           </div>
         </div>
@@ -109,7 +109,7 @@ function MasterplanSection() {
             <div className="pt-4 border-t border-[#E2E4D9]/80 flex flex-wrap items-center justify-center lg:justify-start">
               <Link
                 to="/map"
-                className="inline-flex items-center justify-center gap-2 bg-[#3A5F44] hover:bg-[#D9A58B] text-white px-8 py-3.5 rounded-full font-semibold text-sm shadow-md transition-all duration-200 transform hover:-translate-y-0.5 group"
+                className="inline-flex items-center justify-center gap-2 bg-[#3A5F44] hover:bg-[#D49B1A] text-white px-8 py-3.5 rounded-full font-semibold text-sm shadow-md transition-all duration-200 transform hover:-translate-y-0.5 group"
               >
                 <span>ดูเลย</span>
                 <i className="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>

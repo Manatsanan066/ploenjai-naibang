@@ -280,7 +280,7 @@ function MapView() {
       {/* ── 1. CENTERED HERO + ROUNDED PILL FILTER BAR (ไร้ภาพกั้นกลางหัวข้อ) ── */}
       <section className="relative pt-12 sm:pt-16 pb-2 px-4 sm:px-6 text-center max-w-4xl mx-auto z-30">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-600 mb-5">
-          <span className="w-2 h-2 rounded-full bg-[#D9A58B]" />
+          <span className="w-2 h-2 rounded-full bg-[#D49B1A]" />
           <span>แผนที่ 3 มิติ • คลองร้อยสาย</span>
         </div>
 
@@ -609,8 +609,8 @@ function MapView() {
       <section className="max-w-6xl mx-auto px-6 py-16 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 space-y-5">
-            <div className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#D9A58B]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D9A58B]" />
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#D49B1A]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D49B1A]" />
               <span>เหตุผลที่ต้องมาเยือน</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1E2922] leading-[1.18]">
@@ -656,7 +656,7 @@ function MapView() {
 
             <div className="rounded-2xl bg-slate-50 border border-slate-100 p-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center overflow-hidden">
               <div className="sm:col-span-7 space-y-2">
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D9A58B] text-white text-[10px] font-bold">
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D49B1A] text-white text-[10px] font-bold">
                   6 ตำบล • 36 จุด
                 </span>
                 <h3 className="text-base font-bold text-slate-900">เที่ยวในบางอย่างยั่งยืน</h3>

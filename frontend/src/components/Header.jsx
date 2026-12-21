@@ -132,7 +132,7 @@ function Header() {
           <button aria-label="Menu" className="p-2 text-[#3A5F44]/70 hover:text-[#6E8E77] md:hidden transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/></svg>
           </button>
-          <Link className="hidden sm:inline-flex items-center gap-2 bg-[#3A5F44] hover:bg-[#D9A58B] text-white px-5 py-2.5 rounded-full font-semibold text-xs shadow-md transition duration-200 transform hover:-translate-y-0.5" to="/admin">
+          <Link className="hidden sm:inline-flex items-center gap-2 bg-[#3A5F44] hover:bg-[#D49B1A] text-white px-5 py-2.5 rounded-full font-semibold text-xs shadow-md transition duration-200 transform hover:-translate-y-0.5" to="/admin">
             <i className="fa-solid fa-user-shield text-[11px]" />
             <span>สำหรับเจ้าหน้าที่</span>
             <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>

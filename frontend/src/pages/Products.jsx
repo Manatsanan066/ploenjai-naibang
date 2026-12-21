@@ -97,9 +97,9 @@ function Products() {
         {/* Big Centered Headline */}
         <div className="text-center max-w-4xl mx-auto mb-10">
           <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase text-[#6E8E77] mb-3">
-            <span className="w-6 h-[2px] bg-[#D9A58B] rounded-full" />
+            <span className="w-6 h-[2px] bg-[#D49B1A] rounded-full" />
             <span>PLOENJAI IN NAI BANG • 10 PROTOTYPES</span>
-            <span className="w-6 h-[2px] bg-[#D9A58B] rounded-full" />
+            <span className="w-6 h-[2px] bg-[#D49B1A] rounded-full" />
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-serif font-bold text-[#1F3B2C] leading-[1.12] tracking-tight">
             ผลิตภัณฑ์ชุมชน ของฝากในบาง
@@ -116,7 +116,7 @@ function Products() {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
               <a
                 href="#product-catalog"
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#1F3B2C] hover:bg-[#D9A58B] text-white text-sm font-semibold shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#1F3B2C] hover:bg-[#D49B1A] text-white text-sm font-semibold shadow-sm transition-colors"
               >
                 <span>เลือกชมสินค้า</span>
                 <i className="fa-solid fa-arrow-right text-xs" />
@@ -143,7 +143,7 @@ function Products() {
               />
               <div className="absolute inset-x-4 bottom-4 bg-white/95 backdrop-blur-xs rounded-2xl px-4 py-2.5 border border-[#E5E0D5] shadow-sm flex items-center justify-between gap-2">
                 <span className="text-sm font-bold text-[#1F3B2C]">10 ผลิตภัณฑ์ต้นแบบ</span>
-                <span className="text-xs font-semibold text-[#D9A58B]">มาตรฐาน มรส.</span>
+                <span className="text-xs font-semibold text-[#D49B1A]">มาตรฐาน มรส.</span>
               </div>
             </div>
           </div>
@@ -219,7 +219,7 @@ function Products() {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="px-5 py-2.5 rounded-xl bg-[#D9A58B] hover:bg-[#c89074] text-white text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl bg-[#D49B1A] hover:bg-[#B88212] text-white text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2"
             >
               <i className="fa-solid fa-cart-shopping text-xs" />
               <span>ตะกร้า ({totalCartItems})</span>
@@ -252,7 +252,7 @@ function Products() {
 
           <div className="bg-white rounded-2xl p-6 border border-[#EAE5DA] shadow-2xs flex flex-col justify-between gap-4">
             <div className="space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] text-[#D9A58B] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] text-[#D49B1A] flex items-center justify-center">
                 <i className="fa-solid fa-rotate text-sm" />
               </div>
               <h3 className="text-lg font-bold text-[#1F3B2C]">อัปเดตสต็อกเรียลไทม์</h3>
@@ -371,7 +371,7 @@ function Products() {
                       >
                         {product.name}
                       </Link>
-                      <div className="mt-1 text-base font-bold text-[#D9A58B]">
+                      <div className="mt-1 text-base font-bold text-[#D49B1A]">
                         ฿{product.price}
                       </div>
                     </div>
@@ -391,7 +391,7 @@ function Products() {
                       <button
                         type="button"
                         onClick={() => handleAddToCart(product)}
-                        className="w-full py-2.5 rounded-xl bg-[#1F3B2C] hover:bg-[#D9A58B] text-white text-xs font-bold transition-colors cursor-pointer"
+                        className="w-full py-2.5 rounded-xl bg-[#1F3B2C] hover:bg-[#D49B1A] text-white text-xs font-bold transition-colors cursor-pointer"
                       >
                         เพิ่มลงตะกร้า
                       </button>
@@ -550,7 +550,7 @@ function Products() {
           <div className="lg:col-span-7 space-y-4">
             <h2 className="text-2xl sm:text-4xl font-serif font-bold leading-snug">
               สั่งซื้อของฝากในบาง
-              <span className="block text-[#D9A58B]">ส่งตรงจากชุมชนสุราษฎร์ธานี</span>
+              <span className="block text-[#D49B1A]">ส่งตรงจากชุมชนสุราษฎร์ธานี</span>
             </h2>
             <p className="text-sm sm:text-base text-white/80 max-w-lg leading-relaxed">
               ร่วมสนับสนุนผลิตภัณฑ์ต้นแบบจากภูมิปัญญาท้องถิ่น ผ่านร้านค้าออนไลน์ Shopee Official เพลินใจ ในบาง
@@ -669,7 +669,7 @@ function Products() {
                 href="https://th.shp.ee/efyRf2rf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 rounded-full bg-[#1F3B2C] hover:bg-[#D9A58B] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-3 rounded-full bg-[#1F3B2C] hover:bg-[#D49B1A] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
               >
                 <span>สั่งซื้อผ่าน Shopee เพลินใจ ในบาง</span>
                 <i className="fa-solid fa-arrow-up-right-from-square text-xs" />
