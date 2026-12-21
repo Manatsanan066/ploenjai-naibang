@@ -71,7 +71,7 @@ function TourPackageCarousel() {
           Stories from Khlong Roi Sai
         </div>
 
-        <p className="text-xs sm:text-sm text-[#8B7C6A] mt-4 font-normal leading-relaxed max-w-xl mx-auto">
+        <p className="text-sm sm:text-base text-[#3D3A34] mt-4 font-normal leading-relaxed max-w-xl mx-auto">
           ถ่ายทอดวิถีชีวิตริมน้ำ ภูมิปัญญาท้องถิ่น และเรื่องเล่าจากชุมชนในบางทั้ง 6 ตำบล
         </p>
       </div>
@@ -145,7 +145,7 @@ function TourPackageCarousel() {
             <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#3A5F44] mt-1 leading-snug">
               ไฮไลท์สารคดี 36 จุดเช็กอิน เพลินใจ ในบาง
             </h3>
-            <p className="text-xs sm:text-sm text-[#8B7C6A] mt-2 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#3D3A34] mt-2 leading-relaxed">
               สัมผัสธรรมชาติ วิถีชีวิต และภูมิปัญญาท้องถิ่นริมคลองร้อยสาย ครบทั้ง 6 ตำบล จังหวัดสุราษฎร์ธานี ในมุมมองที่อบอุ่นและยั่งยืน
             </p>
           </div>
@@ -170,10 +170,10 @@ function TourPackageCarousel() {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#6E8E77] block">
                   {story.category}
                 </span>
-                <h4 className="text-sm sm:text-base font-bold text-[#3A5F44] leading-snug mt-1 group-hover:text-[#2D4732]">
+                <h4 className="text-base sm:text-lg font-bold text-[#1F3B2C] leading-snug mt-1 group-hover:text-[#3A5F44]">
                   {story.title}
                 </h4>
-                <p className="text-xs text-[#8B7C6A] leading-relaxed mt-1 line-clamp-2">
+                <p className="text-sm text-[#4A463F] leading-relaxed mt-1 line-clamp-2">
                   {story.desc}
                 </p>
               </div>

@@ -130,10 +130,10 @@ function TravelerHighlightsSection() {
         {/* Story Text + Chapter Switcher */}
         <div className={`lg:col-span-4 space-y-6 ${textOrder}`}>
           <div className="space-y-4">
-            <h3 className="text-2xl sm:text-[26px] font-serif font-bold text-[#3A5F44] leading-snug">
+            <h3 className="text-2xl sm:text-[28px] font-serif font-bold text-[#1F3B2C] leading-snug">
               {current.title}
             </h3>
-            <p className="text-sm sm:text-base text-[#8B7C6A] leading-[1.85]">
+            <p className="text-base sm:text-lg text-[#33302A] leading-[1.85]">
               {current.desc}
             </p>
           </div>

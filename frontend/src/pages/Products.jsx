@@ -118,7 +118,7 @@ function Products() {
               </span>
             </h1>
 
-            <p className="text-xs sm:text-sm text-[#7A7267] leading-relaxed max-w-sm">
+            <p className="text-sm sm:text-base text-[#3D3A34] leading-relaxed max-w-sm">
               คัดสรรจากวัตถุดิบท้องถิ่นลุ่มน้ำคลองร้อยสาย พัฒนาร่วมกับศูนย์ปฏิบัติการนวัตกรรมอาหาร มหาวิทยาลัยราชภัฏสุราษฎร์ธานี
             </p>
 
@@ -295,11 +295,11 @@ function Products() {
                       </span>
                       <Link
                         to={`/products/${product.id}`}
-                        className="block text-sm font-semibold text-[#2E3A30] hover:text-[#3A5F44] transition-colors mt-1 leading-snug line-clamp-1"
+                        className="block text-base font-bold text-[#1F2E24] hover:text-[#3A5F44] transition-colors mt-1 leading-snug line-clamp-1"
                       >
                         {product.name}
                       </Link>
-                      <div className="mt-1.5 text-sm font-bold text-[#3A5F44]">
+                      <div className="mt-1.5 text-base font-bold text-[#3A5F44]">
                         ฿{product.price}
                       </div>
                     </div>
@@ -363,7 +363,7 @@ function Products() {
               <br />
               จากภูมิปัญญาท้องถิ่น
             </h2>
-            <p className="text-xs sm:text-sm text-[#7A7267] leading-relaxed max-w-md mx-auto lg:mx-0">
+            <p className="text-sm sm:text-base text-[#3D3A34] leading-relaxed max-w-md mx-auto lg:mx-0">
               ทุกผลิตภัณฑ์พัฒนาต่อยอดจากทรัพยากรธรรมชาติในลุ่มน้ำคลองร้อยสาย เพื่อสร้างรายได้กลับคืนสู่ชุมชนอย่างยั่งยืน
             </p>
           </div>

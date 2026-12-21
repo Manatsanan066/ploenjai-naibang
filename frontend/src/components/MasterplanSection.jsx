@@ -70,7 +70,7 @@ function MasterplanSection() {
           {/* Left Side: Description + Filter Pills + CTA */}
           <div className="lg:col-span-5 space-y-6 text-center lg:text-left">
             <div className="space-y-5">
-              <p className="text-base sm:text-[17px] text-[#8B7C6A] leading-[1.85]">
+              <p className="text-base sm:text-lg text-[#33302A] leading-[1.85]">
                 สัมผัสเสน่ห์วิถีชีวิตริมสายน้ำและภูมิปัญญาท้องถิ่นแห่ง “ดินแดนคลองร้อยสาย” ผ่านแผนที่ท่องเที่ยวเชิงพื้นที่ที่รวบรวม 36 จุดเช็กอินห้ามพลาด ครอบคลุม 6 ตำบลสำคัญของโซนในบาง ได้แก่ บางใบไม้ บางไทร บางโพธิ์ บางชนะ คลองน้อย และคลองฉนาก ตั้งแต่แหล่งเรียนรู้การแปรรูปจากและมะพร้าว อู่ต่อเรือโบราณ ตลาดน้ำชุมชน ไปจนถึงศาสนสถานเก่าแก่ริมคลอง
               </p>
 

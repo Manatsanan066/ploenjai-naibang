@@ -191,12 +191,12 @@ function Home() {
               <br />
               <span className="font-semibold text-[#6E8E77]">Connect with the Locals</span>
             </h1>
-            <p className="mt-6 text-sm sm:text-base text-[#8B7C6A] font-normal leading-relaxed max-w-lg">
+            <p className="mt-6 text-base sm:text-lg text-[#33302A] font-normal leading-relaxed max-w-lg">
               สัมผัสเสน่ห์วิถีชีวิตและภูมิปัญญาชาวคลองร้อยสาย จังหวัดสุราษฎร์ธานี แวะชิมของอร่อย เรียนรู้งานฝีมือ และเลือกซื้อของฝากจากชุมชนท้องถิ่นได้ครบในที่เดียว
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
-                className="inline-flex items-center justify-center px-7 py-3 rounded-full text-xs font-semibold bg-[#3A5F44] hover:bg-[#D9A58B] text-white shadow-md hover:shadow-lg transition-all group"
+                className="inline-flex items-center justify-center px-7 py-3.5 rounded-full text-sm font-semibold bg-[#3A5F44] hover:bg-[#D9A58B] text-white shadow-md hover:shadow-lg transition-all group"
                 href="#destinations"
               >
                 <span>Explore Destinations</span>
@@ -204,7 +204,7 @@ function Home() {
               </a>
               <Link
                 to="/about"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-full text-xs font-semibold bg-white hover:bg-[#FAF7F2] text-[#3A5F44] border border-[#DCE3DA] hover:border-[#D9A58B] shadow-sm transition-all"
+                className="inline-flex items-center justify-center px-6 py-3.5 rounded-full text-sm font-semibold bg-white hover:bg-[#FAF7F2] text-[#1F3B2C] border border-[#DCE3DA] hover:border-[#D9A58B] shadow-sm transition-all"
               >
                 <span>รู้จักโครงการ</span>
               </Link>
@@ -248,7 +248,7 @@ function Home() {
                 6 Tambons along Khlong Roi Sai
               </div>
 
-              <p className="text-xs sm:text-sm text-[#8B7C6A] mt-4 font-normal leading-relaxed max-w-xl mx-auto">
+              <p className="text-sm sm:text-base text-[#3D3A34] mt-4 font-normal leading-relaxed max-w-xl mx-auto">
                 เลือกเส้นทางท่องเที่ยวเชิงเกษตร ธรรมชาติ และวิถีชุมชนริมสายน้ำตาปี จังหวัดสุราษฎร์ธานี
               </p>
             </div>
@@ -437,18 +437,18 @@ function Home() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5 space-y-5 text-center lg:text-left">
-            <p className="text-sm sm:text-base text-[#8B7C6A] leading-[1.85] max-w-md mx-auto lg:mx-0">
+            <p className="text-base sm:text-lg text-[#33302A] leading-[1.85] max-w-md mx-auto lg:mx-0">
               รวม 10 ผลิตภัณฑ์ต้นแบบที่พัฒนาจากทรัพยากรท้องถิ่นและภูมิปัญญาชาวคลองร้อยสาย ร่วมกับศูนย์ปฏิบัติการนวัตกรรมอาหาร มหาวิทยาลัยราชภัฏสุราษฎร์ธานี
             </p>
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
               <Link
                 to="/products"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold shadow-md transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-sm font-semibold shadow-md transition-colors"
               >
                 <span>เลือกชมสินค้า</span>
-                <i className="fa-solid fa-arrow-right text-[11px]" />
+                <i className="fa-solid fa-arrow-right text-xs" />
               </Link>
-              <span className="inline-flex items-center gap-1.5 text-[11px] text-[#3A5F44] font-medium bg-[#FAF7F2] px-3.5 py-2 rounded-full border border-[#DCE3DA]">
+              <span className="inline-flex items-center gap-1.5 text-xs text-[#1F3B2C] font-medium bg-[#FAF7F2] px-4 py-2 rounded-full border border-[#DCE3DA]">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 <span>อัปเดตสต็อกสินค้าเรียลไทม์</span>
               </span>
@@ -517,7 +517,7 @@ function Home() {
               For Meaningful Memories
             </div>
 
-            <p className="text-xs sm:text-sm text-[#8B7C6A] mt-4 font-normal leading-relaxed max-w-xl mx-auto">
+            <p className="text-sm sm:text-base text-[#3D3A34] mt-4 font-normal leading-relaxed max-w-xl mx-auto">
               Incredible experiences with a positive impact on nature and local communities.
             </p>
           </div>

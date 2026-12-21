@@ -951,7 +951,7 @@ function TambonDetail() {
               {tambon.name}
             </h1>
 
-            <p className="text-sm sm:text-base text-[#8B7C6A] leading-relaxed max-w-lg">
+            <p className="text-base sm:text-lg text-[#33302A] leading-relaxed max-w-lg">
               {tambon.tagline}
             </p>
 
@@ -1134,7 +1134,7 @@ function TambonDetail() {
             {/* Right Text + Contact/YouTube + Wide Photo */}
             <div className="lg:col-span-6 flex flex-col justify-between gap-6">
               <div className="space-y-4">
-                <p className="text-sm text-[#6B7268] leading-relaxed whitespace-pre-line">
+                <p className="text-base text-[#33302A] leading-relaxed whitespace-pre-line">
                   {tambon.missionDesc}
                 </p>
                 {tambon.contact && (
@@ -1220,7 +1220,7 @@ function TambonDetail() {
               {/* Right Text + CTA + Landscape Photo */}
               <div className="lg:col-span-6 flex flex-col justify-between gap-6">
                 <div className="space-y-4">
-                  <p className="text-sm text-[#6B7268] leading-relaxed whitespace-pre-line">
+                  <p className="text-base text-[#33302A] leading-relaxed whitespace-pre-line">
                     {featuredSection.desc}
                   </p>
                   {featuredSection.contact && (
@@ -1298,7 +1298,7 @@ function TambonDetail() {
 
                   <div className="lg:col-span-6 flex flex-col justify-between gap-6">
                     <div className="space-y-4">
-                      <p className="text-sm text-[#6B7268] leading-relaxed whitespace-pre-line">
+                      <p className="text-base text-[#33302A] leading-relaxed whitespace-pre-line">
                         {sec.desc}
                       </p>
                       {sec.contact && (

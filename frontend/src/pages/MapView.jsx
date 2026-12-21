@@ -289,7 +289,7 @@ function MapView() {
           <span className="block mt-1">ชุมชนในบาง สุราษฎร์ธานี</span>
         </h1>
 
-        <p className="mt-4 text-xs sm:text-sm text-slate-500 max-w-lg mx-auto leading-relaxed">
+        <p className="mt-4 text-sm sm:text-base text-[#3D3A34] max-w-lg mx-auto leading-relaxed">
           สัมผัสเส้นทางท่องเที่ยวเชิงนิเวศและวัฒนธรรมริมแม่น้ำตาปี ครบทั้ง 6 ตำบลบนแผนที่จริง
         </p>
 
@@ -618,7 +618,7 @@ function MapView() {
               <br />
               วิถีคลองร้อยสาย 6 ตำบล
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-sm">
+            <p className="text-sm sm:text-base text-[#3D3A34] leading-relaxed max-w-sm">
               รวบรวมพิกัดจริงของแหล่งเรียนรู้ ปราชญ์ชาวบ้าน ตลาดน้ำ และวัดเก่าแก่ริมแม่น้ำตาปีไว้ในแผนที่เดียว
             </p>
             <Link

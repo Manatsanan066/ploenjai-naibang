@@ -85,7 +85,7 @@ function OnlineChannelsSection() {
           <div className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase mt-2">
             เพลินใจ ในบาง
           </div>
-          <p className="text-xs sm:text-sm text-[#8B7C6A] mt-3 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#3D3A34] mt-3 leading-relaxed">
             สแกน QR Code หรือคลิกที่การ์ดเพื่อไปยังช่องทางออนไลน์และร้านค้าของชุมชนในบางโดยตรง
           </p>
         </div>
