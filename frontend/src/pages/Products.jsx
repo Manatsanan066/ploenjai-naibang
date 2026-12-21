@@ -116,7 +116,7 @@ function Products() {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
               <a
                 href="#product-catalog"
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#1F3B2C] hover:bg-[#D9A58B] text-white text-sm font-semibold shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#3A5F44] hover:bg-[#6E8E77] text-white text-sm font-semibold shadow-sm transition-colors"
               >
                 <span>เลือกชมสินค้า</span>
                 <i className="fa-solid fa-arrow-right text-xs" />
@@ -180,7 +180,7 @@ function Products() {
 
       {/* ── 2. DARK FOREST-GREEN SEARCH & FILTER BAR (matching wireframe dark bar) ── */}
       <section className="max-w-5xl mx-auto px-6 pb-8">
-        <div className="bg-[#1F3B2C] rounded-2xl p-3 sm:p-4 shadow-lg flex flex-wrap md:flex-nowrap items-center gap-3">
+        <div className="bg-[#3A5F44] rounded-2xl p-3 sm:p-4 shadow-md flex flex-wrap md:flex-nowrap items-center gap-3">
           <div className="flex-1 min-w-[200px] relative">
             <i className="fa-solid fa-magnifying-glass text-xs text-white/60 absolute left-4 top-1/2 -translate-y-1/2" />
             <input
@@ -243,7 +243,7 @@ function Products() {
             </div>
             <a
               href="#product-catalog"
-              className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#1F3B2C] hover:bg-[#3A5F44] text-white text-xs font-semibold transition-colors"
+              className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#3A5F44] hover:bg-[#6E8E77] text-white text-xs font-semibold transition-colors"
             >
               <span>ดูรายละเอียดสินค้า</span>
               <i className="fa-solid fa-arrow-right text-[10px]" />
@@ -391,7 +391,7 @@ function Products() {
                       <button
                         type="button"
                         onClick={() => handleAddToCart(product)}
-                        className="w-full py-2.5 rounded-xl bg-[#1F3B2C] hover:bg-[#D9A58B] text-white text-xs font-bold transition-colors cursor-pointer"
+                        className="w-full py-2.5 rounded-xl bg-[#3A5F44] hover:bg-[#6E8E77] text-white text-xs font-bold transition-colors cursor-pointer"
                       >
                         เพิ่มลงตะกร้า
                       </button>
@@ -406,7 +406,7 @@ function Products() {
 
       {/* ── 5. WHY CHOOSE US (Dark Forest-Green Container with 4 White Cards inside) ── */}
       <section className="max-w-7xl mx-auto px-6 py-10">
-        <div className="bg-[#1F3B2C] rounded-3xl p-7 sm:p-12 text-white">
+        <div className="bg-[#3A5F44] rounded-3xl p-7 sm:p-12 text-white">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <h2 className="text-2xl sm:text-4xl font-serif font-bold">
               จุดเด่นของฝากในบาง
@@ -472,7 +472,7 @@ function Products() {
               alt="กล้วยอบคลุกโกโก้นิบส์"
               className="w-full h-full object-cover"
             />
-            <span className="absolute bottom-4 left-4 right-4 py-2.5 px-4 rounded-xl bg-[#1F3B2C]/95 text-white text-center text-xs font-bold">
+            <span className="absolute bottom-4 left-4 right-4 py-2.5 px-4 rounded-xl bg-[#3A5F44]/95 text-white text-center text-xs font-bold">
               แปรรูปผลผลิตทางการเกษตรในชุมชน
             </span>
           </div>
@@ -494,7 +494,7 @@ function Products() {
               alt="กุ้งกรอบสามรส"
               className="w-full h-full object-cover"
             />
-            <span className="absolute bottom-4 left-4 right-4 py-2.5 px-4 rounded-xl bg-[#1F3B2C]/95 text-white text-center text-xs font-bold">
+            <span className="absolute bottom-4 left-4 right-4 py-2.5 px-4 rounded-xl bg-[#3A5F44]/95 text-white text-center text-xs font-bold">
               ยกระดับสู่ของฝากออนไลน์คุณภาพ
             </span>
           </div>
@@ -546,7 +546,7 @@ function Products() {
         </div>
 
         {/* Bottom Dark CTA Banner (matching "Claim Your Slot" block) */}
-        <div className="bg-[#1F3B2C] rounded-3xl p-7 sm:p-12 text-white grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="bg-[#3A5F44] rounded-3xl p-7 sm:p-12 text-white grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <h2 className="text-2xl sm:text-4xl font-serif font-bold leading-snug">
               สั่งซื้อของฝากในบาง
@@ -669,7 +669,7 @@ function Products() {
                 href="https://th.shp.ee/efyRf2rf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 rounded-full bg-[#1F3B2C] hover:bg-[#D9A58B] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-3 rounded-full bg-[#3A5F44] hover:bg-[#6E8E77] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
               >
                 <span>สั่งซื้อผ่าน Shopee เพลินใจ ในบาง</span>
                 <i className="fa-solid fa-arrow-up-right-from-square text-xs" />
