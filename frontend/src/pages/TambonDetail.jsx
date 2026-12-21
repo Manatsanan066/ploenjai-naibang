@@ -882,45 +882,45 @@ function TambonDetail() {
     return (
       <div
         key={keyPrefix}
-        className="w-[920px] sm:w-[1160px] shrink-0 h-[300px] sm:h-[380px] grid grid-cols-12 gap-3 pr-3"
+        className="w-[1080px] sm:w-[1440px] shrink-0 h-[360px] sm:h-[460px] lg:h-[520px] grid grid-cols-12 gap-3.5 pr-3.5"
       >
         {/* คอลัมน์ 1: บนสูง + ล่างเตี้ย */}
-        <div className="col-span-2 flex flex-col gap-3 h-full">
-          <div className="flex-[58] rounded-2xl overflow-hidden bg-[#EAECE8] border border-[#DCE3DA]">
-            <img src={p(0)} alt={tambon.name} className="w-full h-full object-cover" />
+        <div className="col-span-2 flex flex-col gap-3.5 h-full min-h-0">
+          <div className="flex-[58] min-h-0 rounded-2xl overflow-hidden bg-[#EAECE8]">
+            <img src={p(0)} alt={tambon.name} className="w-full h-full object-cover block" />
           </div>
-          <div className="flex-[42] rounded-2xl overflow-hidden bg-[#EAECE8] border border-[#DCE3DA]">
-            <img src={p(1)} alt={tambon.name} className="w-full h-full object-cover" />
+          <div className="flex-[42] min-h-0 rounded-2xl overflow-hidden bg-[#EAECE8]">
+            <img src={p(1)} alt={tambon.name} className="w-full h-full object-cover block" />
           </div>
         </div>
 
         {/* คอลัมน์ 2: ภาพแนวตั้งใหญ่เต็มความสูง */}
-        <div className="col-span-4 h-full rounded-2xl overflow-hidden bg-[#EAECE8] border border-[#DCE3DA]">
-          <img src={p(2)} alt={tambon.name} className="w-full h-full object-cover" />
+        <div className="col-span-4 h-full min-h-0 rounded-2xl overflow-hidden bg-[#EAECE8]">
+          <img src={p(2)} alt={tambon.name} className="w-full h-full object-cover block" />
         </div>
 
         {/* คอลัมน์ 3: บน 2 ภาพคู่ + ล่าง 1 ภาพแนวนอน */}
-        <div className="col-span-4 flex flex-col gap-3 h-full">
-          <div className="flex-1 grid grid-cols-2 gap-3 min-h-0">
-            <div className="rounded-2xl overflow-hidden bg-[#EAECE8] border border-[#DCE3DA]">
-              <img src={p(3)} alt={tambon.name} className="w-full h-full object-cover" />
+        <div className="col-span-4 flex flex-col gap-3.5 h-full min-h-0">
+          <div className="flex-1 grid grid-cols-2 gap-3.5 min-h-0">
+            <div className="min-h-0 rounded-2xl overflow-hidden bg-[#EAECE8]">
+              <img src={p(3)} alt={tambon.name} className="w-full h-full object-cover block" />
             </div>
-            <div className="rounded-2xl overflow-hidden bg-[#EAECE8] border border-[#DCE3DA]">
-              <img src={p(4)} alt={tambon.name} className="w-full h-full object-cover" />
+            <div className="min-h-0 rounded-2xl overflow-hidden bg-[#EAECE8]">
+              <img src={p(4)} alt={tambon.name} className="w-full h-full object-cover block" />
             </div>
           </div>
-          <div className="flex-1 rounded-2xl overflow-hidden bg-[#EAECE8] border border-[#DCE3DA] min-h-0">
-            <img src={p(5)} alt={tambon.name} className="w-full h-full object-cover" />
+          <div className="flex-1 rounded-2xl overflow-hidden bg-[#EAECE8] min-h-0">
+            <img src={p(5)} alt={tambon.name} className="w-full h-full object-cover block" />
           </div>
         </div>
 
         {/* คอลัมน์ 4: บนเตี้ย + ล่างสูง */}
-        <div className="col-span-2 flex flex-col gap-3 h-full">
-          <div className="flex-[42] rounded-2xl overflow-hidden bg-[#EAECE8] border border-[#DCE3DA]">
-            <img src={p(6)} alt={tambon.name} className="w-full h-full object-cover" />
+        <div className="col-span-2 flex flex-col gap-3.5 h-full min-h-0">
+          <div className="flex-[42] min-h-0 rounded-2xl overflow-hidden bg-[#EAECE8]">
+            <img src={p(6)} alt={tambon.name} className="w-full h-full object-cover block" />
           </div>
-          <div className="flex-[58] rounded-2xl overflow-hidden bg-[#EAECE8] border border-[#DCE3DA]">
-            <img src={p(7)} alt={tambon.name} className="w-full h-full object-cover" />
+          <div className="flex-[58] min-h-0 rounded-2xl overflow-hidden bg-[#EAECE8]">
+            <img src={p(7)} alt={tambon.name} className="w-full h-full object-cover block" />
           </div>
         </div>
       </div>
@@ -1371,24 +1371,12 @@ function TambonDetail() {
               ภาพบรรยากาศ{tambon.name}
             </h2>
           </div>
-          <span className="text-xs text-[#8B7C6A]">
+          <span className="text-sm font-medium text-[#3D3A34]">
             ชี้เมาส์บนภาพเพื่อหยุดดู • รวม {uniqueGallery.length} ภาพ
           </span>
         </div>
 
         <div className="tambon-marquee-wrap relative w-full overflow-hidden">
-          {/* ขอบซ้าย-ขวาฟุ้งนุ่มๆ */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 z-10"
-            style={{ background: 'linear-gradient(to right, #FAF7F2, transparent)' }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 z-10"
-            style={{ background: 'linear-gradient(to left, #FAF7F2, transparent)' }}
-          />
-
           <div className="tambon-marquee-track">
             {renderBentoSet(0, 'set-a')}
             {renderBentoSet(8, 'set-b')}
