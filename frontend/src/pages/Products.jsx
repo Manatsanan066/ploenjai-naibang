@@ -178,24 +178,24 @@ function Products() {
         </div>
       </section>
 
-      {/* ── 2. DARK FOREST-GREEN SEARCH & FILTER BAR (matching wireframe dark bar) ── */}
+      {/* ── 2. SOFT LIGHT SEARCH & FILTER BAR ── */}
       <section className="max-w-5xl mx-auto px-6 pb-8">
-        <div className="bg-[#3A5F44] rounded-2xl p-3 sm:p-4 shadow-md flex flex-wrap md:flex-nowrap items-center gap-3">
+        <div className="bg-[#F2F5F0] border border-[#DCE3DA] rounded-2xl p-3 sm:p-4 shadow-2xs flex flex-wrap md:flex-nowrap items-center gap-3">
           <div className="flex-1 min-w-[200px] relative">
-            <i className="fa-solid fa-magnifying-glass text-xs text-white/60 absolute left-4 top-1/2 -translate-y-1/2" />
+            <i className="fa-solid fa-magnifying-glass text-xs text-[#6E8E77] absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="ค้นหาชื่อสินค้า หรือรายละเอียด..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-white/60 focus:outline-none focus:bg-white/15"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#DCE3DA] text-sm text-[#1F3B2C] placeholder:text-[#7A7267] focus:outline-none focus:border-[#3A5F44]"
             />
           </div>
 
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm font-medium text-white focus:outline-none cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-white border border-[#DCE3DA] text-sm font-medium text-[#1F3B2C] focus:outline-none focus:border-[#3A5F44] cursor-pointer"
           >
             {PRODUCT_CATEGORIES.map((c) => (
               <option key={c.id} value={c.id} className="text-[#1F3B2C] bg-white">
@@ -210,7 +210,7 @@ function Products() {
               setSelectedCategory('all');
               setSearchQuery('');
             }}
-            className="px-5 py-2.5 rounded-xl bg-white hover:bg-[#FAF7F2] text-[#1F3B2C] text-sm font-semibold transition-colors cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-[#3A5F44] hover:bg-[#6E8E77] text-white text-sm font-semibold transition-colors cursor-pointer"
           >
             ดูทั้งหมด
           </button>
@@ -404,14 +404,14 @@ function Products() {
         )}
       </section>
 
-      {/* ── 5. WHY CHOOSE US (Dark Forest-Green Container with 4 White Cards inside) ── */}
+      {/* ── 5. WHY CHOOSE US (Soft Light Container with 4 White Cards inside) ── */}
       <section className="max-w-7xl mx-auto px-6 py-10">
-        <div className="bg-[#3A5F44] rounded-3xl p-7 sm:p-12 text-white">
+        <div className="bg-[#F2F5F0] border border-[#DCE3DA] rounded-3xl p-7 sm:p-12 text-[#1F3B2C]">
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <h2 className="text-2xl sm:text-4xl font-serif font-bold">
+            <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#1F3B2C]">
               จุดเด่นของฝากในบาง
             </h2>
-            <p className="text-sm sm:text-base text-white/80 mt-2 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#3D3A34] mt-2 leading-relaxed">
               ยกระดับภูมิปัญญาท้องถิ่นลุ่มน้ำคลองร้อยสายสู่งานออกแบบและมาตรฐานอาหารปลอดภัย
             </p>
           </div>
@@ -545,21 +545,21 @@ function Products() {
           </div>
         </div>
 
-        {/* Bottom Dark CTA Banner (matching "Claim Your Slot" block) */}
-        <div className="bg-[#3A5F44] rounded-3xl p-7 sm:p-12 text-white grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        {/* Bottom Soft Light CTA Banner */}
+        <div className="bg-[#F2F5F0] border border-[#DCE3DA] rounded-3xl p-7 sm:p-12 text-[#1F3B2C] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <h2 className="text-2xl sm:text-4xl font-serif font-bold leading-snug">
+            <h2 className="text-2xl sm:text-4xl font-serif font-bold leading-snug text-[#1F3B2C]">
               สั่งซื้อของฝากในบาง
-              <span className="block text-[#D9A58B]">ส่งตรงจากชุมชนสุราษฎร์ธานี</span>
+              <span className="block text-[#6E8E77]">ส่งตรงจากชุมชนสุราษฎร์ธานี</span>
             </h2>
-            <p className="text-sm sm:text-base text-white/80 max-w-lg leading-relaxed">
+            <p className="text-sm sm:text-base text-[#3D3A34] max-w-lg leading-relaxed">
               ร่วมสนับสนุนผลิตภัณฑ์ต้นแบบจากภูมิปัญญาท้องถิ่น ผ่านร้านค้าออนไลน์ Shopee Official เพลินใจ ในบาง
             </p>
             <a
               href="https://th.shp.ee/efyRf2rf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white hover:bg-[#FAF7F2] text-[#1F3B2C] text-sm font-bold transition-colors"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#3A5F44] hover:bg-[#6E8E77] text-white text-sm font-bold transition-colors shadow-xs"
             >
               <span>เปิดร้าน Shopee ตอนนี้</span>
               <i className="fa-solid fa-arrow-up-right-from-square text-xs" />
@@ -567,7 +567,7 @@ function Products() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="aspect-[16/10] rounded-2xl overflow-hidden border-2 border-white/20 shadow-lg">
+            <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-[#DCE3DA] shadow-md">
               <img
                 src="/images/products/product-12.jpg"
                 alt="ของฝากในบาง Shopee Official"
