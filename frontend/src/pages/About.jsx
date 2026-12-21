@@ -145,7 +145,7 @@ function About() {
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-lg bg-[#3A5F44] hover:bg-[#D49B1A] text-white text-xs font-bold tracking-wider uppercase shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer"
+                className="w-full py-3.5 rounded-lg bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-bold tracking-wider uppercase shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer"
               >
                 ส่งข้อความ
               </button>
@@ -210,7 +210,7 @@ function About() {
           <div className="mt-7">
             <Link
               to="/#destinations"
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#3A5F44] hover:bg-[#D49B1A] text-white text-xs font-semibold shadow-md hover:shadow-lg transition-all duration-300"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold shadow-md hover:shadow-lg transition-all duration-300"
             >
               <span>ดูเส้นทางท่องเที่ยว</span>
               <i className="fa-solid fa-arrow-right text-[11px]" />

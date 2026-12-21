@@ -17,20 +17,20 @@ function Footer() {
         <div>
           <h4 className="text-white font-semibold text-sm mb-4">เมนูด่วน</h4>
           <ul className="space-y-2 text-xs">
-            <li><a href="#" className="hover:text-[#D49B1A] transition-colors">หน้าแรก</a></li>
-            <li><a href="#destinations" className="hover:text-[#D49B1A] transition-colors">สถานที่ท่องเที่ยว</a></li>
-            <li><a href="#tours" className="hover:text-[#D49B1A] transition-colors">แพ็กเกจทัวร์</a></li>
-            <li><a href="#impact" className="hover:text-[#D49B1A] transition-colors">ผลกระทบชุมชน</a></li>
+            <li><a href="#" className="hover:text-[#D9A58B] transition-colors">หน้าแรก</a></li>
+            <li><a href="#destinations" className="hover:text-[#D9A58B] transition-colors">สถานที่ท่องเที่ยว</a></li>
+            <li><a href="#tours" className="hover:text-[#D9A58B] transition-colors">แพ็กเกจทัวร์</a></li>
+            <li><a href="#impact" className="hover:text-[#D9A58B] transition-colors">ผลกระทบชุมชน</a></li>
           </ul>
         </div>
 
         <div>
           <h4 className="text-white font-semibold text-sm mb-4">สถานที่แนะนำ</h4>
           <ul className="space-y-2 text-xs">
-            <li><a href="#" className="hover:text-[#D49B1A] transition-colors">คลองร้อยสาย สุราษฎร์ธานี</a></li>
-            <li><a href="#" className="hover:text-[#D49B1A] transition-colors">ท่องเที่ยวเชิงอนุรักษ์ในบาง</a></li>
-            <li><a href="#" className="hover:text-[#D49B1A] transition-colors">วิถีชุมชนริมน้ำ</a></li>
-            <li><a href="#" className="hover:text-[#D49B1A] transition-colors">ชมหิ่งห้อยและป่าจาก</a></li>
+            <li><a href="#" className="hover:text-[#D9A58B] transition-colors">คลองร้อยสาย สุราษฎร์ธานี</a></li>
+            <li><a href="#" className="hover:text-[#D9A58B] transition-colors">ท่องเที่ยวเชิงอนุรักษ์ในบาง</a></li>
+            <li><a href="#" className="hover:text-[#D9A58B] transition-colors">วิถีชุมชนริมน้ำ</a></li>
+            <li><a href="#" className="hover:text-[#D9A58B] transition-colors">ชมหิ่งห้อยและป่าจาก</a></li>
           </ul>
         </div>
 
@@ -46,9 +46,9 @@ function Footer() {
               <span>tourism@sru.ac.th</span>
             </p>
             <div className="flex gap-3 pt-3 text-sm text-white">
-              <a href="#" className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#D49B1A] transition-colors"><i className="fa-brands fa-facebook-f"></i></a>
-              <a href="#" className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#D49B1A] transition-colors"><i className="fa-brands fa-instagram"></i></a>
-              <a href="#" className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#D49B1A] transition-colors"><i className="fa-brands fa-line"></i></a>
+              <a href="#" className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#D9A58B] transition-colors"><i className="fa-brands fa-facebook-f"></i></a>
+              <a href="#" className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#D9A58B] transition-colors"><i className="fa-brands fa-instagram"></i></a>
+              <a href="#" className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#D9A58B] transition-colors"><i className="fa-brands fa-line"></i></a>
             </div>
           </div>
         </div>

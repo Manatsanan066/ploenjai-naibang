@@ -190,7 +190,7 @@ function ProductDetail() {
               ) : (
                 <button
                   type="button"
-                  className="flex-1 min-w-[180px] py-3.5 px-6 rounded-full bg-[#3A5F44] hover:bg-[#D49B1A] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-md"
+                  className="flex-1 min-w-[180px] py-3.5 px-6 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-md"
                 >
                   <i className="fa-solid fa-cart-plus text-xs" />
                   <span>เพิ่มลงตะกร้า</span>
