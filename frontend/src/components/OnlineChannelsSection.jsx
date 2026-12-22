@@ -72,17 +72,17 @@ function OnlineChannelsSection() {
         {/* Heading */}
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="flex items-center justify-center gap-3 mb-3">
-            <span className="w-8 h-[1px] bg-[#6E8E77]" />
+            <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full" />
             <span className="text-[11px] font-bold tracking-[0.22em] text-[#6E8E77] uppercase">
               CONNECT WITH US
             </span>
-            <span className="w-8 h-[1px] bg-[#6E8E77]" />
+            <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full" />
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-bold text-[#3A5F44] leading-tight">
             ช่องทางออนไลน์
           </h2>
-          <div className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase mt-2">
+          <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-2">
             เพลินใจ ในบาง
           </div>
           <p className="text-sm sm:text-base text-[#3D3A34] mt-3 leading-relaxed">

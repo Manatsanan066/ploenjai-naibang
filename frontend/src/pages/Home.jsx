@@ -174,7 +174,7 @@ function Home() {
               <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#3A5F44] tracking-normal leading-tight">
                 สถานที่ท่องเที่ยวชุมชนในบาง
               </h2>
-              <div className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase mt-2">
+              <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-2">
                 6 Tambons along Khlong Roi Sai
               </div>
 
