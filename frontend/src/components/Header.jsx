@@ -26,8 +26,8 @@ function Header() {
           <Link
             className={
               isHome
-                ? "text-[#3A5F44] font-semibold border-b-2 border-[#3A5F44] pb-1"
-                : "text-[#3A5F44]/80 hover:text-[#6E8E77] transition-colors"
+                ? "text-[#3A5F44] hover:text-[#C88D1E] font-semibold border-b-2 border-[#C88D1E] pb-1 transition-colors"
+                : "text-[#3A5F44]/85 hover:text-[#C88D1E] transition-colors"
             }
             to="/"
           >
@@ -37,11 +37,11 @@ function Header() {
           {/* สถานที่ท่องเที่ยว Dropdown */}
           <div className="relative group">
             <a 
-              className="text-[#3A5F44]/80 group-hover:text-[#3A5F44] transition-colors flex items-center gap-1.5 py-2 cursor-pointer" 
+              className="text-[#3A5F44]/85 group-hover:text-[#C88D1E] transition-colors flex items-center gap-1.5 py-2 cursor-pointer" 
               href="#destinations"
             >
               <span>สถานที่ท่องเที่ยว</span>
-              <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-[#6E8E77]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-[#6E8E77] group-hover:text-[#C88D1E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </a>
@@ -82,9 +82,9 @@ function Header() {
             </div>
           </div>
 
-          <a className="text-[#3A5F44]/80 hover:text-[#6E8E77] transition-colors" href="#tours">แพ็กเกจทัวร์</a>
+          <a className="text-[#3A5F44]/85 hover:text-[#C88D1E] transition-colors" href="#tours">แพ็กเกจทัวร์</a>
           <a 
-            className="text-[#3A5F44]/80 hover:text-[#6E8E77] transition-colors flex items-center gap-1.5" 
+            className="text-[#3A5F44]/85 hover:text-[#C88D1E] transition-colors flex items-center gap-1.5" 
             href="https://youtu.be/AbXEjbiJ-n8?si=_a28uRdqYf8u76zG"
             target="_blank" 
             rel="noopener noreferrer"
@@ -95,8 +95,8 @@ function Header() {
           <Link
             className={
               isMap
-                ? "text-[#3A5F44] font-semibold border-b-2 border-[#3A5F44] pb-1"
-                : "text-[#3A5F44]/80 hover:text-[#6E8E77] transition-colors"
+                ? "text-[#3A5F44] hover:text-[#C88D1E] font-semibold border-b-2 border-[#C88D1E] pb-1 transition-colors"
+                : "text-[#3A5F44]/85 hover:text-[#C88D1E] transition-colors"
             }
             to="/map"
           >
@@ -105,8 +105,8 @@ function Header() {
           <Link
             className={
               isProducts
-                ? "text-[#3A5F44] font-semibold border-b-2 border-[#3A5F44] pb-1"
-                : "text-[#3A5F44]/80 hover:text-[#6E8E77] transition-colors"
+                ? "text-[#3A5F44] hover:text-[#C88D1E] font-semibold border-b-2 border-[#C88D1E] pb-1 transition-colors"
+                : "text-[#3A5F44]/85 hover:text-[#C88D1E] transition-colors"
             }
             to="/products"
           >
@@ -115,8 +115,8 @@ function Header() {
           <Link
             className={
               isAbout
-                ? "text-[#3A5F44] font-semibold border-b-2 border-[#3A5F44] pb-1"
-                : "text-[#3A5F44]/80 hover:text-[#6E8E77] transition-colors"
+                ? "text-[#3A5F44] hover:text-[#C88D1E] font-semibold border-b-2 border-[#C88D1E] pb-1 transition-colors"
+                : "text-[#3A5F44]/85 hover:text-[#C88D1E] transition-colors"
             }
             to="/about"
           >
@@ -132,7 +132,7 @@ function Header() {
           <button aria-label="Menu" className="p-2 text-[#3A5F44]/70 hover:text-[#6E8E77] md:hidden transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/></svg>
           </button>
-          <Link className="hidden sm:inline-flex items-center gap-2 bg-[#3A5F44] hover:bg-[#D9A58B] text-white px-5 py-2.5 rounded-full font-semibold text-xs shadow-md transition duration-200 transform hover:-translate-y-0.5" to="/admin">
+          <Link className="hidden sm:inline-flex items-center gap-2 bg-[#3A5F44] hover:bg-[#C88D1E] text-white px-5 py-2.5 rounded-full font-semibold text-xs shadow-md transition duration-200 transform hover:-translate-y-0.5" to="/admin">
             <i className="fa-solid fa-user-shield text-[11px]" />
             <span>สำหรับเจ้าหน้าที่</span>
             <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>

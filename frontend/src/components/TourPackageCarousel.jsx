@@ -57,17 +57,17 @@ function TourPackageCarousel() {
       {/* Centered Header matching FEATURED PACKAGES */}
       <div className="text-center max-w-2xl mx-auto mb-12 relative z-10">
         <div className="flex items-center justify-center gap-3 mb-4">
-          <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full"></span>
+          <span className="w-8 h-[2px] bg-[#C88D1E] rounded-full"></span>
           <span className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase">
             FEATURED DOCUMENTARY & STORIES
           </span>
-          <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full"></span>
+          <span className="w-8 h-[2px] bg-[#C88D1E] rounded-full"></span>
         </div>
 
         <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#3A5F44] tracking-normal leading-tight">
           สารคดีและเรื่องราวชุมชน
         </h2>
-        <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-3.5">
+        <div className="text-[11px] font-bold tracking-[0.25em] text-[#C88D1E] uppercase mt-3.5">
           Stories from Khlong Roi Sai
         </div>
       </div>
