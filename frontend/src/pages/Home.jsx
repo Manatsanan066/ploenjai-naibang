@@ -110,23 +110,23 @@ function Home() {
           <div className="lg:col-span-6">
             <div className="inline-flex flex-wrap items-center gap-2 mb-4 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-xs border border-[#DCE3DA] text-[11px] font-bold tracking-[0.2em] text-[#3A5F44] uppercase shadow-2xs">
               <span>Discover</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D9A58B]"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C88D1E]"></span>
               <span>Taste</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D9A58B]"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C88D1E]"></span>
               <span>Take Home</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-[56px] leading-[1.15] font-sans font-bold tracking-tight text-[#1F3B2C]">
-              Slow Down in the <span className="text-[#3A5F44]">Canals,</span>
+              Slow Down in the Canals,
               <br />
-              <span className="text-[#3A5F44]">Connect with the Locals</span>
+              <span className="text-[#C88D1E]">Connect with the Locals</span>
             </h1>
             <p className="mt-6 text-base sm:text-lg text-[#33302A] font-normal leading-relaxed max-w-lg">
               สัมผัสเสน่ห์วิถีชีวิตและภูมิปัญญาชาวคลองร้อยสาย จังหวัดสุราษฎร์ธานี แวะชิมของอร่อย เรียนรู้งานฝีมือ และเลือกซื้อของฝากจากชุมชนท้องถิ่นได้ครบในที่เดียว
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
-                className="inline-flex items-center justify-center px-7 py-3.5 rounded-full text-sm font-semibold bg-[#3A5F44] hover:bg-[#D9A58B] text-white shadow-md hover:shadow-lg transition-all group"
+                className="inline-flex items-center justify-center px-7 py-3.5 rounded-full text-sm font-semibold bg-[#3A5F44] hover:bg-[#C88D1E] text-white shadow-md hover:shadow-lg transition-all group"
                 href="#destinations"
               >
                 <span>Explore Destinations</span>
