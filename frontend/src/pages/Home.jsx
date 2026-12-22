@@ -177,10 +177,6 @@ function Home() {
               <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-2">
                 6 Tambons along Khlong Roi Sai
               </div>
-
-              <p className="text-sm sm:text-base text-[#3D3A34] mt-4 font-normal leading-relaxed max-w-xl mx-auto">
-                เลือกเส้นทางท่องเที่ยวเชิงเกษตร ธรรมชาติ และวิถีชุมชนริมสายน้ำตาปี จังหวัดสุราษฎร์ธานี
-              </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 group/cards">
@@ -357,7 +353,7 @@ function Home() {
             </span>
             <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full" />
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-bold text-[#3A5F44] leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#3A5F44] tracking-normal leading-tight">
             ผลิตภัณฑ์ชุมชน
           </h2>
           <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-2">

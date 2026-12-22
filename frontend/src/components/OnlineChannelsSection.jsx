@@ -73,21 +73,18 @@ function OnlineChannelsSection() {
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="flex items-center justify-center gap-3 mb-3">
             <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full" />
-            <span className="text-[11px] font-bold tracking-[0.22em] text-[#6E8E77] uppercase">
+            <span className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase">
               CONNECT WITH US
             </span>
             <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full" />
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-bold text-[#3A5F44] leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#3A5F44] tracking-normal leading-tight">
             ช่องทางออนไลน์
           </h2>
           <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-2">
             เพลินใจ ในบาง
           </div>
-          <p className="text-sm sm:text-base text-[#3D3A34] mt-3 leading-relaxed">
-            สแกน QR Code หรือคลิกที่การ์ดเพื่อไปยังช่องทางออนไลน์และร้านค้าของชุมชนในบางโดยตรง
-          </p>
         </div>
 
         {/* 4 QR Cards linking directly to real channels */}

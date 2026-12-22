@@ -70,10 +70,6 @@ function TourPackageCarousel() {
         <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-2">
           Stories from Khlong Roi Sai
         </div>
-
-        <p className="text-sm sm:text-base text-[#3D3A34] mt-4 font-normal leading-relaxed max-w-xl mx-auto">
-          ถ่ายทอดวิถีชีวิตริมน้ำ ภูมิปัญญาท้องถิ่น และเรื่องเล่าจากชุมชนในบางทั้ง 6 ตำบล
-        </p>
       </div>
 
       {/* Wireframe 2-Column Layout: Left Large Video Story (7 cols) | Right 3 Stacked Mini Stories (5 cols) */}
