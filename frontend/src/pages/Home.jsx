@@ -116,10 +116,10 @@ function Home() {
               <span>Take Home</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] leading-[1.14] font-semibold text-[#3A5F44] font-serif-title">
-              Slow Down in the <span className="font-bold">Canals,</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-[56px] leading-[1.15] font-sans font-bold tracking-tight text-[#1F3B2C]">
+              Slow Down in the <span className="text-[#3A5F44]">Canals,</span>
               <br />
-              <span className="font-semibold text-[#6E8E77]">Connect with the Locals</span>
+              <span className="text-[#3A5F44]">Connect with the Locals</span>
             </h1>
             <p className="mt-6 text-base sm:text-lg text-[#33302A] font-normal leading-relaxed max-w-lg">
               สัมผัสเสน่ห์วิถีชีวิตและภูมิปัญญาชาวคลองร้อยสาย จังหวัดสุราษฎร์ธานี แวะชิมของอร่อย เรียนรู้งานฝีมือ และเลือกซื้อของฝากจากชุมชนท้องถิ่นได้ครบในที่เดียว
