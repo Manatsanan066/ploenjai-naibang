@@ -1,11 +1,8 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { SPOT_GALLERIES } from '../data/spotGalleries.js';
 import { LoopPhoto, useGalleryTicker } from '../components/LoopPhotoSlot.jsx';
 import bg from '../assets/bg2.jpg';
-import nipaPalm from '../assets/nipa-palm.png';
-import boatImg from '../assets/boat.png';
-import canalBg from '../assets/canal-bg.jpg';
 import TourPackageCarousel from '../components/TourPackageCarousel.jsx';
 import MasterplanSection from '../components/MasterplanSection.jsx';
 import TravelerHighlightsSection from '../components/TravelerHighlightsSection.jsx';
@@ -46,73 +43,6 @@ function Fireflies() {
         />
       ))}
     </div>
-  );
-}
-
-// ── แถบตัวเลขสีเขียวเข้ม ──
-const STATS = [
-  { n: 6, u: 'ตำบล', l: 'ริมคลองร้อยสาย' },
-  { n: 36, u: 'จุดเช็กอิน', l: 'แหล่งเรียนรู้ชุมชน' },
-  { n: 36, u: 'ตอน', l: 'สารคดีวิถีชีวิต' },
-  { n: 10, u: 'ผลิตภัณฑ์', l: 'ต้นแบบ "ของฝากในบาง"' },
-];
-
-function CountUp({ to, duration = 1400 }) {
-  const ref = useRef(null);
-  const [val, setVal] = useState(0);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !('IntersectionObserver' in window)) {
-      setVal(to);
-      return undefined;
-    }
-    let raf = 0;
-    let started = false;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || started) return;
-        started = true;
-        io.disconnect();
-        const t0 = performance.now();
-        const tick = (t) => {
-          const k = Math.min(1, (t - t0) / duration);
-          setVal(Math.round(to * (1 - Math.pow(1 - k, 3))));
-          if (k < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      },
-      { threshold: 0.4 }
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [to, duration]);
-
-  return <span ref={ref}>{val}</span>;
-}
-
-function StatsBand() {
-  return (
-    <section className="relative w-full overflow-hidden" data-purpose="impact-stats" id="impact">
-      <img src={canalBg} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover" />
-      <div aria-hidden="true" className="absolute inset-0 bg-[#2D4732]/90" />
-      <div className="relative z-10 max-w-6xl mx-auto px-6 py-14 sm:py-16 grid grid-cols-2 lg:grid-cols-4 gap-y-10">
-        {STATS.map((st, i) => (
-          <div key={st.u} className={`text-center px-4 ${i > 0 ? 'lg:border-l lg:border-white/15' : ''}`}>
-            <div className="font-sans font-bold text-white text-5xl sm:text-6xl leading-none">
-              <CountUp to={st.n} />
-              <span className="ml-1.5 text-lg sm:text-xl font-semibold text-[#D9A58B]">{st.u}</span>
-            </div>
-            <p className="mt-3 text-xs sm:text-sm text-[#A9C7B6]">{st.l}</p>
-          </div>
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -231,7 +161,7 @@ function Home() {
       </section>
 
       {/* ── การ์ด 5 ตำบล + แผนที่ 36 จุดเช็กอิน ── */}
-      <div className="relative bg-gradient-to-b from-white via-[#F6F9F4] to-white">
+      <div className="relative bg-white">
         <div id="destinations" className="relative z-20 pt-8 pb-16 px-6" data-purpose="destinations-cards-wrapper">
           <div className="relative z-10 max-w-[1400px] mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-10 relative z-10">
@@ -476,53 +406,6 @@ function Home() {
 
       {/* ── ONLINE CHANNELS QR CODE Section ── */}
       <OnlineChannelsSection />
-
-      {/* ── แถบตัวเลขสีเขียวเข้ม ── */}
-      <StatsBand />
-
-      {/* ── FEATURED PACKAGES Section — ล่างสุด ── */}
-      <div
-        className="relative w-full"
-        data-purpose="featured-wrapper"
-        style={{ backgroundImage: `url(${canalBg})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
-      >
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-0" style={{ background: 'rgba(255,255,255,0.25)' }} />
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-36 pointer-events-none z-0" style={{ background: 'linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,0.85) 35%, rgba(255,255,255,0.3) 70%, transparent 100%)' }} />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-40 pointer-events-none z-0" style={{ background: 'linear-gradient(to top, rgba(255,255,255,1) 0%, rgba(255,255,255,0.88) 35%, rgba(255,255,255,0.35) 70%, transparent 100%)' }} />
-
-        <div className="absolute -top-4 -left-6 sm:-top-8 sm:-left-8 md:-left-10 w-44 sm:w-56 md:w-72 lg:w-[340px] pointer-events-none select-none z-20 opacity-90">
-          <img src={nipaPalm} alt="Nipa Palm Left" className="w-full h-auto object-contain pointer-events-none -scale-x-100" />
-        </div>
-
-        <div className="absolute -top-4 -right-6 sm:-top-8 sm:-right-8 md:-right-10 w-44 sm:w-56 md:w-72 lg:w-[340px] pointer-events-none select-none z-20 opacity-90">
-          <img src={nipaPalm} alt="Nipa Palm Right" className="w-full h-auto object-contain pointer-events-none" />
-        </div>
-
-        <div className="hidden md:block absolute bottom-4 right-[14%] lg:right-[17%] w-48 lg:w-64 pointer-events-none select-none z-20 opacity-95">
-          <img src={boatImg} alt="เรือวิถีคลองร้อยสาย" className="w-full h-auto object-contain pointer-events-none" />
-        </div>
-
-        <section className="py-20 px-6 max-w-7xl mx-auto relative" data-purpose="featured-destinations" id="featured">
-          <div className="text-center max-w-2xl mx-auto mb-14 relative z-10">
-            <div className="flex items-center justify-center gap-3 mb-3">
-              <span className="w-8 h-[1px] bg-[#6E8E77]"></span>
-              <span className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase">FEATURED PACKAGES</span>
-              <span className="w-8 h-[1px] bg-[#6E8E77]"></span>
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#3A5F44] tracking-normal leading-tight">
-              Sustainable Tours
-            </h2>
-            <div className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase mt-2">
-              For Meaningful Memories
-            </div>
-
-            <p className="text-sm sm:text-base text-[#3D3A34] mt-4 font-normal leading-relaxed max-w-xl mx-auto">
-              Incredible experiences with a positive impact on nature and local communities.
-            </p>
-          </div>
-        </section>
-      </div>
     </div>
   );
 }

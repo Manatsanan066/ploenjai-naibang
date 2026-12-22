@@ -30,10 +30,10 @@ function MasterplanSection() {
       {/* Top feathered white mist */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-24 pointer-events-none z-0"
+        className="absolute inset-x-0 top-0 h-32 sm:h-36 pointer-events-none z-0"
         style={{
           background:
-            'linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,0.65) 50%, transparent 100%)',
+            'linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,0.75) 45%, transparent 100%)',
         }}
       />
       {/* Bottom feathered white mist */}
