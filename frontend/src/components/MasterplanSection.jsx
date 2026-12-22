@@ -49,7 +49,7 @@ function MasterplanSection() {
       <div className="relative z-10 max-w-[1400px] mx-auto">
         {/* Centered Header matching FEATURED PACKAGES */}
         <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16 relative z-10">
-          <div className="flex items-center justify-center gap-3 mb-3">
+          <div className="flex items-center justify-center gap-3 mb-4">
             <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full"></span>
             <span className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase">
               INTERACTIVE COMMUNITY MAP
@@ -60,7 +60,7 @@ function MasterplanSection() {
           <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#3A5F44] tracking-normal leading-tight">
             แผนที่ชุมชนในบาง
           </h2>
-          <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-2">
+          <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-3.5">
             36 Check-in Spots
           </div>
         </div>

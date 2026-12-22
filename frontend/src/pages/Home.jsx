@@ -165,7 +165,7 @@ function Home() {
         <div id="destinations" className="relative z-20 pt-8 pb-16 px-6" data-purpose="destinations-cards-wrapper">
           <div className="relative z-10 max-w-[1400px] mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-10 relative z-10">
-              <div className="flex items-center justify-center gap-3 mb-3">
+              <div className="flex items-center justify-center gap-3 mb-4">
                 <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full"></span>
                 <span className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase">TOP DESTINATIONS • NAI BANG</span>
                 <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full"></span>
@@ -174,7 +174,7 @@ function Home() {
               <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#3A5F44] tracking-normal leading-tight">
                 สถานที่ท่องเที่ยวชุมชนในบาง
               </h2>
-              <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-2">
+              <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-3.5">
                 6 Tambons along Khlong Roi Sai
               </div>
             </div>
@@ -346,7 +346,7 @@ function Home() {
       <section className="max-w-7xl mx-auto px-6 py-12 sm:py-16" data-purpose="home-products-showcase">
         {/* Centered Header matching other sections */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <div className="flex items-center justify-center gap-3 mb-3">
+          <div className="flex items-center justify-center gap-3 mb-4">
             <span className="w-8 h-[2px] bg-[#D9A58B] rounded-full" />
             <span className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase">
               PLOENJAI IN NAI BANG • 10 PROTOTYPES
@@ -356,7 +356,7 @@ function Home() {
           <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#3A5F44] tracking-normal leading-tight">
             ผลิตภัณฑ์ชุมชน
           </h2>
-          <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-2">
+          <div className="text-[11px] font-bold tracking-[0.25em] text-[#D9A58B] uppercase mt-3.5">
             ของฝากในบาง
           </div>
         </div>
