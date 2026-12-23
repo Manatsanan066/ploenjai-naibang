@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import bg from '../assets/bg2.jpg';
 
 const CONTACT_INFO = [
   {
@@ -50,14 +51,32 @@ function About() {
 
   return (
     <div className="bg-white font-sans antialiased selection:bg-[#3A5F44] selection:text-white">
-      {/* ── Top Soft Banner ── */}
-      <section className="relative bg-gradient-to-b from-[#E2E4D9]/80 via-[#E2E4D9]/35 to-white py-20 sm:py-24 px-6 text-center">
-        <div className="max-w-2xl mx-auto">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#3A5F44] tracking-normal">
+      {/* ── Top Soft Banner (matching Home Hero atmospheric style) ── */}
+      <section className="relative w-full bg-gradient-to-br from-[#EDF2EB] via-[#F7F6F0] to-[#FAF7F2] overflow-hidden py-14 sm:py-20 px-6 text-center">
+        <img
+          src={bg}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-[0.14] grayscale pointer-events-none select-none"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-white/55 via-transparent to-white pointer-events-none" />
+
+        <div className="relative z-10 max-w-2xl mx-auto">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <span className="w-8 h-[2px] bg-[#C88D1E] rounded-full" />
+            <span className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase">
+              PLOENJAI IN NAI BANG • ABOUT US
+            </span>
+            <span className="w-8 h-[2px] bg-[#C88D1E] rounded-full" />
+          </div>
+          <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#3A5F44] tracking-normal leading-tight">
             เกี่ยวกับเรา
           </h1>
-          <p className="mt-4 text-xs sm:text-sm text-[#8B7C6A] leading-relaxed max-w-lg mx-auto">
-            เพลินใจ ในบาง — โครงการพัฒนาการท่องเที่ยวเชิงนิเวศและวัฒนธรรมชุมชนลุ่มน้ำคลองร้อยสาย
+          <div className="text-[11px] font-bold tracking-[0.25em] text-[#C88D1E] uppercase mt-3.5">
+            เพลินใจ ในบาง • คลองร้อยสาย
+          </div>
+          <p className="mt-5 text-sm sm:text-base text-[#33302A] leading-relaxed max-w-xl mx-auto">
+            โครงการพัฒนาการท่องเที่ยวเชิงนิเวศและวัฒนธรรมชุมชนลุ่มน้ำคลองร้อยสาย
             เพื่อส่งต่อคุณค่าภูมิปัญญาและวิถีชีวิตชาวในบางอย่างยั่งยืน
           </p>
         </div>
@@ -65,32 +84,35 @@ function About() {
 
       {/* ── 4 Contact Info Cards ── */}
       <section className="py-10 px-6 max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
           {CONTACT_INFO.map((item) => (
-            <div key={item.title} className="flex flex-col items-center">
-              <div className="w-12 h-12 rounded-full bg-[#E2E4D9] border border-[#A9C7B6]/60 text-[#3A5F44] flex items-center justify-center text-base shadow-sm mb-4">
+            <div key={item.title} className="bg-white rounded-2xl p-6 border border-[#DCE3DA] shadow-2xs flex flex-col items-center">
+              <div className="w-12 h-12 rounded-full bg-[#FAF7F2] border border-[#DCE3DA] text-[#C88D1E] flex items-center justify-center text-base shadow-2xs mb-4">
                 <i className={item.icon} />
               </div>
               <h3 className="text-sm font-bold text-[#3A5F44] mb-1.5">{item.title}</h3>
-              <p className="text-xs text-[#8B7C6A] leading-relaxed">{item.line1}</p>
-              <p className="text-xs text-[#8B7C6A] leading-relaxed">{item.line2}</p>
+              <p className="text-xs text-[#33302A] leading-relaxed">{item.line1}</p>
+              <p className="text-xs text-[#33302A] leading-relaxed">{item.line2}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* ── Split Contact Form + Image ── */}
-      <section className="py-16 sm:py-20 px-6 max-w-6xl mx-auto">
+      <section className="py-14 sm:py-16 px-6 max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-16">
           {/* Left: Form */}
           <div className="lg:col-span-6">
-            <span className="text-[11px] font-bold tracking-[0.22em] text-[#6E8E77] uppercase">
-              CONTACT
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#3A5F44] mt-2 leading-tight">
+            <div className="inline-flex items-center gap-2.5 mb-2">
+              <span className="w-6 h-[2px] bg-[#C88D1E] rounded-full" />
+              <span className="text-[11px] font-bold tracking-[0.22em] text-[#6E8E77] uppercase">
+                CONTACT
+              </span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#3A5F44] mt-1 leading-tight">
               ติดต่อสอบถามข้อมูล
             </h2>
-            <p className="text-xs sm:text-sm text-[#8B7C6A] mt-3 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#33302A] mt-3 leading-relaxed">
               หากคุณสนใจแพ็กเกจท่องเที่ยวเชิงอนุรักษ์ เส้นทางล่องเรือคลองร้อยสาย หรือต้องการสอบถามข้อมูลเพิ่มเติม
               สามารถส่งข้อความถึงทีมงานของเราได้ทันที
             </p>
@@ -104,7 +126,7 @@ function About() {
                   onChange={handleChange}
                   placeholder="ชื่อ - นามสกุล"
                   required
-                  className="w-full px-4 py-3 rounded-lg bg-[#E2E4D9]/55 border border-[#A9C7B6]/50 text-xs text-[#3A5F44] placeholder-[#8B7C6A] focus:outline-none focus:ring-2 focus:ring-[#6E8E77] transition"
+                  className="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#DCE3DA] text-xs text-[#3A5F44] placeholder-[#7A7267] focus:outline-none focus:border-[#3A5F44] transition"
                 />
                 <input
                   type="email"
@@ -113,7 +135,7 @@ function About() {
                   onChange={handleChange}
                   placeholder="อีเมล"
                   required
-                  className="w-full px-4 py-3 rounded-lg bg-[#E2E4D9]/55 border border-[#A9C7B6]/50 text-xs text-[#3A5F44] placeholder-[#8B7C6A] focus:outline-none focus:ring-2 focus:ring-[#6E8E77] transition"
+                  className="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#DCE3DA] text-xs text-[#3A5F44] placeholder-[#7A7267] focus:outline-none focus:border-[#3A5F44] transition"
                 />
                 <input
                   type="tel"
@@ -121,7 +143,7 @@ function About() {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="เบอร์โทรศัพท์"
-                  className="w-full px-4 py-3 rounded-lg bg-[#E2E4D9]/55 border border-[#A9C7B6]/50 text-xs text-[#3A5F44] placeholder-[#8B7C6A] focus:outline-none focus:ring-2 focus:ring-[#6E8E77] transition"
+                  className="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#DCE3DA] text-xs text-[#3A5F44] placeholder-[#7A7267] focus:outline-none focus:border-[#3A5F44] transition"
                 />
                 <input
                   type="text"
@@ -129,7 +151,7 @@ function About() {
                   value={formData.subject}
                   onChange={handleChange}
                   placeholder="หัวข้อที่ต้องการติดต่อ"
-                  className="w-full px-4 py-3 rounded-lg bg-[#E2E4D9]/55 border border-[#A9C7B6]/50 text-xs text-[#3A5F44] placeholder-[#8B7C6A] focus:outline-none focus:ring-2 focus:ring-[#6E8E77] transition"
+                  className="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#DCE3DA] text-xs text-[#3A5F44] placeholder-[#7A7267] focus:outline-none focus:border-[#3A5F44] transition"
                 />
               </div>
 
@@ -140,18 +162,18 @@ function About() {
                 rows={4}
                 placeholder="รายละเอียดข้อความ..."
                 required
-                className="w-full px-4 py-3 rounded-lg bg-[#E2E4D9]/55 border border-[#A9C7B6]/50 text-xs text-[#3A5F44] placeholder-[#8B7C6A] focus:outline-none focus:ring-2 focus:ring-[#6E8E77] transition resize-none"
+                className="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#DCE3DA] text-xs text-[#3A5F44] placeholder-[#7A7267] focus:outline-none focus:border-[#3A5F44] transition resize-none"
               />
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-lg bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-xs font-bold tracking-wider uppercase shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer"
+                className="w-full py-3.5 rounded-full bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-xs font-bold tracking-wider uppercase shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer"
               >
                 ส่งข้อความ
               </button>
 
               {submitted && (
-                <div className="p-3 rounded-lg bg-[#E2E4D9] border border-[#6E8E77]/40 text-xs text-[#3A5F44] font-medium">
+                <div className="p-3 rounded-xl bg-[#F2F5F0] border border-[#DCE3DA] text-xs text-[#3A5F44] font-medium">
                   ขอบคุณสำหรับข้อความ ทีมงานจะติดต่อกลับหาคุณโดยเร็วที่สุด
                 </div>
               )}
@@ -167,21 +189,21 @@ function About() {
                 className="absolute -top-4 -right-4 w-24 h-24 opacity-45 pointer-events-none"
                 style={{
                   backgroundImage:
-                    'repeating-linear-gradient(45deg, #6E8E77, #6E8E77 2px, transparent 2px, transparent 8px)',
+                    'repeating-linear-gradient(45deg, #C88D1E, #C88D1E 2px, transparent 2px, transparent 8px)',
                 }}
               />
 
               {/* Bottom-left decorative dot grid */}
               <div
                 aria-hidden="true"
-                className="absolute -bottom-5 -left-5 w-28 h-28 opacity-60 pointer-events-none"
+                className="absolute -bottom-5 -left-5 w-28 h-28 opacity-50 pointer-events-none"
                 style={{
                   backgroundImage: 'radial-gradient(#3A5F44 2px, transparent 2px)',
                   backgroundSize: '12px 12px',
                 }}
               />
 
-              <div className="relative z-10 rounded-[28px] overflow-hidden shadow-xl border border-[#A9C7B6]/60 aspect-[4/3] bg-[#E2E4D9]">
+              <div className="relative z-10 rounded-[28px] overflow-hidden shadow-xl border border-[#DCE3DA] aspect-[4/3] bg-[#FAF7F2]">
                 <iframe
                   title="แผนที่มหาวิทยาลัยราชภัฏสุราษฎร์ธานี"
                   src="https://maps.google.com/maps?q=%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A5%E0%B8%B1%E0%B8%A2%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%A0%E0%B8%B1%E0%B8%8F%E0%B8%AA%E0%B8%B8%E0%B8%A3%E0%B8%B2%E0%B8%A9%E0%B8%8E%E0%B8%A3%E0%B9%8C%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5&t=&z=13&ie=UTF8&iwloc=&output=embed"
@@ -198,13 +220,13 @@ function About() {
 
       {/* ── Bottom Soft CTA Card ── */}
       <section className="pb-20 pt-6 px-6 max-w-6xl mx-auto">
-        <div className="bg-[#E2E4D9] rounded-2xl py-14 px-6 sm:px-12 text-center border border-[#A9C7B6]/50 shadow-sm">
+        <div className="bg-gradient-to-br from-[#EDF2EB] via-[#F7F6F0] to-[#FAF7F2] rounded-3xl py-14 px-6 sm:px-12 text-center border border-[#DCE3DA] shadow-sm">
           <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#3A5F44] leading-snug max-w-xl mx-auto">
             ร่วมสัมผัสวิถีคลองร้อยสาย
             <br />
-            และสร้างความทรงจำที่ยั่งยืนไปกับเรา
+            <span className="text-[#C88D1E]">และสร้างความทรงจำที่ยั่งยืนไปกับเรา</span>
           </h2>
-          <p className="mt-3 text-xs sm:text-sm text-[#8B7C6A] max-w-md mx-auto leading-relaxed">
+          <p className="mt-3 text-xs sm:text-sm text-[#33302A] max-w-md mx-auto leading-relaxed">
             ออกเดินทางสำรวจ 6 ตำบล 36 แหล่งเรียนรู้ และ 10 ผลิตภัณฑ์ต้นแบบชุมชนในบาง สุราษฎร์ธานี
           </p>
           <div className="mt-7">
