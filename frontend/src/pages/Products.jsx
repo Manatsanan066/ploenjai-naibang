@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PRODUCT_CATEGORIES } from '../data/productsData.js';
 import { fetchProducts, loadProductsSync } from '../services/dataStore.js';
+import bg from '../assets/bg2.jpg';
 
 const FAQS = [
   {
@@ -91,23 +92,37 @@ function Products() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFAF7] text-[#223528]">
-      {/* ── 1. HERO SECTION (Big Headline + 3-Col: Copy/CTA | Center Showcase | 3 Stat Cards) ── */}
-      <section className="max-w-7xl mx-auto px-6 pt-10 sm:pt-14 pb-10">
-        {/* Big Centered Headline */}
-        <div className="text-center max-w-4xl mx-auto mb-10">
-          <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase text-[#6E8E77] mb-3">
-            <span className="w-6 h-[2px] bg-[#D9A58B] rounded-full" />
-            <span>PLOENJAI IN NAI BANG • 10 PROTOTYPES</span>
-            <span className="w-6 h-[2px] bg-[#D9A58B] rounded-full" />
-          </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-serif font-bold text-[#1F3B2C] leading-[1.12] tracking-tight">
-            ผลิตภัณฑ์ชุมชน ของฝากในบาง
-          </h1>
-        </div>
+    <div className="min-h-screen bg-white text-[#223528]">
+      {/* ── 1. HERO SECTION (Same atmospheric background & header scale as Home) ── */}
+      <section className="relative w-full bg-gradient-to-br from-[#EDF2EB] via-[#F7F6F0] to-[#FAF7F2] overflow-hidden">
+        <img
+          src={bg}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-[0.14] grayscale pointer-events-none select-none"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-white/55 via-transparent to-white pointer-events-none" />
 
-        {/* 3-Column Hero Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pt-10 sm:pt-14 pb-12">
+          {/* Centered Header matching Home */}
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <span className="w-8 h-[2px] bg-[#C88D1E] rounded-full" />
+              <span className="text-[11px] font-bold tracking-[0.25em] text-[#6E8E77] uppercase">
+                PLOENJAI IN NAI BANG • 10 PROTOTYPES
+              </span>
+              <span className="w-8 h-[2px] bg-[#C88D1E] rounded-full" />
+            </div>
+            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#3A5F44] tracking-normal leading-tight">
+              ผลิตภัณฑ์ชุมชน
+            </h1>
+            <div className="text-[11px] font-bold tracking-[0.25em] text-[#C88D1E] uppercase mt-3.5">
+              ของฝากในบาง
+            </div>
+          </div>
+
+          {/* 3-Column Hero Content */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left: Description + CTA + Quick Links */}
           <div className="lg:col-span-4 space-y-5 text-center lg:text-left order-2 lg:order-1">
             <p className="text-base text-[#33302A] leading-relaxed">
@@ -143,7 +158,7 @@ function Products() {
               />
               <div className="absolute inset-x-4 bottom-4 bg-white/95 backdrop-blur-xs rounded-2xl px-4 py-2.5 border border-[#E5E0D5] shadow-sm flex items-center justify-between gap-2">
                 <span className="text-sm font-bold text-[#1F3B2C]">10 ผลิตภัณฑ์ต้นแบบ</span>
-                <span className="text-xs font-semibold text-[#D9A58B]">มาตรฐาน มรส.</span>
+                <span className="text-xs font-semibold text-[#C88D1E]">มาตรฐาน มรส.</span>
               </div>
             </div>
           </div>
@@ -174,6 +189,7 @@ function Products() {
                 วัตถุดิบท้องถิ่นในบาง
               </p>
             </div>
+          </div>
           </div>
         </div>
       </section>
