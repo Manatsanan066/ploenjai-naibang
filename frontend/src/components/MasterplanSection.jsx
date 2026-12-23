@@ -91,7 +91,7 @@ function MasterplanSection() {
                         className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 border cursor-pointer ${
                           isActive
                             ? 'bg-[#3A5F44] text-white border-[#3A5F44] shadow-sm'
-                            : 'bg-white text-[#3A5F44] border-[#DCE3DA] hover:bg-[#E2E4D9]/50'
+                            : 'bg-white text-[#3A5F44] border-[#DCE3DA] hover:bg-[#C88D1E] hover:text-white hover:border-[#C88D1E]'
                         }`}
                       >
                         <span
@@ -109,7 +109,7 @@ function MasterplanSection() {
             <div className="pt-4 border-t border-[#E2E4D9]/80 flex flex-wrap items-center justify-center lg:justify-start">
               <Link
                 to="/map"
-                className="inline-flex items-center justify-center gap-2 bg-[#3A5F44] hover:bg-[#D9A58B] text-white px-8 py-3.5 rounded-full font-semibold text-sm shadow-md transition-all duration-200 transform hover:-translate-y-0.5 group"
+                className="inline-flex items-center justify-center gap-2 bg-[#3A5F44] hover:bg-[#C88D1E] text-white px-8 py-3.5 rounded-full font-semibold text-sm shadow-md transition-all duration-200 transform hover:-translate-y-0.5 group"
               >
                 <span>ดูเลย</span>
                 <i className="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
@@ -217,7 +217,7 @@ function MasterplanSection() {
                                     href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 py-1 px-2.5 bg-[#3A5F44] hover:bg-[#2D4732] text-white text-[10px] font-medium rounded-full transition"
+                                    className="inline-flex items-center gap-1 py-1 px-2.5 bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-[10px] font-medium rounded-full transition"
                                   >
                                     <i className="fa-solid fa-location-arrow"></i>
                                     <span>แผนที่</span>
@@ -233,7 +233,7 @@ function MasterplanSection() {
                                   </a>
                                   <Link
                                     to={`/tambon/${tambonInfo.id}`}
-                                    className="inline-flex items-center gap-1 py-1 px-2.5 bg-[#F4F6F3] hover:bg-[#E2E4D9] text-[#3A5F44] border border-[#DCE3DA] text-[10px] font-medium rounded-full transition"
+                                    className="inline-flex items-center gap-1 py-1 px-2.5 bg-[#F4F6F3] hover:bg-[#C88D1E] text-[#3A5F44] hover:text-white border border-[#DCE3DA] hover:border-[#C88D1E] text-[10px] font-medium rounded-full transition"
                                   >
                                     <i className="fa-solid fa-map"></i>
                                     <span>ต.{spot.tambon}</span>

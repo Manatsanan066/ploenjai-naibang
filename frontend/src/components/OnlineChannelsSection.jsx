@@ -124,7 +124,7 @@ function OnlineChannelsSection() {
                 {ch.desc}
               </p>
 
-              <span className="mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#F4F6F3] group-hover:bg-[#3A5F44] text-[11px] font-semibold text-[#3A5F44] group-hover:text-white transition-colors">
+              <span className="mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#F4F6F3] group-hover:bg-[#C88D1E] text-[11px] font-semibold text-[#3A5F44] group-hover:text-white transition-colors">
                 <span>{ch.cta}</span>
                 <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" />
               </span>

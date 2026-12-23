@@ -130,7 +130,7 @@ function DestinationCarousel() {
                 href={activeItem.link}
                 target={activeItem.link.startsWith('http') ? '_blank' : '_self'}
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#354024] hover:bg-[#4C3D19] text-[#FAF7F2] text-xs font-semibold shadow-md hover:shadow-lg transition-all duration-300 group"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#354024] hover:bg-[#C88D1E] text-[#FAF7F2] text-xs font-semibold shadow-md hover:shadow-lg transition-all duration-300 group"
               >
                 <span>สำรวจเส้นทางนี้</span>
                 <i className="fa-solid fa-arrow-right text-[11px] transition-transform group-hover:translate-x-1"></i>
@@ -140,14 +140,14 @@ function DestinationCarousel() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={handlePrev}
-                  className="w-9 h-9 rounded-full border border-[#E5D7C4] bg-white text-[#354024] hover:bg-[#354024] hover:text-white flex items-center justify-center transition-colors shadow-sm"
+                  className="w-9 h-9 rounded-full border border-[#E5D7C4] bg-white text-[#354024] hover:bg-[#C88D1E] hover:text-white hover:border-[#C88D1E] flex items-center justify-center transition-colors shadow-sm"
                   aria-label="Previous"
                 >
                   <i className="fa-solid fa-chevron-left text-xs"></i>
                 </button>
                 <button
                   onClick={handleNext}
-                  className="w-9 h-9 rounded-full border border-[#E5D7C4] bg-white text-[#354024] hover:bg-[#354024] hover:text-white flex items-center justify-center transition-colors shadow-sm"
+                  className="w-9 h-9 rounded-full border border-[#E5D7C4] bg-white text-[#354024] hover:bg-[#C88D1E] hover:text-white hover:border-[#C88D1E] flex items-center justify-center transition-colors shadow-sm"
                   aria-label="Next"
                 >
                   <i className="fa-solid fa-chevron-right text-xs"></i>
@@ -223,7 +223,7 @@ function DestinationCarousel() {
             className={`transition-all duration-300 rounded-full ${
               idx === currentIndex
                 ? 'w-7 h-2 bg-[#354024]'
-                : 'w-2 h-2 bg-[#E5D7C4] hover:bg-[#889063]'
+                : 'w-2 h-2 bg-[#E5D7C4] hover:bg-[#C88D1E]'
             }`}
             aria-label={`Go to slide ${idx + 1}`}
           />

@@ -166,7 +166,7 @@ function TourPackageCarousel() {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#6E8E77] block">
                   {story.category}
                 </span>
-                <h4 className="text-base sm:text-lg font-bold text-[#1F3B2C] leading-snug mt-1 group-hover:text-[#3A5F44]">
+                <h4 className="text-base sm:text-lg font-bold text-[#1F3B2C] leading-snug mt-1 group-hover:text-[#C88D1E]">
                   {story.title}
                 </h4>
                 <p className="text-sm text-[#4A463F] leading-relaxed mt-1 line-clamp-2">

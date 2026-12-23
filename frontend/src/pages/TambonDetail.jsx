@@ -962,7 +962,7 @@ function TambonDetail() {
                   const el = document.getElementById('tambon-overview');
                   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
               >
                 <span>สำรวจเรื่องราวชุมชน</span>
                 <i className="fa-solid fa-arrow-down text-[11px]" />
@@ -972,7 +972,7 @@ function TambonDetail() {
                   href={`/docs/${tambon.id}.pdf`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#FAF7F2] hover:bg-[#D9A58B] text-[#3A5F44] hover:text-white border border-[#DCE3DA] text-xs font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#FAF7F2] hover:bg-[#C88D1E] text-[#3A5F44] hover:text-white border border-[#DCE3DA] text-xs font-semibold transition-colors"
                 >
                   <i className="fa-regular fa-file-pdf text-sm" />
                   <span>เปิดดูแผนผัง (PDF)</span>
@@ -980,7 +980,7 @@ function TambonDetail() {
               )}
               <Link
                 to="/map"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-[#E2E4D9] text-[#3A5F44] border border-[#DCE3DA] text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-[#C88D1E] text-[#3A5F44] hover:text-white border border-[#DCE3DA] hover:border-[#C88D1E] text-xs font-semibold transition-colors"
               >
                 <span>ดูแผนที่ 36 จุด</span>
               </Link>
@@ -996,7 +996,7 @@ function TambonDetail() {
                   <div className="text-xs text-[#6B7268]">
                     <a
                       href={`tel:${(tambon.contact.phone || '').replace(/-/g, '')}`}
-                      className="font-bold text-[#3A5F44] hover:text-[#D9A58B] mr-2"
+                      className="font-bold text-[#3A5F44] hover:text-[#C88D1E] mr-2"
                     >
                       <i className="fa-solid fa-phone text-[10px] mr-1" />
                       {tambon.contact.phone}
@@ -1096,7 +1096,7 @@ function TambonDetail() {
               <div className="pt-4">
                 <Link
                   to="/map"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-xs font-semibold transition-colors"
                 >
                   <span>เปิดแผนที่ชุมชน</span>
                   <i className="fa-solid fa-arrow-right text-[11px]" />
@@ -1142,7 +1142,7 @@ function TambonDetail() {
                     {tambon.contact.phone && (
                       <a
                         href={`tel:${tambon.contact.phone.replace(/-/g, '')}`}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold transition-colors"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-xs font-semibold transition-colors"
                       >
                         <i className="fa-solid fa-phone text-[10px]" />
                         <span>ติดต่อ: {tambon.contact.phone}</span>
@@ -1153,7 +1153,7 @@ function TambonDetail() {
                         href={tambon.contact.playlistUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#3A5F44] text-[#3A5F44] hover:bg-[#3A5F44] hover:text-white text-xs font-semibold transition-colors"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#3A5F44] text-[#3A5F44] hover:bg-[#C88D1E] hover:text-white hover:border-[#C88D1E] text-xs font-semibold transition-colors"
                       >
                         <i className="fa-brands fa-youtube text-xs" />
                         <span>ชมสารคดีชุมชน</span>
@@ -1227,7 +1227,7 @@ function TambonDetail() {
                     <div className="flex flex-wrap items-center gap-3 pt-1">
                       <a
                         href={`tel:${(featuredSection.contact.phone || '').replace(/-/g, '')}`}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold transition-colors"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-xs font-semibold transition-colors"
                       >
                         <i className="fa-solid fa-phone text-[10px]" />
                         <span>ติดต่อ: {featuredSection.contact.phone}</span>
@@ -1306,7 +1306,7 @@ function TambonDetail() {
                           {sec.contact.phone && (
                             <a
                               href={`tel:${sec.contact.phone.replace(/-/g, '')}`}
-                              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#3A5F44] text-[#3A5F44] hover:bg-[#3A5F44] hover:text-white text-xs font-semibold transition-colors"
+                              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#3A5F44] text-[#3A5F44] hover:bg-[#C88D1E] hover:text-white hover:border-[#C88D1E] text-xs font-semibold transition-colors"
                             >
                               <i className="fa-solid fa-phone text-[10px]" />
                               <span>{sec.contact.phone}</span>
@@ -1317,7 +1317,7 @@ function TambonDetail() {
                               href={sec.contact.playlistUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold transition-colors"
+                              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-xs font-semibold transition-colors"
                             >
                               <i className="fa-brands fa-youtube text-xs" />
                               <span>ชมสารคดีชุมชน</span>

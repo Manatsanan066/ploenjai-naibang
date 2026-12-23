@@ -116,7 +116,7 @@ function Products() {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
               <a
                 href="#product-catalog"
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#3A5F44] hover:bg-[#6E8E77] text-white text-sm font-semibold shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-sm font-semibold shadow-sm transition-colors"
               >
                 <span>เลือกชมสินค้า</span>
                 <i className="fa-solid fa-arrow-right text-xs" />
@@ -125,7 +125,7 @@ function Products() {
                 href="https://th.shp.ee/efyRf2rf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-[#DCE3DA] hover:border-[#1F3B2C] text-[#1F3B2C] text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-[#DCE3DA] hover:bg-[#C88D1E] hover:border-[#C88D1E] text-[#1F3B2C] hover:text-white text-sm font-semibold transition-colors"
               >
                 <i className="fa-solid fa-bag-shopping text-xs text-[#EE4D2D]" />
                 <span>Shopee</span>
@@ -210,7 +210,7 @@ function Products() {
               setSelectedCategory('all');
               setSearchQuery('');
             }}
-            className="px-5 py-2.5 rounded-xl bg-[#3A5F44] hover:bg-[#6E8E77] text-white text-sm font-semibold transition-colors cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-sm font-semibold transition-colors cursor-pointer"
           >
             ดูทั้งหมด
           </button>
@@ -219,7 +219,7 @@ function Products() {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="px-5 py-2.5 rounded-xl bg-[#D9A58B] hover:bg-[#c89074] text-white text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl bg-[#D9A58B] hover:bg-[#C88D1E] text-white text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2"
             >
               <i className="fa-solid fa-cart-shopping text-xs" />
               <span>ตะกร้า ({totalCartItems})</span>
@@ -243,7 +243,7 @@ function Products() {
             </div>
             <a
               href="#product-catalog"
-              className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#3A5F44] hover:bg-[#6E8E77] text-white text-xs font-semibold transition-colors"
+              className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-xs font-semibold transition-colors"
             >
               <span>ดูรายละเอียดสินค้า</span>
               <i className="fa-solid fa-arrow-right text-[10px]" />
@@ -262,7 +262,7 @@ function Products() {
             </div>
             <Link
               to="/admin"
-              className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#F4F6F1] hover:bg-[#E2E4D9] text-[#1F3B2C] text-xs font-semibold transition-colors"
+              className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#F4F6F1] hover:bg-[#C88D1E] text-[#1F3B2C] hover:text-white text-xs font-semibold transition-colors"
             >
               <span>ระบบจัดการสำหรับเจ้าหน้าที่</span>
               <i className="fa-solid fa-arrow-right text-[10px]" />
@@ -315,7 +315,7 @@ function Products() {
                 className={`text-sm pb-2 -mb-[17px] border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                   isActive
                     ? 'border-[#1F3B2C] text-[#1F3B2C] font-bold'
-                    : 'border-transparent text-[#6B645A] hover:text-[#1F3B2C] font-medium'
+                    : 'border-transparent text-[#6B645A] hover:text-[#C88D1E] font-medium'
                 }`}
               >
                 {cat.label}
@@ -367,7 +367,7 @@ function Products() {
                       </span>
                       <Link
                         to={`/products/${product.id}`}
-                        className="block text-base font-bold text-[#1F3B2C] hover:text-[#3A5F44] transition-colors mt-1 leading-snug line-clamp-1"
+                        className="block text-base font-bold text-[#1F3B2C] hover:text-[#C88D1E] transition-colors mt-1 leading-snug line-clamp-1"
                       >
                         {product.name}
                       </Link>
@@ -391,7 +391,7 @@ function Products() {
                       <button
                         type="button"
                         onClick={() => handleAddToCart(product)}
-                        className="w-full py-2.5 rounded-xl bg-[#3A5F44] hover:bg-[#6E8E77] text-white text-xs font-bold transition-colors cursor-pointer"
+                        className="w-full py-2.5 rounded-xl bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-xs font-bold transition-colors cursor-pointer"
                       >
                         เพิ่มลงตะกร้า
                       </button>
@@ -559,7 +559,7 @@ function Products() {
               href="https://th.shp.ee/efyRf2rf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#3A5F44] hover:bg-[#6E8E77] text-white text-sm font-bold transition-colors shadow-xs"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-sm font-bold transition-colors shadow-xs"
             >
               <span>เปิดร้าน Shopee ตอนนี้</span>
               <i className="fa-solid fa-arrow-up-right-from-square text-xs" />
@@ -598,7 +598,7 @@ function Products() {
                   type="button"
                   onClick={() => setIsCartOpen(false)}
                   aria-label="ปิดตะกร้า"
-                  className="w-8 h-8 rounded-full bg-[#F5F3EE] hover:bg-[#1F3B2C] text-[#1F3B2C] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-[#F5F3EE] hover:bg-[#C88D1E] text-[#1F3B2C] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <i className="fa-solid fa-xmark text-sm" />
                 </button>
@@ -669,7 +669,7 @@ function Products() {
                 href="https://th.shp.ee/efyRf2rf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 rounded-full bg-[#3A5F44] hover:bg-[#6E8E77] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-3 rounded-full bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
               >
                 <span>สั่งซื้อผ่าน Shopee เพลินใจ ในบาง</span>
                 <i className="fa-solid fa-arrow-up-right-from-square text-xs" />

@@ -45,11 +45,11 @@ function ProductDetail() {
       {/* ── Breadcrumb ── */}
       <div className="border-b border-[#E2E4D9] bg-[#FAF7F2]/60 py-3.5 px-6">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-2 text-xs text-[#8B7C6A]">
-          <Link to="/" className="hover:text-[#3A5F44] transition-colors">
+          <Link to="/" className="hover:text-[#C88D1E] transition-colors">
             หน้าแรก
           </Link>
           <span>/</span>
-          <Link to="/products" className="hover:text-[#3A5F44] transition-colors">
+          <Link to="/products" className="hover:text-[#C88D1E] transition-colors">
             ผลิตภัณฑ์
           </Link>
           <span>/</span>
@@ -190,7 +190,7 @@ function ProductDetail() {
               ) : (
                 <button
                   type="button"
-                  className="flex-1 min-w-[180px] py-3.5 px-6 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-md"
+                  className="flex-1 min-w-[180px] py-3.5 px-6 rounded-full bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-md"
                 >
                   <i className="fa-solid fa-cart-plus text-xs" />
                   <span>เพิ่มลงตะกร้า</span>
@@ -202,7 +202,7 @@ function ProductDetail() {
               href="https://th.shp.ee/efyRf2rf"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3 px-6 rounded-full border border-[#EE4D2D]/30 bg-[#EE4D2D]/5 hover:bg-[#EE4D2D] text-[#EE4D2D] hover:text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-3 px-6 rounded-full border border-[#EE4D2D]/30 bg-[#EE4D2D]/5 hover:bg-[#C88D1E] hover:border-[#C88D1E] text-[#EE4D2D] hover:text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
             >
               <i className="fa-solid fa-bag-shopping" />
               <span>สั่งซื้อผ่านร้าน Shopee เพลินใจ ในบาง</span>
@@ -216,14 +216,14 @@ function ProductDetail() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="แชร์ไป Facebook"
-                className="w-8 h-8 rounded-full bg-[#FAF7F2] hover:bg-[#1877F2] text-[#3A5F44] hover:text-white border border-[#DCE3DA] flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full bg-[#FAF7F2] hover:bg-[#C88D1E] hover:border-[#C88D1E] text-[#3A5F44] hover:text-white border border-[#DCE3DA] flex items-center justify-center transition-colors"
               >
                 <i className="fa-brands fa-facebook-f text-xs" />
               </a>
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="px-3 py-1.5 rounded-full bg-[#FAF7F2] hover:bg-[#3A5F44] text-[#3A5F44] hover:text-white border border-[#DCE3DA] text-[11px] font-medium transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-full bg-[#FAF7F2] hover:bg-[#C88D1E] hover:border-[#C88D1E] text-[#3A5F44] hover:text-white border border-[#DCE3DA] text-[11px] font-medium transition-colors cursor-pointer"
               >
                 {copied ? 'คัดลอกลิงก์แล้ว ✓' : 'คัดลอกลิงก์'}
               </button>
@@ -244,7 +244,7 @@ function ProductDetail() {
                 className={`pb-3 text-sm font-bold border-b-2 transition-colors cursor-pointer ${
                   activeTab === 'description'
                     ? 'border-[#3A5F44] text-[#3A5F44]'
-                    : 'border-transparent text-[#8B7C6A] hover:text-[#3A5F44]'
+                    : 'border-transparent text-[#8B7C6A] hover:text-[#C88D1E]'
                 }`}
               >
                 รายละเอียดสินค้า
@@ -255,7 +255,7 @@ function ProductDetail() {
                 className={`pb-3 text-sm font-bold border-b-2 transition-colors cursor-pointer ${
                   activeTab === 'reviews'
                     ? 'border-[#3A5F44] text-[#3A5F44]'
-                    : 'border-transparent text-[#8B7C6A] hover:text-[#3A5F44]'
+                    : 'border-transparent text-[#8B7C6A] hover:text-[#C88D1E]'
                 }`}
               >
                 จุดเด่นผลิตภัณฑ์
@@ -325,7 +325,7 @@ function ProductDetail() {
                 type="button"
                 onClick={() => setRelatedOffset((prev) => (prev - 1 + otherProducts.length) % otherProducts.length)}
                 aria-label="สินค้าก่อนหน้า"
-                className="w-9 h-9 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#3A5F44] text-[#3A5F44] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#C88D1E] text-[#3A5F44] hover:text-white hover:border-[#C88D1E] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <i className="fa-solid fa-chevron-left text-xs" />
               </button>
@@ -333,7 +333,7 @@ function ProductDetail() {
                 type="button"
                 onClick={() => setRelatedOffset((prev) => (prev + 1) % otherProducts.length)}
                 aria-label="สินค้าถัดไป"
-                className="w-9 h-9 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#3A5F44] text-[#3A5F44] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#C88D1E] text-[#3A5F44] hover:text-white hover:border-[#C88D1E] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <i className="fa-solid fa-chevron-right text-xs" />
               </button>
@@ -355,7 +355,7 @@ function ProductDetail() {
                   />
                 </div>
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-sm font-bold text-[#3A5F44] leading-snug group-hover:text-[#6E8E77] transition-colors">
+                  <h3 className="text-sm font-bold text-[#3A5F44] leading-snug group-hover:text-[#C88D1E] transition-colors">
                     {item.name}
                   </h3>
                   <span className="text-sm font-bold text-[#3A5F44] shrink-0">

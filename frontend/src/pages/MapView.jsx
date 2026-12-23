@@ -373,7 +373,7 @@ function MapView() {
             type="button"
             onClick={handleSearchJump}
             aria-label="ค้นหาบนแผนที่"
-            className="w-10 h-10 rounded-full bg-[#1E2922] hover:bg-[#3A5F44] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-full bg-[#1E2922] hover:bg-[#C88D1E] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
           >
             <i className="fa-solid fa-magnifying-glass text-xs" />
           </button>
@@ -505,7 +505,7 @@ function MapView() {
                     href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-1.5 rounded-full bg-[#1E2922] hover:bg-[#3A5F44] text-white text-[11px] font-semibold transition-colors"
+                    className="px-4 py-1.5 rounded-full bg-[#1E2922] hover:bg-[#C88D1E] text-white text-[11px] font-semibold transition-colors"
                   >
                     นำทางตอนนี้
                   </a>
@@ -623,7 +623,7 @@ function MapView() {
             </p>
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1E2922] hover:bg-[#3A5F44] text-white text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1E2922] hover:bg-[#C88D1E] text-white text-xs font-semibold transition-colors"
             >
               <span>ชมของฝากในบาง</span>
               <i className="fa-solid fa-chevron-right text-[10px]" />

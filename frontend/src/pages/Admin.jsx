@@ -196,7 +196,7 @@ function ChangePasswordModal({ open, onClose, onNotify }) {
           <button
             type="submit"
             disabled={busy}
-            className="px-5 py-2 rounded-xl text-xs font-semibold bg-[#3A5F44] hover:bg-[#2D4732] text-white cursor-pointer"
+            className="px-5 py-2 rounded-xl text-xs font-semibold bg-[#3A5F44] hover:bg-[#C88D1E] text-white cursor-pointer"
           >
             {busy ? 'กำลังบันทึก...' : 'บันทึกรหัสผ่านใหม่'}
           </button>
@@ -448,7 +448,7 @@ function Admin() {
             <button
               type="submit"
               disabled={loginBusy}
-              className="w-full py-3 rounded-xl bg-[#3A5F44] hover:bg-[#2D4732] text-white text-sm font-semibold shadow-sm transition-colors disabled:opacity-50 cursor-pointer"
+              className="w-full py-3 rounded-xl bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-sm font-semibold shadow-sm transition-colors disabled:opacity-50 cursor-pointer"
             >
               {loginBusy ? 'กำลังตรวจสอบ...' : 'เข้าสู่ระบบเจ้าหน้าที่'}
             </button>
@@ -741,7 +741,7 @@ function Admin() {
                   <button
                     type="button"
                     onClick={() => setProductModal({ mode: 'create', data: { ...EMPTY_PRODUCT } })}
-                    className="px-4 py-2 rounded-xl bg-[#3A5F44] hover:bg-[#2D4732] text-white text-xs font-semibold shadow-sm flex items-center gap-2 transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-xs font-semibold shadow-sm flex items-center gap-2 transition-colors cursor-pointer"
                   >
                     <i className="fa-solid fa-plus text-[10px]" />
                     <span>เพิ่มสินค้าใหม่</span>
@@ -836,7 +836,7 @@ function Admin() {
                               <button
                                 type="button"
                                 onClick={() => setProductModal({ mode: 'edit', data: { ...p } })}
-                                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#3A5F44] hover:bg-emerald-50 mr-1 cursor-pointer"
+                                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#3A5F44] hover:bg-[#C88D1E] hover:text-white mr-1 cursor-pointer"
                               >
                                 แก้ไข
                               </button>
@@ -910,7 +910,7 @@ function Admin() {
                   <button
                     type="button"
                     onClick={() => setPlaceModal({ mode: 'create', data: { ...EMPTY_PLACE, spot_number: places.length + 1 } })}
-                    className="px-4 py-2 rounded-xl bg-[#3A5F44] hover:bg-[#2D4732] text-white text-xs font-semibold shadow-sm flex items-center gap-2 cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-xs font-semibold shadow-sm flex items-center gap-2 cursor-pointer"
                   >
                     <i className="fa-solid fa-plus text-[10px]" />
                     <span>เพิ่มจุดเช็กอินใหม่</span>
@@ -952,7 +952,7 @@ function Admin() {
                             <button
                               type="button"
                               onClick={() => setPlaceModal({ mode: 'edit', data: { ...s } })}
-                              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#3A5F44] hover:bg-emerald-50 mr-1 cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#3A5F44] hover:bg-[#C88D1E] hover:text-white mr-1 cursor-pointer"
                             >
                               แก้ไข
                             </button>
@@ -1002,13 +1002,13 @@ function Admin() {
                       </div>
                     </div>
                     <div className="px-5 pb-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                      <Link to={`/tambon/${t.id}`} className="text-xs font-semibold text-slate-500 hover:text-[#3A5F44]">
+                      <Link to={`/tambon/${t.id}`} className="text-xs font-semibold text-slate-500 hover:text-[#C88D1E]">
                         ดูหน้าตำบล →
                       </Link>
                       <button
                         type="button"
                         onClick={() => setTambonModal({ ...t })}
-                        className="px-3.5 py-1.5 rounded-lg bg-[#3A5F44] hover:bg-[#2D4732] text-white text-xs font-semibold cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-lg bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-xs font-semibold cursor-pointer"
                       >
                         แก้ไขข้อมูล
                       </button>
@@ -1187,7 +1187,7 @@ function Admin() {
               <button type="button" onClick={() => setProductModal(null)} className="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 text-slate-600 cursor-pointer">
                 ยกเลิก
               </button>
-              <button type="submit" disabled={productSaving} className="px-6 py-2 rounded-xl text-xs font-semibold bg-[#3A5F44] hover:bg-[#2D4732] text-white cursor-pointer">
+              <button type="submit" disabled={productSaving} className="px-6 py-2 rounded-xl text-xs font-semibold bg-[#3A5F44] hover:bg-[#C88D1E] text-white cursor-pointer">
                 {productSaving ? 'กำลังบันทึก...' : 'บันทึกข้อมูล'}
               </button>
             </div>
@@ -1317,7 +1317,7 @@ function Admin() {
               <button type="button" onClick={() => setPlaceModal(null)} className="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 text-slate-600 cursor-pointer">
                 ยกเลิก
               </button>
-              <button type="submit" disabled={placeSaving} className="px-6 py-2 rounded-xl text-xs font-semibold bg-[#3A5F44] hover:bg-[#2D4732] text-white cursor-pointer">
+              <button type="submit" disabled={placeSaving} className="px-6 py-2 rounded-xl text-xs font-semibold bg-[#3A5F44] hover:bg-[#C88D1E] text-white cursor-pointer">
                 {placeSaving ? 'กำลังบันทึก...' : 'บันทึกข้อมูล'}
               </button>
             </div>
@@ -1395,7 +1395,7 @@ function Admin() {
               <button type="button" onClick={() => setTambonModal(null)} className="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 text-slate-600 cursor-pointer">
                 ยกเลิก
               </button>
-              <button type="submit" disabled={tambonSaving} className="px-6 py-2 rounded-xl text-xs font-semibold bg-[#3A5F44] hover:bg-[#2D4732] text-white cursor-pointer">
+              <button type="submit" disabled={tambonSaving} className="px-6 py-2 rounded-xl text-xs font-semibold bg-[#3A5F44] hover:bg-[#C88D1E] text-white cursor-pointer">
                 {tambonSaving ? 'กำลังบันทึก...' : 'บันทึกการเปลี่ยนแปลง'}
               </button>
             </div>

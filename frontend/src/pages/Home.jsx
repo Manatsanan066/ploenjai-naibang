@@ -134,7 +134,7 @@ function Home() {
               </a>
               <Link
                 to="/about"
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-full text-sm font-semibold bg-white hover:bg-[#FAF7F2] text-[#1F3B2C] border border-[#DCE3DA] hover:border-[#D9A58B] shadow-sm transition-all"
+                className="inline-flex items-center justify-center px-6 py-3.5 rounded-full text-sm font-semibold bg-white hover:bg-[#C88D1E] text-[#1F3B2C] hover:text-white border border-[#DCE3DA] hover:border-[#C88D1E] shadow-sm transition-all"
               >
                 <span>รู้จักโครงการ</span>
               </Link>
@@ -196,7 +196,7 @@ function Home() {
                     </div>
                     <p className="text-[12px] text-[#7F6E5D] mt-1 leading-relaxed line-clamp-2 min-h-[36px]">แหล่งเรียนรู้การทำน้ำส้มจากน้ำหวานจาก</p>
                   </div>
-                  <span aria-label="Explore บางไทร" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D9A58B] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
+                  <span aria-label="Explore บางไทร" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#C88D1E] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
                     <i className="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
@@ -219,7 +219,7 @@ function Home() {
                     </div>
                     <p className="text-[12px] text-[#7F6E5D] mt-1 leading-relaxed line-clamp-2 min-h-[36px]">ล่องเรือคลองร้อยสาย - อุโมงค์จาก</p>
                   </div>
-                  <span aria-label="Explore บางใบไม้" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D9A58B] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
+                  <span aria-label="Explore บางใบไม้" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#C88D1E] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
                     <i className="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
@@ -242,7 +242,7 @@ function Home() {
                     </div>
                     <p className="text-[12px] text-[#7F6E5D] mt-1 leading-relaxed line-clamp-2 min-h-[36px]">กลุ่มแปรรูปใบจากครบวงจร</p>
                   </div>
-                  <span aria-label="Explore บางโพธิ์" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D9A58B] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
+                  <span aria-label="Explore บางโพธิ์" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#C88D1E] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
                     <i className="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
@@ -265,7 +265,7 @@ function Home() {
                     </div>
                     <p className="text-[12px] text-[#7F6E5D] mt-1 leading-relaxed line-clamp-2 min-h-[36px]">แหล่งเรียนรู้วิชาผ้าพิมพ์ลายจากธรรมชาติ</p>
                   </div>
-                  <span aria-label="Explore บางชนะ" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D9A58B] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
+                  <span aria-label="Explore บางชนะ" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#C88D1E] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
                     <i className="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
@@ -288,7 +288,7 @@ function Home() {
                     </div>
                     <p className="text-[12px] text-[#7F6E5D] mt-1 leading-relaxed line-clamp-2 min-h-[36px]">โฮมสเตย์คลองน้อย & สวนกระท้อนลุงชัย</p>
                   </div>
-                  <span aria-label="Explore คลองน้อย" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#D9A58B] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
+                  <span aria-label="Explore คลองน้อย" className="w-8 h-8 rounded-full bg-[#3A5A40] group-hover:bg-[#C88D1E] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm transition-all group-hover:translate-x-0.5">
                     <i className="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
@@ -312,14 +312,14 @@ function Home() {
               <div className="pt-6 flex flex-wrap items-center gap-3">
                 <Link
                   to="/tambon/khlongchanak"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-xs font-semibold shadow-sm transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-xs font-semibold shadow-sm transition-colors"
                 >
                   <span>ชมตำบลคลองฉนาก</span>
                   <i className="fa-solid fa-arrow-right text-[11px]" />
                 </Link>
                 <Link
                   to="/map"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#F2F5F0] text-[#3A5F44] border border-[#DCE3DA] text-xs font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#C88D1E] text-[#3A5F44] hover:text-white border border-[#DCE3DA] hover:border-[#C88D1E] text-xs font-semibold transition-colors"
                 >
                   <span>ดูแผนที่ทั้งหมด</span>
                 </Link>
@@ -369,7 +369,7 @@ function Home() {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
               <Link
                 to="/products"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3A5F44] hover:bg-[#D9A58B] text-white text-sm font-semibold shadow-md transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-sm font-semibold shadow-md transition-colors"
               >
                 <span>เลือกชมสินค้า</span>
                 <i className="fa-solid fa-arrow-right text-xs" />

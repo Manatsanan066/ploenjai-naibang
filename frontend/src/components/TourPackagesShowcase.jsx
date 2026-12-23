@@ -61,7 +61,7 @@ function TourPackagesShowcase() {
           <div className="mt-10 pt-6">
             <a
               href="#book"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#354024] hover:bg-[#4C3D19] text-[#FAF7F2] font-semibold text-sm shadow-xl hover:shadow-2xl transition-all duration-300 group transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#354024] hover:bg-[#C88D1E] text-[#FAF7F2] font-semibold text-sm shadow-xl hover:shadow-2xl transition-all duration-300 group transform hover:-translate-y-0.5"
             >
               <span>เริ่มต้นสำรวจ (Get Started)</span>
               <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-1 transition-transform">

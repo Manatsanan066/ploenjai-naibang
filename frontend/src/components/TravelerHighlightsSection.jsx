@@ -121,7 +121,7 @@ function TravelerHighlightsSection() {
           type="button"
           onClick={handlePrev}
           aria-label="เรื่องราวก่อนหน้า"
-          className="hidden sm:flex w-11 h-11 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#3A5F44] text-[#3A5F44] hover:text-white items-center justify-center shadow-sm hover:shadow-md transition-all cursor-pointer shrink-0 z-10"
+          className="hidden sm:flex w-11 h-11 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#C88D1E] text-[#3A5F44] hover:text-white hover:border-[#C88D1E] items-center justify-center shadow-sm hover:shadow-md transition-all cursor-pointer shrink-0 z-10"
         >
           <i className="fa-solid fa-chevron-left text-sm" />
         </button>
@@ -150,7 +150,7 @@ function TravelerHighlightsSection() {
                   className={`h-2.5 rounded-full transition-all cursor-pointer ${
                     idx === activeIdx
                       ? 'w-8 bg-[#3A5F44]'
-                      : 'w-2.5 bg-[#DCE3DA] hover:bg-[#6E8E77]'
+                      : 'w-2.5 bg-[#DCE3DA] hover:bg-[#C88D1E]'
                   }`}
                 />
               ))}
@@ -164,7 +164,7 @@ function TravelerHighlightsSection() {
                 type="button"
                 onClick={handlePrev}
                 aria-label="เรื่องราวก่อนหน้า"
-                className="w-9 h-9 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#3A5F44] text-[#3A5F44] hover:text-white flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#C88D1E] text-[#3A5F44] hover:text-white hover:border-[#C88D1E] flex items-center justify-center shadow-xs transition-colors cursor-pointer"
               >
                 <i className="fa-solid fa-chevron-left text-xs" />
               </button>
@@ -172,7 +172,7 @@ function TravelerHighlightsSection() {
                 type="button"
                 onClick={handleNext}
                 aria-label="เรื่องราวถัดไป"
-                className="w-9 h-9 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#3A5F44] text-[#3A5F44] hover:text-white flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#C88D1E] text-[#3A5F44] hover:text-white hover:border-[#C88D1E] flex items-center justify-center shadow-xs transition-colors cursor-pointer"
               >
                 <i className="fa-solid fa-chevron-right text-xs" />
               </button>
@@ -250,7 +250,7 @@ function TravelerHighlightsSection() {
             </span>
             <Link
               to={current.to}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#3A5F44] text-[#3A5F44] hover:text-white text-xs font-semibold transition-colors shadow-xs shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#C88D1E] text-[#3A5F44] hover:text-white hover:border-[#C88D1E] text-xs font-semibold transition-colors shadow-xs shrink-0"
             >
               <span>{current.ctaLabel}</span>
               <i className="fa-solid fa-arrow-right text-[11px]" />
@@ -264,7 +264,7 @@ function TravelerHighlightsSection() {
           type="button"
           onClick={handleNext}
           aria-label="เรื่องราวถัดไป"
-          className="hidden sm:flex w-11 h-11 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#3A5F44] text-[#3A5F44] hover:text-white items-center justify-center shadow-sm hover:shadow-md transition-all cursor-pointer shrink-0 z-10"
+          className="hidden sm:flex w-11 h-11 rounded-full border border-[#DCE3DA] bg-white hover:bg-[#C88D1E] text-[#3A5F44] hover:text-white hover:border-[#C88D1E] items-center justify-center shadow-sm hover:shadow-md transition-all cursor-pointer shrink-0 z-10"
         >
           <i className="fa-solid fa-chevron-right text-sm" />
         </button>

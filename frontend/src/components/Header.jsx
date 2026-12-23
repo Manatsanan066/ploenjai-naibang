@@ -51,31 +51,31 @@ function Header() {
               <div className="px-3 py-1.5 text-[10px] font-bold text-[#6E8E77] uppercase tracking-wider border-b border-[#A9C7B6]/40">
                 ชุมชนในบาง
               </div>
-              <Link to="/tambon/bangbaimai" className="flex items-center gap-2 px-4 py-2 text-xs text-[#3A5F44] hover:bg-[#6E8E77]/15 hover:text-[#3A5F44] font-medium transition-colors">
+              <Link to="/tambon/bangbaimai" className="flex items-center gap-2 px-4 py-2 text-xs text-[#3A5F44] hover:bg-[#C88D1E]/15 hover:text-[#C88D1E] font-medium transition-colors">
                 <i className="fa-solid fa-location-dot text-[#6E8E77] text-[10px]"></i>
                 <span>บางใบไม้</span>
               </Link>
-              <Link to="/tambon/bangsai" className="flex items-center gap-2 px-4 py-2 text-xs text-[#3A5F44] hover:bg-[#6E8E77]/15 hover:text-[#3A5F44] font-medium transition-colors">
+              <Link to="/tambon/bangsai" className="flex items-center gap-2 px-4 py-2 text-xs text-[#3A5F44] hover:bg-[#C88D1E]/15 hover:text-[#C88D1E] font-medium transition-colors">
                 <i className="fa-solid fa-location-dot text-[#6E8E77] text-[10px]"></i>
                 <span>บางไทร</span>
               </Link>
-              <Link to="/tambon/bangpho" className="flex items-center gap-2 px-4 py-2 text-xs text-[#3A5F44] hover:bg-[#6E8E77]/15 hover:text-[#3A5F44] font-medium transition-colors">
+              <Link to="/tambon/bangpho" className="flex items-center gap-2 px-4 py-2 text-xs text-[#3A5F44] hover:bg-[#C88D1E]/15 hover:text-[#C88D1E] font-medium transition-colors">
                 <i className="fa-solid fa-location-dot text-[#6E8E77] text-[10px]"></i>
                 <span>บางโพธิ์</span>
               </Link>
-              <Link to="/tambon/bangchana" className="flex items-center gap-2 px-4 py-2 text-xs text-[#3A5F44] hover:bg-[#6E8E77]/15 hover:text-[#3A5F44] font-medium transition-colors">
+              <Link to="/tambon/bangchana" className="flex items-center gap-2 px-4 py-2 text-xs text-[#3A5F44] hover:bg-[#C88D1E]/15 hover:text-[#C88D1E] font-medium transition-colors">
                 <i className="fa-solid fa-location-dot text-[#6E8E77] text-[10px]"></i>
                 <span>บางชนะ</span>
               </Link>
-              <Link to="/tambon/khlongnoi" className="flex items-center gap-2 px-4 py-2 text-xs text-[#3A5F44] hover:bg-[#6E8E77]/15 hover:text-[#3A5F44] font-medium transition-colors">
+              <Link to="/tambon/khlongnoi" className="flex items-center gap-2 px-4 py-2 text-xs text-[#3A5F44] hover:bg-[#C88D1E]/15 hover:text-[#C88D1E] font-medium transition-colors">
                 <i className="fa-solid fa-location-dot text-[#6E8E77] text-[10px]"></i>
                 <span>คลองน้อย</span>
               </Link>
-              <Link to="/tambon/khlongchanak" className="flex items-center gap-2 px-4 py-2 text-xs text-[#3A5F44] hover:bg-[#6E8E77]/15 hover:text-[#3A5F44] font-medium transition-colors">
+              <Link to="/tambon/khlongchanak" className="flex items-center gap-2 px-4 py-2 text-xs text-[#3A5F44] hover:bg-[#C88D1E]/15 hover:text-[#C88D1E] font-medium transition-colors">
                 <i className="fa-solid fa-location-dot text-[#6E8E77] text-[10px]"></i>
                 <span>คลองฉนาก</span>
               </Link>
-              <Link to="/tambon/watpradu" className="flex items-center gap-2 px-4 py-2 text-xs text-[#3A5F44] hover:bg-[#6E8E77]/15 hover:text-[#3A5F44] font-medium transition-colors">
+              <Link to="/tambon/watpradu" className="flex items-center gap-2 px-4 py-2 text-xs text-[#3A5F44] hover:bg-[#C88D1E]/15 hover:text-[#C88D1E] font-medium transition-colors">
                 <i className="fa-solid fa-location-dot text-[#6E8E77] text-[10px]"></i>
                 <span>วัดประดู่</span>
               </Link>
@@ -126,10 +126,10 @@ function Header() {
 
         {/* Right side CTAs */}
         <div className="flex items-center gap-4">
-          <button aria-label="Search" className="p-2 text-[#3A5F44]/70 hover:text-[#6E8E77] transition-colors">
+          <button aria-label="Search" className="p-2 text-[#3A5F44]/70 hover:text-[#C88D1E] transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
           </button>
-          <button aria-label="Menu" className="p-2 text-[#3A5F44]/70 hover:text-[#6E8E77] md:hidden transition-colors">
+          <button aria-label="Menu" className="p-2 text-[#3A5F44]/70 hover:text-[#C88D1E] md:hidden transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/></svg>
           </button>
           <Link className="hidden sm:inline-flex items-center gap-2 bg-[#3A5F44] hover:bg-[#C88D1E] text-white px-5 py-2.5 rounded-full font-semibold text-xs shadow-md transition duration-200 transform hover:-translate-y-0.5" to="/admin">
