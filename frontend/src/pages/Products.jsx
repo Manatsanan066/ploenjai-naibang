@@ -140,7 +140,7 @@ function Products() {
                 href="https://th.shp.ee/efyRf2rf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-[#DCE3DA] hover:bg-[#C88D1E] hover:border-[#C88D1E] text-[#1F3B2C] hover:text-white text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-[#DCE3DA] hover:bg-[#C88D1E] hover:border-[#C88D1E] text-[#3A5F44] hover:text-white text-sm font-semibold transition-colors"
               >
                 <i className="fa-solid fa-bag-shopping text-xs text-[#EE4D2D]" />
                 <span>Shopee</span>
@@ -150,14 +150,14 @@ function Products() {
 
           {/* Center: Featured Showcase Card */}
           <div className="lg:col-span-5 order-1 lg:order-2">
-            <div className="relative rounded-3xl overflow-hidden bg-white border border-[#E5E0D5] shadow-md aspect-[4/3.4]">
+            <div className="relative rounded-3xl overflow-hidden bg-white border border-[#DCE3DA] shadow-md aspect-[4/3.4]">
               <img
                 src="/images/products/product-12.jpg"
                 alt="รวมผลิตภัณฑ์ต้นแบบ ของฝากในบาง"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-x-4 bottom-4 bg-white/95 backdrop-blur-xs rounded-2xl px-4 py-2.5 border border-[#E5E0D5] shadow-sm flex items-center justify-between gap-2">
-                <span className="text-sm font-bold text-[#1F3B2C]">10 ผลิตภัณฑ์ต้นแบบ</span>
+              <div className="absolute inset-x-4 bottom-4 bg-white/95 backdrop-blur-xs rounded-2xl px-4 py-2.5 border border-[#DCE3DA] shadow-sm flex items-center justify-between gap-2">
+                <span className="text-sm font-bold text-[#3A5F44]">10 ผลิตภัณฑ์ต้นแบบ</span>
                 <span className="text-xs font-semibold text-[#C88D1E]">มาตรฐาน มรส.</span>
               </div>
             </div>
@@ -165,27 +165,27 @@ function Products() {
 
           {/* Right: 3 Clean Stacked Metric Cards */}
           <div className="lg:col-span-3 grid grid-cols-3 lg:grid-cols-1 gap-3.5 order-3">
-            <div className="bg-white rounded-2xl p-4 border border-[#E7E2D9] shadow-2xs text-center lg:text-left">
-              <div className="text-2xl sm:text-3xl font-sans font-bold text-[#1F3B2C]">
+            <div className="bg-white rounded-2xl p-4 border border-[#DCE3DA] shadow-2xs text-center lg:text-left">
+              <div className="text-2xl sm:text-3xl font-sans font-bold text-[#3A5F44]">
                 {products.length}+
               </div>
-              <p className="text-xs sm:text-sm font-medium text-[#3D3A34] mt-0.5">
+              <p className="text-xs sm:text-sm font-medium text-[#33302A] mt-0.5">
                 ผลิตภัณฑ์ต้นแบบ
               </p>
             </div>
-            <div className="bg-white rounded-2xl p-4 border border-[#E7E2D9] shadow-2xs text-center lg:text-left">
-              <div className="text-2xl sm:text-3xl font-sans font-bold text-[#1F3B2C]">
+            <div className="bg-white rounded-2xl p-4 border border-[#DCE3DA] shadow-2xs text-center lg:text-left">
+              <div className="text-2xl sm:text-3xl font-sans font-bold text-[#3A5F44]">
                 {inStockCount}
               </div>
-              <p className="text-xs sm:text-sm font-medium text-[#3D3A34] mt-0.5">
+              <p className="text-xs sm:text-sm font-medium text-[#33302A] mt-0.5">
                 พร้อมจำหน่ายตอนนี้
               </p>
             </div>
-            <div className="bg-white rounded-2xl p-4 border border-[#E7E2D9] shadow-2xs text-center lg:text-left">
-              <div className="text-2xl sm:text-3xl font-sans font-bold text-[#1F3B2C]">
+            <div className="bg-white rounded-2xl p-4 border border-[#DCE3DA] shadow-2xs text-center lg:text-left">
+              <div className="text-2xl sm:text-3xl font-sans font-bold text-[#3A5F44]">
                 100%
               </div>
-              <p className="text-xs sm:text-sm font-medium text-[#3D3A34] mt-0.5">
+              <p className="text-xs sm:text-sm font-medium text-[#33302A] mt-0.5">
                 วัตถุดิบท้องถิ่นในบาง
               </p>
             </div>
@@ -204,17 +204,17 @@ function Products() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="ค้นหาชื่อสินค้า หรือรายละเอียด..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#DCE3DA] text-sm text-[#1F3B2C] placeholder:text-[#7A7267] focus:outline-none focus:border-[#3A5F44]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#DCE3DA] text-sm text-[#3A5F44] placeholder:text-[#7A7267] focus:outline-none focus:border-[#3A5F44]"
             />
           </div>
 
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-4 py-2.5 rounded-xl bg-white border border-[#DCE3DA] text-sm font-medium text-[#1F3B2C] focus:outline-none focus:border-[#3A5F44] cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-white border border-[#DCE3DA] text-sm font-medium text-[#3A5F44] focus:outline-none focus:border-[#3A5F44] cursor-pointer"
           >
             {PRODUCT_CATEGORIES.map((c) => (
-              <option key={c.id} value={c.id} className="text-[#1F3B2C] bg-white">
+              <option key={c.id} value={c.id} className="text-[#3A5F44] bg-white">
                 {c.label}
               </option>
             ))}
@@ -235,7 +235,7 @@ function Products() {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="px-5 py-2.5 rounded-xl bg-[#D9A58B] hover:bg-[#C88D1E] text-white text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl bg-[#C88D1E] hover:bg-[#3A5F44] text-white text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2"
             >
               <i className="fa-solid fa-cart-shopping text-xs" />
               <span>ตะกร้า ({totalCartItems})</span>
@@ -247,13 +247,13 @@ function Products() {
       {/* ── 3. 3-COLUMN SERVICE / HIGHLIGHT CARDS ── */}
       <section className="max-w-7xl mx-auto px-6 pb-14">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="bg-white rounded-2xl p-6 border border-[#EAE5DA] shadow-2xs flex flex-col justify-between gap-4">
+          <div className="bg-white rounded-2xl p-6 border border-[#DCE3DA] shadow-2xs flex flex-col justify-between gap-4">
             <div className="space-y-2">
               <div className="w-10 h-10 rounded-xl bg-[#F4F6F1] text-[#3A5F44] flex items-center justify-center">
                 <i className="fa-solid fa-flask text-sm" />
               </div>
-              <h3 className="text-lg font-bold text-[#1F3B2C]">มาตรฐานศูนย์นวัตกรรม มรส.</h3>
-              <p className="text-sm text-[#3D3A34] leading-relaxed">
+              <h3 className="text-lg font-bold text-[#3A5F44]">มาตรฐานศูนย์นวัตกรรม มรส.</h3>
+              <p className="text-sm text-[#33302A] leading-relaxed">
                 พัฒนาสูตรและบรรจุภัณฑ์ร่วมกับศูนย์ปฏิบัติการนวัตกรรมอาหาร มหาวิทยาลัยราชภัฏสุราษฎร์ธานี
               </p>
             </div>
@@ -266,32 +266,32 @@ function Products() {
             </a>
           </div>
 
-          <div className="bg-white rounded-2xl p-6 border border-[#EAE5DA] shadow-2xs flex flex-col justify-between gap-4">
+          <div className="bg-white rounded-2xl p-6 border border-[#DCE3DA] shadow-2xs flex flex-col justify-between gap-4">
             <div className="space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] text-[#D9A58B] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] border border-[#DCE3DA] text-[#C88D1E] flex items-center justify-center">
                 <i className="fa-solid fa-rotate text-sm" />
               </div>
-              <h3 className="text-lg font-bold text-[#1F3B2C]">อัปเดตสต็อกเรียลไทม์</h3>
-              <p className="text-sm text-[#3D3A34] leading-relaxed">
+              <h3 className="text-lg font-bold text-[#3A5F44]">อัปเดตสต็อกเรียลไทม์</h3>
+              <p className="text-sm text-[#33302A] leading-relaxed">
                 สินค้าที่หมดชั่วคราวจะแสดงป้าย Sold Out และเปิดให้กดสั่งซื้อทันทีเมื่อเจ้าหน้าที่เติมสต็อก
               </p>
             </div>
             <Link
               to="/admin"
-              className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#F4F6F1] hover:bg-[#C88D1E] text-[#1F3B2C] hover:text-white text-xs font-semibold transition-colors"
+              className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#F4F6F1] hover:bg-[#C88D1E] text-[#3A5F44] hover:text-white text-xs font-semibold transition-colors"
             >
               <span>ระบบจัดการสำหรับเจ้าหน้าที่</span>
               <i className="fa-solid fa-arrow-right text-[10px]" />
             </Link>
           </div>
 
-          <div className="bg-white rounded-2xl p-6 border border-[#EAE5DA] shadow-2xs flex flex-col justify-between gap-4">
+          <div className="bg-white rounded-2xl p-6 border border-[#DCE3DA] shadow-2xs flex flex-col justify-between gap-4">
             <div className="space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-[#EE4D2D]/10 text-[#EE4D2D] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] border border-[#DCE3DA] text-[#C88D1E] flex items-center justify-center">
                 <i className="fa-solid fa-bag-shopping text-sm" />
               </div>
-              <h3 className="text-lg font-bold text-[#1F3B2C]">สั่งซื้อผ่าน Shopee Official</h3>
-              <p className="text-sm text-[#3D3A34] leading-relaxed">
+              <h3 className="text-lg font-bold text-[#3A5F44]">สั่งซื้อผ่าน Shopee Official</h3>
+              <p className="text-sm text-[#33302A] leading-relaxed">
                 อุดหนุนสินค้าชุมชนและของฝากในบางได้สะดวก รวดเร็ว ส่งตรงจากจังหวัดสุราษฎร์ธานี
               </p>
             </div>
@@ -299,7 +299,7 @@ function Products() {
               href="https://th.shp.ee/efyRf2rf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#EE4D2D] hover:opacity-90 text-white text-xs font-semibold transition-opacity"
+              className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#3A5F44] hover:bg-[#C88D1E] text-white text-xs font-semibold transition-colors"
             >
               <span>เปิดร้าน Shopee</span>
               <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" />
@@ -311,16 +311,16 @@ function Products() {
       {/* ── 4. PRODUCT CATALOG ("Our Department" Tabs + 4-Col Cards with Dark Pill Footer) ── */}
       <section id="product-catalog" className="max-w-7xl mx-auto px-6 py-10 sm:py-14 scroll-mt-10">
         <div className="text-center max-w-2xl mx-auto mb-8">
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1F3B2C]">
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#3A5F44]">
             รายการผลิตภัณฑ์ชุมชน
           </h2>
-          <p className="text-sm sm:text-base text-[#3D3A34] mt-2">
+          <p className="text-sm sm:text-base text-[#33302A] mt-2">
             เลือกชมสินค้าตามหมวดหมู่ คลิกที่ภาพเพื่อดูรายละเอียด โภชนาการ และช่องทางสั่งซื้อ
           </p>
         </div>
 
         {/* Centered Category Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 border-b border-[#EAE5DA] pb-4 mb-10">
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 border-b border-[#DCE3DA] pb-4 mb-10">
           {PRODUCT_CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
@@ -330,7 +330,7 @@ function Products() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`text-sm pb-2 -mb-[17px] border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? 'border-[#1F3B2C] text-[#1F3B2C] font-bold'
+                    ? 'border-[#C88D1E] text-[#3A5F44] font-bold'
                     : 'border-transparent text-[#6B645A] hover:text-[#C88D1E] font-medium'
                 }`}
               >
@@ -342,8 +342,8 @@ function Products() {
 
         {/* 4-Column Product Grid */}
         {filteredProducts.length === 0 ? (
-          <div className="bg-white rounded-2xl p-12 text-center border border-[#ECE8E0]">
-            <p className="text-base text-[#3D3A34]">ไม่พบสินค้าที่ค้นหา</p>
+          <div className="bg-white rounded-2xl p-12 text-center border border-[#DCE3DA]">
+            <p className="text-base text-[#33302A]">ไม่พบสินค้าที่ค้นหา</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -352,7 +352,7 @@ function Products() {
               return (
                 <article
                   key={product.id}
-                  className="group bg-white border border-[#EAE5DA] hover:border-[#3A5F44]/40 hover:shadow-md transition-all flex flex-col justify-between p-3.5 rounded-2xl"
+                  className="group bg-white border border-[#DCE3DA] hover:border-[#3A5F44]/40 hover:shadow-md transition-all flex flex-col justify-between p-3.5 rounded-2xl"
                 >
                   <div>
                     <Link
@@ -383,11 +383,11 @@ function Products() {
                       </span>
                       <Link
                         to={`/products/${product.id}`}
-                        className="block text-base font-bold text-[#1F3B2C] hover:text-[#C88D1E] transition-colors mt-1 leading-snug line-clamp-1"
+                        className="block text-base font-bold text-[#3A5F44] hover:text-[#C88D1E] transition-colors mt-1 leading-snug line-clamp-1"
                       >
                         {product.name}
                       </Link>
-                      <div className="mt-1 text-base font-bold text-[#D9A58B]">
+                      <div className="mt-1 text-base font-bold text-[#C88D1E]">
                         ฿{product.price}
                       </div>
                     </div>
@@ -422,12 +422,12 @@ function Products() {
 
       {/* ── 5. WHY CHOOSE US (Soft Light Container with 4 White Cards inside) ── */}
       <section className="max-w-7xl mx-auto px-6 py-10">
-        <div className="bg-[#F2F5F0] border border-[#DCE3DA] rounded-3xl p-7 sm:p-12 text-[#1F3B2C]">
+        <div className="bg-gradient-to-br from-[#EDF2EB] via-[#F7F6F0] to-[#FAF7F2] border border-[#DCE3DA] rounded-3xl p-7 sm:p-12 text-[#3A5F44]">
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#1F3B2C]">
+            <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#3A5F44]">
               จุดเด่นของฝากในบาง
             </h2>
-            <p className="text-sm sm:text-base text-[#3D3A34] mt-2 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#33302A] mt-2 leading-relaxed">
               ยกระดับภูมิปัญญาท้องถิ่นลุ่มน้ำคลองร้อยสายสู่งานออกแบบและมาตรฐานอาหารปลอดภัย
             </p>
           </div>
@@ -457,13 +457,13 @@ function Products() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="bg-white text-[#1F3B2C] rounded-2xl p-5 space-y-2.5 shadow-sm"
+                className="bg-white text-[#3A5F44] rounded-2xl p-5 space-y-2.5 shadow-sm"
               >
                 <div className="w-9 h-9 rounded-xl bg-[#F4F6F1] text-[#3A5F44] flex items-center justify-center">
                   <i className={`fa-solid ${item.icon} text-sm`} />
                 </div>
                 <h3 className="text-base font-bold">{item.title}</h3>
-                <p className="text-sm text-[#3D3A34] leading-relaxed">{item.desc}</p>
+                <p className="text-sm text-[#33302A] leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -473,16 +473,16 @@ function Products() {
       {/* ── 6. JOURNEY SHOWCASE (3-Col: Left Photo | Center 2 Stat Cards | Right Photo) ── */}
       <section className="max-w-7xl mx-auto px-6 py-12">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#1F3B2C]">
+          <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#3A5F44]">
             เส้นทางจากชุมชนสู่มือคุณ
           </h2>
-          <p className="text-sm sm:text-base text-[#3D3A34] mt-2">
+          <p className="text-sm sm:text-base text-[#33302A] mt-2">
             ทุกผลิตภัณฑ์สะท้อนเรื่องราวและภูมิปัญญาของชาวลุ่มน้ำตาปี จังหวัดสุราษฎร์ธานี
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-5 relative rounded-3xl overflow-hidden bg-[#F2EFE9] min-h-[260px] border border-[#E5E0D5]">
+          <div className="lg:col-span-5 relative rounded-3xl overflow-hidden bg-[#F2EFE9] min-h-[260px] border border-[#DCE3DA]">
             <img
               src="/images/products/product-10.jpg"
               alt="กล้วยอบคลุกโกโก้นิบส์"
@@ -494,17 +494,17 @@ function Products() {
           </div>
 
           <div className="lg:col-span-2 flex flex-row lg:flex-col justify-center gap-4">
-            <div className="flex-1 bg-white rounded-2xl p-5 border border-[#EAE5DA] shadow-2xs flex flex-col items-center justify-center text-center">
-              <div className="text-2xl sm:text-3xl font-sans font-bold text-[#1F3B2C]">+10</div>
-              <div className="text-xs font-semibold text-[#3D3A34] mt-1">ผลิตภัณฑ์ต้นแบบ</div>
+            <div className="flex-1 bg-white rounded-2xl p-5 border border-[#DCE3DA] shadow-2xs flex flex-col items-center justify-center text-center">
+              <div className="text-2xl sm:text-3xl font-sans font-bold text-[#3A5F44]">+10</div>
+              <div className="text-xs font-semibold text-[#33302A] mt-1">ผลิตภัณฑ์ต้นแบบ</div>
             </div>
-            <div className="flex-1 bg-white rounded-2xl p-5 border border-[#EAE5DA] shadow-2xs flex flex-col items-center justify-center text-center">
-              <div className="text-2xl sm:text-3xl font-sans font-bold text-[#1F3B2C]">6 ตำบล</div>
-              <div className="text-xs font-semibold text-[#3D3A34] mt-1">เครือข่ายคลองร้อยสาย</div>
+            <div className="flex-1 bg-white rounded-2xl p-5 border border-[#DCE3DA] shadow-2xs flex flex-col items-center justify-center text-center">
+              <div className="text-2xl sm:text-3xl font-sans font-bold text-[#3A5F44]">6 ตำบล</div>
+              <div className="text-xs font-semibold text-[#33302A] mt-1">เครือข่ายคลองร้อยสาย</div>
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative rounded-3xl overflow-hidden bg-[#F2EFE9] min-h-[260px] border border-[#E5E0D5]">
+          <div className="lg:col-span-5 relative rounded-3xl overflow-hidden bg-[#F2EFE9] min-h-[260px] border border-[#DCE3DA]">
             <img
               src="/images/products/product-1.jpg"
               alt="กุ้งกรอบสามรส"
@@ -520,12 +520,12 @@ function Products() {
       {/* ── 7. HELP & FAQ BOX + BOTTOM DARK SHOPEE CTA BANNER ── */}
       <section className="max-w-7xl mx-auto px-6 pb-20 space-y-10">
         {/* FAQ Accordion */}
-        <div className="bg-white border border-[#EAE5DA] rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="bg-white border border-[#DCE3DA] rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5 space-y-3">
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#1F3B2C]">
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#3A5F44]">
               สอบถามและสั่งซื้อ
             </h2>
-            <p className="text-sm sm:text-base text-[#3D3A34] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#33302A] leading-relaxed">
               หากต้องการสอบถามรายละเอียดผลิตภัณฑ์ต้นแบบ ราคาส่ง หรือสถานะสต็อก สามารถดูคำถามที่พบบ่อยได้ที่นี่ครับ
             </p>
           </div>
@@ -536,12 +536,12 @@ function Products() {
               return (
                 <div
                   key={item.q}
-                  className="bg-[#FAF7F2] rounded-xl border border-[#ECE8E0] overflow-hidden"
+                  className="bg-[#FAF7F2] rounded-xl border border-[#DCE3DA] overflow-hidden"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-sm font-semibold text-[#1F3B2C] cursor-pointer"
+                    className="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-sm font-semibold text-[#3A5F44] cursor-pointer"
                   >
                     <span>{item.q}</span>
                     <i
@@ -551,7 +551,7 @@ function Products() {
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-4 pb-4 text-sm text-[#33302A] leading-relaxed border-t border-[#ECE8E0]/80 pt-2.5">
+                    <div className="px-4 pb-4 text-sm text-[#33302A] leading-relaxed border-t border-[#DCE3DA]/80 pt-2.5">
                       {item.a}
                     </div>
                   )}
@@ -562,13 +562,13 @@ function Products() {
         </div>
 
         {/* Bottom Soft Light CTA Banner */}
-        <div className="bg-[#F2F5F0] border border-[#DCE3DA] rounded-3xl p-7 sm:p-12 text-[#1F3B2C] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="bg-gradient-to-br from-[#EDF2EB] via-[#F7F6F0] to-[#FAF7F2] border border-[#DCE3DA] rounded-3xl p-7 sm:p-12 text-[#3A5F44] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <h2 className="text-2xl sm:text-4xl font-serif font-bold leading-snug text-[#1F3B2C]">
+            <h2 className="text-2xl sm:text-4xl font-serif font-bold leading-snug text-[#3A5F44]">
               สั่งซื้อของฝากในบาง
-              <span className="block text-[#6E8E77]">ส่งตรงจากชุมชนสุราษฎร์ธานี</span>
+              <span className="block text-[#C88D1E] mt-1">ส่งตรงจากชุมชนสุราษฎร์ธานี</span>
             </h2>
-            <p className="text-sm sm:text-base text-[#3D3A34] max-w-lg leading-relaxed">
+            <p className="text-sm sm:text-base text-[#33302A] max-w-lg leading-relaxed">
               ร่วมสนับสนุนผลิตภัณฑ์ต้นแบบจากภูมิปัญญาท้องถิ่น ผ่านร้านค้าออนไลน์ Shopee Official เพลินใจ ในบาง
             </p>
             <a
@@ -605,8 +605,8 @@ function Products() {
             onClick={(e) => e.stopPropagation()}
           >
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-[#ECE8E0]">
-                <h3 className="text-lg font-serif font-bold text-[#1F3B2C] flex items-center gap-2">
+              <div className="flex items-center justify-between pb-4 border-b border-[#DCE3DA]">
+                <h3 className="text-lg font-serif font-bold text-[#3A5F44] flex items-center gap-2">
                   <i className="fa-solid fa-cart-shopping text-sm" />
                   <span>ตะกร้าสินค้า ({totalCartItems})</span>
                 </h3>
@@ -614,7 +614,7 @@ function Products() {
                   type="button"
                   onClick={() => setIsCartOpen(false)}
                   aria-label="ปิดตะกร้า"
-                  className="w-8 h-8 rounded-full bg-[#F5F3EE] hover:bg-[#C88D1E] text-[#1F3B2C] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-[#F5F3EE] hover:bg-[#C88D1E] text-[#3A5F44] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <i className="fa-solid fa-xmark text-sm" />
                 </button>
@@ -622,11 +622,11 @@ function Products() {
 
               {cart.length === 0 ? (
                 <div className="py-16 text-center space-y-3">
-                  <div className="w-14 h-14 rounded-full bg-[#F5F3EE] text-[#1F3B2C] flex items-center justify-center mx-auto text-xl">
+                  <div className="w-14 h-14 rounded-full bg-[#F5F3EE] text-[#3A5F44] flex items-center justify-center mx-auto text-xl">
                     <i className="fa-solid fa-basket-shopping" />
                   </div>
-                  <p className="text-base font-semibold text-[#1F3B2C]">ยังไม่มีสินค้าในตะกร้า</p>
-                  <p className="text-sm text-[#3D3A34] max-w-xs mx-auto leading-relaxed">
+                  <p className="text-base font-semibold text-[#3A5F44]">ยังไม่มีสินค้าในตะกร้า</p>
+                  <p className="text-sm text-[#33302A] max-w-xs mx-auto leading-relaxed">
                     ขณะนี้สินค้าทั้งหมดแสดงสถานะ Sold Out (รอเชื่อมต่อการเพิ่มสต็อกจากระบบแอดมิน)
                   </p>
                 </div>
@@ -637,11 +637,11 @@ function Products() {
                       <img
                         src={item.image}
                         alt={item.name}
-                        className="w-14 h-14 rounded-lg object-cover border border-[#ECE8E0] shrink-0"
+                        className="w-14 h-14 rounded-lg object-cover border border-[#DCE3DA] shrink-0"
                       />
                       <div className="flex-1 min-w-0">
-                        <h4 className="text-sm font-bold text-[#1F3B2C] truncate">{item.name}</h4>
-                        <p className="text-xs text-[#3D3A34]">
+                        <h4 className="text-sm font-bold text-[#3A5F44] truncate">{item.name}</h4>
+                        <p className="text-xs text-[#33302A]">
                           ฿{item.price} / {item.weight}
                         </p>
                         <div className="flex items-center gap-2 mt-1.5">
@@ -676,8 +676,8 @@ function Products() {
               )}
             </div>
 
-            <div className="pt-4 border-t border-[#ECE8E0] space-y-3">
-              <div className="flex items-center justify-between text-base font-bold text-[#1F3B2C]">
+            <div className="pt-4 border-t border-[#DCE3DA] space-y-3">
+              <div className="flex items-center justify-between text-base font-bold text-[#3A5F44]">
                 <span>ยอดรวมทั้งหมด</span>
                 <span>฿{totalCartPrice.toLocaleString()}</span>
               </div>
